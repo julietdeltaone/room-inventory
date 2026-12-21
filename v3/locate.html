@@ -234,6 +234,35 @@ button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visibl
   .mob-browse-hdr,.mob-bc,.mob-sec-label{padding-left:24px;padding-right:24px}
   .mob-tree-hdr{padding-left:24px;padding-right:24px}
 }
+
+/* Bedroom Atlas */
+#viewRoom{max-width:1440px;margin:auto;padding:12px 16px 28px}
+#viewRoom[hidden]{display:none}
+.atlas-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.atlas-title{font-family:var(--font-display);font-size:29px;line-height:1.1}
+.atlas-sub{font-size:12px;color:var(--text-dim);margin-top:3px}
+.atlas-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);gap:16px;align-items:start}
+.atlas-stage{min-width:0;background:radial-gradient(ellipse at 50% 38%,#24252d,#111216 72%);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.atlas-toolbar{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:10px;flex-wrap:wrap}
+.atlas-tools{display:flex;gap:5px;flex-wrap:wrap}.atlas-btn{background:#23232a;color:#dedee4;border:1px solid #42424d;border-radius:5px;font:500 12px var(--font-ui);padding:9px 10px;min-height:36px;cursor:pointer}
+.atlas-btn:hover,.atlas-btn[aria-pressed=true]{background:#59446b;border-color:#b599d4;color:white}.atlas-btn:focus-visible{outline:2px solid #d9b9ff;outline-offset:2px}
+#atlasCanvas{display:block;width:100%;height:clamp(320px,43vw,570px);touch-action:none;cursor:grab}
+.atlas-hint{padding:5px 10px 11px;color:var(--text-dim);font-size:12px;text-align:center}
+.atlas-panel{min-width:0;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--s1)}
+.atlas-panel-head{padding:15px 13px 10px;border-bottom:1px solid var(--border)}
+.atlas-path{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:11px;margin-bottom:8px}
+.atlas-path button{border:0;background:none;color:#c7a9da;padding:4px;cursor:pointer;font:inherit}
+.atlas-path button[aria-current]{color:var(--text);font-weight:600}
+.atlas-selection{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+.atlas-selection strong{font-size:18px}.atlas-count{font:12px var(--font-mono);color:var(--text-dim);white-space:nowrap}
+.atlas-locations{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:10px}
+.atlas-node{border:1px solid var(--border2);background:var(--s2);border-radius:6px;color:var(--text);text-align:left;padding:9px;font:500 12px var(--font-ui);cursor:pointer;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.atlas-node:hover,.atlas-node:focus-visible{border-color:#b599d4;background:#30253d}.atlas-node span{color:#b9a5d1;font:11px var(--font-mono)}
+.atlas-search{padding:8px 10px 4px}.atlas-search input{font:14px var(--font-ui);padding:10px;width:100%;background:var(--bg);border:1px solid var(--border2);border-radius:6px;color:var(--text)}
+#atlasList .mob-card{margin:0 0 4px;border-radius:5px;min-height:46px}
+#atlasList{padding:8px 10px 12px}.atlas-empty{color:var(--text-dim);font-size:13px;padding:12px}
+@media(max-width:840px){#viewRoom{padding:10px 10px 24px}.atlas-grid{grid-template-columns:minmax(0,1fr)}#atlasCanvas{height:clamp(320px,75vw,500px)}.atlas-panel{border-radius:8px}.atlas-toolbar{padding:8px}.atlas-btn{min-height:40px}.atlas-head{gap:10px}}
+@media(prefers-reduced-motion:reduce){.atlas-stage *{transition:none}}
 </style>
 </head>
 <body>
@@ -263,7 +292,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visibl
   <!-- BROWSE HOME: cards -->
   <div id="viewHome">
     <div class="mob-home-tree-row">
-      <button class="mob-home-tree-btn" id="treeViewBtn">⊞ Full Tree View</button>
+      <button class="mob-home-tree-btn" id="treeViewBtn">⊞ Full Tree View</button><button class="mob-home-tree-btn" id="atlasHomeBtn">◈ Bedroom 3D</button>
     </div>
     <div class="mob-boxes" id="cards"></div>
   </div>
@@ -286,12 +315,36 @@ button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visibl
     <div class="mob-browse-hdr">
       <button class="mob-back" id="drillBack">← Back</button>
       <div class="mob-btitle" id="drillTitle"></div>
-      <div class="mob-bcount" id="drillCount"></div>
+      <div class="mob-bcount" id="drillCount"></div><button class="atlas-btn" id="atlasDrillBtn" hidden>3D view</button>
     </div>
     <div class="mob-bc" id="drillBc"></div>
     <div id="drillCards"></div>
     <div id="drillItems"></div>
   </div>
+
+
+  <section id="viewRoom" hidden>
+    <div class="atlas-head">
+      <button class="mob-back" id="atlasBack">← Browse</button>
+      <div><h1 class="atlas-title">Bedroom Atlas</h1><div class="atlas-sub">Select storage to browse the live inventory.</div></div>
+    </div>
+    <div class="atlas-grid">
+      <div class="atlas-stage">
+        <div class="atlas-toolbar">
+          <div class="atlas-tools"><button class="atlas-btn" id="atlasIso" aria-pressed="true">3D</button><button class="atlas-btn" id="atlasTop" aria-pressed="false">Floor plan</button><button class="atlas-btn" id="atlasOrbit" aria-pressed="false">Auto orbit</button></div>
+          <div class="atlas-tools"><button class="atlas-btn" id="atlasMinus" aria-label="Zoom out">−</button><button class="atlas-btn" id="atlasPlus" aria-label="Zoom in">+</button><button class="atlas-btn" id="atlasReset">Reset</button></div>
+        </div>
+        <canvas id="atlasCanvas" role="img" aria-label="Interactive bedroom cutaway. Choose storage using the model or location buttons."></canvas>
+        <div class="atlas-hint">Drag to rotate · click a labeled storage object</div>
+      </div>
+      <div class="atlas-panel">
+        <div class="atlas-panel-head"><nav class="atlas-path" id="atlasCrumbs" aria-label="Selected location"></nav><div class="atlas-selection"><strong id="atlasName">Bedroom</strong><span class="atlas-count" id="atlasCount" aria-live="polite"></span></div></div>
+        <div class="atlas-locations" id="atlasLocations"></div>
+        <div class="atlas-search"><input id="atlasFilter" type="search" placeholder="Search selected location…"></div>
+        <div class="atlas-hint" id="atlasShown" aria-live="polite"></div><div id="atlasList"></div>
+      </div>
+    </div>
+  </section>
 
   <!-- FIND RESULTS -->
   <div id="findWrap" hidden>
@@ -542,6 +595,8 @@ function showView(name){
   $('viewHome').hidden = name !== 'home';
   $('viewTree').hidden = name !== 'tree';
   $('viewDrill').hidden = name !== 'drill';
+  $('viewRoom').hidden = name !== 'room';
+  if(name !== 'room') atlasStop();
   $('findWrap').hidden = true;
   $('mobSearch').value = '';
   setActiveTab('browse');
@@ -553,7 +608,8 @@ function setActiveTab(which){
   });
 }
 function refreshCurrentView(){
-  if(!$('viewDrill').hidden) renderDrill();
+  if(!$('viewRoom').hidden){ atlasPanel(); atlasRender(); }
+  else if(!$('viewDrill').hidden) renderDrill();
   else if(!$('viewTree').hidden) renderTreeView();
   else renderHome();
 }
@@ -594,6 +650,7 @@ function renderDrill(){
   var node = findNode(drillPath);
   if(!node){ showHome(); return; }
   var depth = drillPath.length;
+  $('atlasDrillBtn').hidden = drillPath[0] !== 'Bedroom';
   var color = locColor(drillPath[0]);
   var title = drillPath[depth - 1];
   $('drillTitle').textContent = title;
@@ -740,7 +797,7 @@ $('mobSearch').addEventListener('input', function(){
   var hits = items.filter(function(i){
     return [i.name, i.notes, i.sn, i.location, i.category, i.keywords].join(' ').toLowerCase().indexOf(q) !== -1;
   });
-  $('viewHome').hidden = true; $('viewTree').hidden = true; $('viewDrill').hidden = true;
+  $('viewHome').hidden = true; $('viewTree').hidden = true; $('viewDrill').hidden = true; $('viewRoom').hidden = true; atlasStop();
   wrap.hidden = false;
   box.innerHTML = hits.length
     ? hits.slice(0, FIND_LIMIT).map(itemRow).join('') +
@@ -817,6 +874,118 @@ $('tabAdd').addEventListener('click', function(){
   location.href = 'index.html?add=1';
 });
 $('syncDot').addEventListener('click', function(){ load(); });
+
+
+/* Bedroom Atlas — rendered from independent 3D objects, using the existing live tree. */
+var atlasPath=['Bedroom'],atlasYaw=-.58,atlasElev=.83,atlasZoom=1,atlasAnimating=false,atlasFrame=0,atlasTopMode=false;
+var atlasCanvas=$('atlasCanvas'),atlasCtx=atlasCanvas.getContext('2d'),atlasFaces=[],atlasLabels=[],atlasHits=[];
+var AW=4.1,AL=4.25,AC=.76,AH=2.42;
+function atlasBox(x,y,z,w,h,d,color,path,rotation,wall,origin){
+  var rot=rotation||0,co=Math.cos(rot),si=Math.sin(rot);
+  var raw=[[-w/2,0,-d/2],[w/2,0,-d/2],[w/2,0,d/2],[-w/2,0,d/2],[-w/2,h,-d/2],[w/2,h,-d/2],[w/2,h,d/2],[-w/2,h,d/2]];
+  var points=raw.map(function(v){var a=x+v[0]*co-v[2]*si,b=z+v[0]*si+v[2]*co;if(origin){var c=Math.cos(origin[2]),s=Math.sin(origin[2]);return [origin[0]+a*c-b*s,y+v[1],origin[1]+a*s+b*c]}return [a,y+v[1],b]});
+  var a=rot+(origin?origin[2]:0),cs=Math.cos(a),sn=Math.sin(a);
+  [[[0,1,2,3],[0,-1,0],.68],[[4,7,6,5],[0,1,0],1.14],[[0,4,5,1],[0,0,-1],.84],[[3,2,6,7],[0,0,1],1],[[0,3,7,4],[-1,0,0],.88],[[1,5,6,2],[1,0,0],.72]].forEach(function(v){var n=v[1];atlasFaces.push({p:v[0].map(function(i){return points[i]}),n:[n[0]*cs-n[2]*sn,n[1],n[0]*sn+n[2]*cs],color:color,f:v[2],path:path||null,wall:wall||null})});
+}
+function atlasLocal(x,z,r,path){return function(a,y,b,w,h,d,c,child){atlasBox(a,y,b,w,h,d,c,child||path,0,null,[x,z,r])}}
+function atlasAnchor(name,x,y,z,path){atlasLabels.push({name:name,p:[x,y,z],path:path})}
+function ap(){return ['Bedroom'].concat([].slice.call(arguments))}
+function atlasShelf(x,z,w,h,d,r,path,closet){
+  var b=atlasLocal(x,z,r,path),wood='#925c3b',dark='#513728';
+  b(-w/2+.025,0,0,.05,h,d,wood);b(w/2-.025,0,0,.05,h,d,wood);b(0,0,-d/2+.02,w,h,.04,dark);
+  var n=closet?3:4,step=h/n;
+  for(var i=0;i<=n;i++)b(0,i*step,0,w,.042,d,wood);
+  for(var j=0;j<n;j++){var yy=j*step+.05,bin=j%2?'#8a9297':'#59656d';b(-w*.22,yy,.03,w*.37,step*.58,d*.75,bin);b(w*.22,yy,.015,w*.36,step*.48,d*.65,j%2?'#6d655d':'#b2b7b6')}
+  var totePath=path.concat(['Top of Shelf',closet?'Long Term Tote 2':'Long Term Tote 1']);
+  b(0,h+.05,0,w*.97,.36,d*.91,'#777e85',totePath);b(0,h+.41,0,w*1.05,.045,d*1.03,'#566069',totePath);
+  atlasAnchor(closet?'Closet shelf':'Bookshelf',x,h+.15,z+.07,path);
+  atlasAnchor(closet?'Tote 2':'Tote 1',x,h+.52,z,totePath);
+}
+function atlasDrawers(x,z,w,h,d,r,path,rows,split,c){
+  var b=atlasLocal(x,z,r,path);b(0,0,0,w,h,d,c);b(0,h,0,w+.05,.045,d+.04,c);var step=(h-.09)/rows;
+  for(var j=0;j<rows;j++){var y=.05+j*step;if(split&&j===rows-1){for(var k of [-1,1]){b(k*w*.25,y,d/2+.007,w*.46,step-.025,.035,c);b(k*w*.25,y+step*.43,d/2+.048,.045,.036,.018,'#c0a38a')}}
+  else {b(0,y,d/2+.007,w-.065,step-.026,.035,c);for(var k of (split?[-1,1]:[0]))b(k*w*.25,y+step*.45,d/2+.047,split?.045:.18,.026,.025,split?'#ab896f':'#b5b8b9')}}
+}
+function atlasTable(x,z,r,w,d,h,path){var b=atlasLocal(x,z,r,path);b(0,h-.07,0,w,.07,d,'#794c35');for(var k of [-1,1])for(var j of [-1,1])b(k*(w/2-.06),0,j*(d/2-.055),.065,h-.07,.065,'#69402d');b(0,h-.19,d/2-.03,w-.10,.12,.07,'#805137');return b}
+function atlasBuild(){
+  var wall='#b2b8bb',white='#e0ded8',navy='#253d58',black='#252a2f';
+  function wb(x,y,z,w,h,d,c,tag){atlasBox(x,y,z,w,h,d,c,null,0,tag)}
+  wb(AW/2,0,-.03,AW,.88,.07,wall,'north');wb(AW/2,2.06,-.03,AW,AH-2.06,.07,wall,'north');wb(.59,.88,-.03,1.18,1.18,.07,wall,'north');wb(3.24,.88,-.03,1.72,1.18,.07,wall,'north');
+  wb(1.78,.88,-.02,1.13,1.18,.03,'#8eb2c6','north');for(var xx of [1.18,1.78,2.37])wb(xx,.86,.02,.04,1.2,.04,white,'north');for(var yy of [.86,1.43,2.04])wb(1.78,yy,.022,1.25,.045,.04,white,'north');wb(1.78,1.79,.04,1.11,.25,.035,'#838381','north');
+  wb(-.035,0,AL/2,.07,AH,AL,wall,'west');wb(AW+.035,0,AL/2,.07,AH,AL,wall,'east');
+  wb(.065,0,AL,.13,AH,.08,wall,'south');wb(2.42,0,AL,.26,AH,.08,wall,'south');wb(3.98,0,AL,.24,AH,.08,wall,'south');wb(1.21,2.04,AL,2.16,AH-2.04,.08,wall,'south');wb(3.17,2.04,AL,1.4,AH-2.04,.08,wall,'south');
+  wb(3.26,0,AL+.013,.87,2.03,.065,white,'south');wb(2.58,.23,AL-.04,.22,1.55,.036,black,'south');wb(2.58,.26,AL-.066,.17,1.48,.02,'#9eabb0','south');
+  wb(1.21,0,AL+AC,2.4,AH,.075,'#c0aec9','closetback');wb(.015,0,AL+AC/2,.06,AH,AC,wall,'closetwest');wb(2.405,0,AL+AC/2,.06,AH,AC,wall,'closeteast');
+  var room=ap('Room');atlasBox(.77,.06,1.18,1.42,.27,2.06,'#44494b',room);atlasBox(.77,.33,1.18,1.44,.22,2.07,white,room);atlasBox(.77,.55,1.36,1.46,.085,1.69,navy,room);atlasBox(.08,.42,1.36,.075,.18,1.68,navy,room);atlasBox(1.46,.42,1.36,.075,.18,1.68,navy,room);atlasBox(.45,.55,.29,.62,.13,.50,white,room);atlasBox(1.07,.55,.29,.51,.13,.50,'#d3cec4',room);
+  var nt=ap('Nightstand Desk'),b=atlasTable(1.91,.31,0,.64,.48,.63,nt);b(-.15,.63,.02,.12,.24,.12,black);b(.15,.63,.1,.17,.1,.16,'#927680');b(0,.63,-.1,.17,.045,.15,white);b(0,.68,-.1,.04,.2,.07,white);b(0,.86,-.1,.31,.28,.09,white);atlasAnchor('Nightstand',1.91,1.18,.31,nt);
+  var op=ap('Organizer');b=atlasLocal(2.62,.28,0,op);b(0,0,0,.65,.98,.43,black);for(var i=0;i<5;i++){b(0,.045+i*.178,.222,.57,.154,.032,i%2===0?'#b2bbbf':'#8f999e');b(0,.11+i*.178,.247,.20,.026,.018,'#d6d8d4')}b(-.18,.99,0,.16,.09,.28,'#96474d');b(.16,.99,.015,.18,.11,.28,black);atlasAnchor('Organizer',2.62,1.12,.28,op);
+  var bp=ap('Book Shelf');atlasShelf(3.58,.27,.86,1.84,.47,0,bp,false);
+  b=atlasLocal(3.58,.95,Math.PI/2,null);for(var y of [0,.45]){b(0,y,0,.73,.42,.56,'#35434d');b(0,y+.42,0,.78,.035,.61,'#25333b')}b(-.13,.93,0,.43,.28,.40,white);b(.23,.93,0,.21,.39,.37,black);
+  var dp=ap('Primary Desk');b=atlasTable(3.69,2.13,Math.PI/2,1.36,.62,.76,dp);b(-.13,.76,-.19,.45,.045,.18,black);b(-.13,.81,-.21,.07,.17,.08,black);b(-.13,.97,-.23,.78,.45,.065,black);b(-.13,1,-.19,.72,.40,.018,'#101820');b(-.12,.76,.135,.46,.036,.15,black);b(.49,.76,.12,.10,.034,.07,'#5e656a');b(.50,.76,-.11,.25,.07,.23,'#b5b6b4');atlasAnchor('Desk',3.69,1.52,2.13,dp);
+  b=atlasLocal(2.87,2.13,Math.PI/2,null);b(0,0,0,.08,.39,.08,'#747b7f');b(0,.04,0,.68,.055,.08,'#747b7f');b(0,.04,0,.08,.055,.68,'#747b7f');b(0,.40,0,.52,.14,.49,black);b(0,.48,.245,.54,.68,.13,black);for(var k of [-1,1]){b(k*.29,.47,0,.06,.27,.055,black);b(k*.29,.69,0,.085,.05,.36,black)}
+  var fp=ap('Filing Cabinet');atlasDrawers(3.81,3.30,.43,.82,.53,Math.PI/2,fp,3,false,'#313638');atlasAnchor('Filing cabinet',3.81,1.04,3.27,fp);
+  var rack=ap('Wall-Mounted Coat Rack');b=atlasLocal(3.88,3.02,Math.PI/2,rack);b(0,1.53,0,.82,.055,.05,'#4b4944');for(var i=0;i<5;i++)b(-.32+i*.16,.86,.03,.15,.64,.11,['#4c4f4e','#2c2e34','#ac6539','#62675d','#817a6b'][i]);atlasAnchor('Coat rack',3.88,1.75,3.02,rack);
+  var dr=ap('Dresser');atlasDrawers(.33,3.42,.95,1.20,.52,-Math.PI/2,dr,5,true,'#bd7944');b=atlasLocal(.33,3.42,-Math.PI/2,dr);b(-.18,1.25,0,.34,.22,.31,black);b(.22,1.25,0,.38,.29,.32,'#363b36');atlasAnchor('Dresser',.33,1.63,3.42,dr);
+  atlasShelf(.43,4.56,.70,1.77,.49,Math.PI,ap('Closet','Closet Bookshelf'),true);
+  b=atlasLocal(1.55,4.62,Math.PI,null);b(0,.67,0,1.35,.15,.33,black);for(var i=0;i<28;i++){b(-.635+i*.047,.82,.055,.043,.013,.19,white);if(i%7!==2&&i%7!==6)b(-.613+i*.047,.835,-.008,.025,.027,.095,black)}for(var k of [-1,1])b(k*.60,0,-.015,.09,.67,.30,black);b(0,.82,-.12,.49,.18,.035,black);b=atlasLocal(1.55,4.03,0,null);b(0,.43,0,.66,.085,.29,black);for(var j of [-1,1])for(var k of [-1,1])b(k*.28,0,j*.105,.055,.43,.055,black);
+  var rp=ap('Closet','Rail Shelf');b=atlasLocal(1.52,4.72,Math.PI,rp);b(0,1.98,0,1.68,.035,.47,'#d4c5d9');for(var i=0;i<3;i++){b(-.54+i*.52,2.015,0,.46,.27,.42,['#a0a6ae','#706879','#49454f'][i]);b(-.54+i*.52,2.285,0,.49,.035,.44,'#68606e')}b(0,1.86,.18,1.62,.035,.035,'#86818c');for(var j=0;j<4;j++)b(-.56+j*.17,1.06,.14,.14,.77,.20,['#665b51','#30363f','#505055','#aea697'][j]);atlasAnchor('Closet rail',1.52,2.36,4.67,rp);
+  var sp=ap('Over the Door Shoe Organizer');for(var i=0;i<5;i++)for(var j=0;j<3;j++)atlasBox(3.05+j*.21,.5+i*.275,AL-.075,.17,.20,.1,(i+j)%3===0?'#363d40':'#b9b7a9',sp);atlasAnchor('Shoe organizer',3.26,1.92,AL-.05,sp);
+}
+function atlasDot(a,b){return a[0]*b[0]+a[1]*b[1]+a[2]*b[2]}
+function atlasShade(hex,k){return '#'+hex.slice(1).match(/../g).map(function(a){return Math.min(255,Math.round(parseInt(a,16)*k)).toString(16).padStart(2,'0')}).join('')}
+function atlasSelected(p){return p&&atlasPath.length>1&&(p.join('::')===atlasPath.slice(0,p.length).join('::')||atlasPath.join('::')===p.slice(0,atlasPath.length).join('::'))}
+function atlasRender(){
+  if($('viewRoom').hidden)return;
+  var cv=atlasCanvas,ctx=atlasCtx,w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;
+  var dpr=Math.min(2,window.devicePixelRatio||1);if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);atlasHits=[];
+  var cy=Math.cos(atlasYaw),sy=Math.sin(atlasYaw),ce=Math.cos(atlasElev),se=Math.sin(atlasElev);
+  var camera=[sy*ce,se,cy*ce],right=[cy,0,-sy],up=[-sy*se,ce,-cy*se],scale=Math.min(w/6.6,h/5.45)*atlasZoom,center=[AW/2,.72,(AL+AC)/2];
+  function project(p){var q=p.map(function(v,i){return v-center[i]});return [w/2+atlasDot(q,right)*scale,h/2-atlasDot(q,up)*scale,atlasDot(q,camera)]}
+  function poly(q,fill,stroke){ctx.beginPath();q.forEach(function(p,i){if(i)ctx.lineTo(p[0],p[1]);else ctx.moveTo(p[0],p[1])});ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=.62;ctx.stroke()}}
+  function pp(points,color,stroke){poly(points.map(project),color,stroke)}
+  pp([[0,-.10,0],[AW,-.10,0],[AW,-.10,AL],[2.4,-.10,AL],[2.4,-.10,AL+AC],[0,-.10,AL+AC]],'#65513e');
+  for(var i=0;i<20;i++){var x=i*AW/20,xx=(i+1)*AW/20,max=xx<=2.4?AL+AC:AL,z=0,j=0;while(z<max-.0001){var zz=Math.min(max,z+(j===0?.38+i%4*.18:.92));pp([[x,0,z],[xx,0,z],[xx,0,zz],[x,0,zz]],atlasShade('#c49a6b',.98+((i*7+j*3)%9)*.012),'#9f7955');z=zz;j++}}
+  var vis={north:camera[2]>.08,south:camera[2]<-.08,west:camera[0]>.08,east:camera[0]<-.08,closetback:camera[2]<-.08,closetwest:camera[0]>.08,closeteast:camera[0]<-.08};
+  function sort(fs){return fs.filter(function(f){return atlasDot(f.n,camera)>.0001}).map(function(f){var q=f.p.map(project),d=q.reduce(function(s,p){return s+p[2]},0)/q.length;return {f:f,q:q,d:d}}).sort(function(a,b){return a.d-b.d})}
+  function draw(o){var f=o.f;poly(o.q,atlasShade(f.color,f.f),atlasSelected(f.path)?'#d5b2ff':'rgba(36,31,25,.15)');if(f.path)atlasHits.push({p:o.q,path:f.path})}
+  if(!atlasTopMode)sort(atlasFaces.filter(function(f){return f.wall&&vis[f.wall]})).forEach(draw);
+  sort(atlasFaces.filter(function(f){return !f.wall})).forEach(draw);
+  ctx.font='500 '+Math.max(11,Math.min(13,w/49))+'px Inter,system-ui,sans-serif';ctx.textBaseline='middle';
+  var used=[],labels=atlasLabels.map(function(l){return {l:l,q:project(l.p)}}).sort(function(a,b){return a.q[1]-b.q[1]});
+  labels.forEach(function(o){var l=o.l,q=o.q,node=tree&&findNode(l.path);if(!node)return;var str=l.name+' · '+node.total,tw=ctx.measureText(str).width+12,th=22,x=Math.max(3,Math.min(w-tw-3,q[0]-tw/2)),y=Math.max(3,q[1]-th-7);for(var i=0;i<12&&used.some(function(r){return x<r.x+r.w+3&&x+tw+3>r.x&&y<r.y+r.h+3&&y+th+3>r.y});i++)y+=th+3;y=Math.min(h-th-3,y);used.push({x:x,y:y,w:tw,h:th});ctx.beginPath();ctx.moveTo(q[0],q[1]);ctx.lineTo(x+tw/2,y+th/2);ctx.strokeStyle='#c3a6e3';ctx.lineWidth=.8;ctx.stroke();ctx.fillStyle=atlasSelected(l.path)?'#755194':'#241e2c';ctx.beginPath();ctx.roundRect(x,y,tw,th,4);ctx.fill();ctx.fillStyle='#f8f4ff';ctx.fillText(str,x+6,y+th/2);atlasHits.push({rect:[x,y,tw,th],path:l.path})});
+}
+function atlasContains(p,x,y){var c=false;for(var i=0,j=p.length-1;i<p.length;j=i++){if(((p[i][1]>y)!==(p[j][1]>y))&&x<(p[j][0]-p[i][0])*(y-p[i][1])/(p[j][1]-p[i][1])+p[i][0])c=!c}return c}
+function atlasPick(x,y){for(var i=atlasHits.length-1;i>=0;i--){var a=atlasHits[i],r=a.rect;if(r?x>=r[0]&&x<=r[0]+r[2]&&y>=r[1]&&y<=r[1]+r[3]:atlasContains(a.p,x,y)){if(tree&&findNode(a.path)){atlasSelect(a.path);return}}}}
+function atlasSelect(path){atlasPath=path.slice();$('atlasFilter').value='';atlasPanel();atlasRender()}
+function atlasPanel(){
+  var node=tree&&findNode(atlasPath);
+  $('atlasName').textContent=atlasPath[atlasPath.length-1];$('atlasCount').textContent=node?node.total+' items':'Not synced';
+  $('atlasCrumbs').innerHTML=atlasPath.map(function(p,i){return (i?' <span>›</span> ':'')+'<button data-level="'+i+'" '+(i===atlasPath.length-1?'aria-current="location"':'')+'>'+esc(p)+'</button>'}).join('');
+  $('atlasCrumbs').querySelectorAll('[data-level]').forEach(function(b){b.onclick=function(){atlasSelect(atlasPath.slice(0,Number(b.dataset.level)+1))}});
+  var keys=node?Object.keys(node.children).sort(function(a,b){return a.localeCompare(b,undefined,{numeric:true,sensitivity:'base'})}):[];
+  $('atlasLocations').innerHTML=keys.map(function(k){return '<button class="atlas-node" data-child="'+esc(k)+'">'+esc(k)+'<span>'+node.children[k].total+'</span></button>'}).join('');
+  $('atlasLocations').querySelectorAll('[data-child]').forEach(function(b){b.onclick=function(){atlasSelect(atlasPath.concat([b.dataset.child]))}});
+  atlasList();
+}
+function atlasList(){var node=tree&&findNode(atlasPath),q=$('atlasFilter').value.toLowerCase().trim();var all=node?collectItems(node,true):[];var hits=all.filter(function(i){return [i.name,i.category,i.location,i.keywords].join(' ').toLowerCase().includes(q)}).sort(function(a,b){return String(a.name||'').localeCompare(String(b.name||''))});$('atlasShown').textContent=hits.length+' of '+all.length+' items · includes nested storage';$('atlasList').innerHTML=hits.length?'<div class="mob-list">'+hits.map(itemRow).join('')+'</div>':'<div class="atlas-empty">No matching inventory items.</div>';bindRows($('atlasList'))}
+function atlasStop(){atlasAnimating=false;cancelAnimationFrame(atlasFrame);$('atlasOrbit').setAttribute('aria-pressed','false')}
+function atlasShow(){showView('room');atlasSelect(['Bedroom']);requestAnimationFrame(atlasRender)}
+function atlasSetTop(v){atlasStop();atlasTopMode=v;atlasElev=v?Math.PI/2:.83;atlasYaw=v?0:-.58;$('atlasIso').setAttribute('aria-pressed',String(!v));$('atlasTop').setAttribute('aria-pressed',String(v));atlasRender()}
+$('atlasBack').onclick=function(){atlasStop();showHome()};
+$('atlasHomeBtn').onclick=atlasShow;$('atlasDrillBtn').onclick=atlasShow;
+$('atlasIso').onclick=function(){atlasSetTop(false)};$('atlasTop').onclick=function(){atlasSetTop(true)};
+$('atlasReset').onclick=function(){atlasZoom=1;atlasSetTop(false)};
+$('atlasPlus').onclick=function(){atlasZoom=Math.min(1.9,atlasZoom+.13);atlasRender()};$('atlasMinus').onclick=function(){atlasZoom=Math.max(.65,atlasZoom-.13);atlasRender()};
+$('atlasOrbit').onclick=function(){if(atlasAnimating){atlasStop();return}if(atlasTopMode)atlasSetTop(false);atlasAnimating=true;$('atlasOrbit').setAttribute('aria-pressed','true');var last=0;function tick(t){if(!atlasAnimating||$('viewRoom').hidden){atlasStop();return}if(last)atlasYaw+=Math.min(32,t-last)*.00023;last=t;atlasRender();atlasFrame=requestAnimationFrame(tick)}atlasFrame=requestAnimationFrame(tick)};
+$('atlasFilter').addEventListener('input',atlasList);
+var atlasDown=null;
+atlasCanvas.addEventListener('pointerdown',function(e){atlasStop();atlasDown={x:e.clientX,y:e.clientY,lastX:e.clientX,lastY:e.clientY,drag:false};atlasCanvas.setPointerCapture(e.pointerId);atlasCanvas.style.cursor='grabbing'});
+atlasCanvas.addEventListener('pointermove',function(e){if(!atlasDown)return;var p=atlasDown;if(Math.hypot(e.clientX-p.x,e.clientY-p.y)>5)p.drag=true;if(p.drag){atlasYaw-=(e.clientX-p.lastX)*.009;if(!atlasTopMode)atlasElev=Math.max(.28,Math.min(1.52,atlasElev+(e.clientY-p.lastY)*.007));atlasRender()}p.lastX=e.clientX;p.lastY=e.clientY});
+atlasCanvas.addEventListener('pointerup',function(e){if(atlasDown&&!atlasDown.drag){var r=atlasCanvas.getBoundingClientRect();atlasPick(e.clientX-r.left,e.clientY-r.top)}atlasDown=null;atlasCanvas.style.cursor='grab'});
+atlasCanvas.addEventListener('pointercancel',function(){atlasDown=null;atlasCanvas.style.cursor='grab'});
+atlasCanvas.addEventListener('wheel',function(e){e.preventDefault();atlasZoom=Math.max(.65,Math.min(1.9,atlasZoom*Math.exp(-e.deltaY*.002)));atlasRender()},{passive:false});
+if(typeof ResizeObserver!=='undefined')new ResizeObserver(atlasRender).observe(atlasCanvas);else window.addEventListener('resize',atlasRender);atlasBuild();
 
 load();
 </script>
