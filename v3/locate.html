@@ -431,7 +431,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visibl
           <div class="argus-tools"><button class="argus-btn" id="argusInspect" aria-pressed="false">Inspect contents</button><button class="argus-btn" id="argusIso" aria-pressed="true">3D</button><button class="argus-btn" id="argusTop" aria-pressed="false">Top</button><button class="argus-btn" id="argusPan" aria-pressed="false">Pan / Lock</button><button class="argus-btn" id="argusIsolate" aria-pressed="false">Isolate</button><button class="argus-btn" id="argusOrbit" aria-pressed="false">Orbit</button></div>
           <div class="argus-tools"><button class="argus-btn" id="argusMinus" aria-label="Zoom out">−</button><button class="argus-btn" id="argusPlus" aria-label="Zoom in">+</button><button class="argus-btn" id="argusUp">↑ Parent</button><button class="argus-btn" id="argusFit">Fit selection</button></div>
         </div>
-        <div id="argusInspectionBar" hidden><div class="inspect-copy"><strong id="argusInspectionTitle">Contents</strong><small>Virtual arrangement · actual recorded location, not exact placement</small></div><button class="argus-btn" id="argusInspectionPrev" aria-label="Previous page">‹</button><span id="argusInspectionPage"></span><button class="argus-btn" id="argusInspectionNext" aria-label="Next page">›</button></div><div id="argusInspectDetail" hidden><div class="inspect-copy"><strong id="argusInspectName"></strong><small id="argusInspectMeta"></small></div><button class="argus-btn" id="argusInspectInfo">Details</button><a class="argus-btn" id="argusInspectEdit">Edit</a><button class="argus-btn" id="argusInspectClose" aria-label="Clear selection">×</button></div><canvas id="argusCanvas" tabindex="0" role="img" aria-label="Interactive bedroom. Drag to orbit, Shift-drag to pan, arrow keys to orbit."></canvas>
+        <div id="argusInspectionBar" hidden><div class="inspect-copy"><strong id="argusInspectionTitle">Contents</strong><small>Illustrative items · recorded location, not exact placement</small></div><button class="argus-btn" id="argusInspectionPrev" aria-label="Previous page">‹</button><span id="argusInspectionPage"></span><button class="argus-btn" id="argusInspectionNext" aria-label="Next page">›</button></div><div id="argusInspectDetail" hidden><div class="inspect-copy"><strong id="argusInspectName"></strong><small id="argusInspectMeta"></small></div><button class="argus-btn" id="argusInspectInfo">Details</button><a class="argus-btn" id="argusInspectEdit">Edit</a><button class="argus-btn" id="argusInspectClose" aria-label="Clear selection">×</button></div><canvas id="argusCanvas" tabindex="0" role="img" aria-label="Interactive bedroom. Drag to orbit, Shift-drag to pan, arrow keys to orbit."></canvas>
         <div class="argus-scene-head"><strong id="argusSceneName">Bedroom</strong><span id="argusSceneCount">Loading inventory</span></div>
         <div class="argus-hint">Drag orbit · Shift-drag pan · Alt-drag lock axis · pinch zoom</div>
       </div>
@@ -1125,10 +1125,32 @@ function argusInspectBuild(){
   if(e.kind==='container'){b(x,.03,iz,cw*.64,.24,cd*.46,'#626e80',e);b(x,.27,iz,cw*.68,.045,cd*.50,'#8493a8',e);b(x,.32,iz,cw*.24,.025,.06,'#bac9db',e);}
   else{
    var cat=String(e.item.category||'').toLowerCase(),nm=String(e.name).toLowerCase();
-   if(/clothing|apparel|textile|uniform/.test(cat)){for(var k=0;k<3;k++)b(x,.036+k*.06,iz,cw*.49,.058,cd*.37,k===1?'#687481':c,e,k===2?.08:0);}
+   if(/(?:micro\s?sd|\bsd card|memory card|compact flash|flash to sd|adapter.*sd)/.test(nm)){
+    b(x,.035,iz,cw*.27,.038,cd*.40,'#262d35',e);b(x,.073,iz+.035,cw*.235,.01,cd*.22,c,e);
+    for(var j=0;j<6;j++)b(x-cw*.105+j*cw*.042,.074,iz-cd*.145,cw*.026,.006,cd*.085,'#d4b06d',e);
+   }
+   else if(/stylus|apple pencil|\bpen\b|pencil/.test(nm)){
+    b(x,.037,iz,cw*.56,.045,.052,'#d6d9dd',e,-.12);b(x+cw*.275,.037,iz-cw*.033,.07,.028,.035,'#939aa2',e,-.12);b(x-cw*.24,.08,iz+cw*.029,.035,.008,.05,c,e,-.12);
+   }
+   else if(/\bbatter(?:y|ies)\b/.test(nm)&&!/power bank|charger|fan|handheld/.test(nm)){
+    var n=/9v|2032/.test(nm)?2:4;for(var j=0;j<n;j++){var bx=x+(j-(n-1)/2)*cw*.12;b(bx,.036,iz,cw*.09,.085,cd*.34,'#515662',e);b(bx,.121,iz+cd*.032,cw*.09,.008,cd*.23,c,e);b(bx,.04,iz-cd*.18,cw*.055,.07,.04,'#bcc2c9',e)}
+   }
+   else if(/wireless.*(?:charger|qi)|(?:charger|qi).*wireless|charging pad/.test(nm)){
+    b(x,.035,iz,cw*.41,.05,cd*.41,'#282d34',e);b(x,.085,iz,cw*.35,.014,cd*.35,'#68727c',e);b(x,.10,iz,cw*.21,.008,cd*.19,'#303840',e);b(x,.1,iz+cd*.155,.035,.015,.015,c,e)
+   }
+   else if(/power bank|powerbank|portable charger|portable wireless|external hard drive|external.*drive|\bssd\b/.test(nm)){
+    b(x,.035,iz,cw*.52,.115,cd*.28,'#30363e',e);b(x,.15,iz,cw*.49,.012,cd*.265,'#56616e',e);b(x+cw*.18,.055,iz+cd*.145,.06,.035,.012,'#c8cbd0',e);for(var j=0;j<4;j++)b(x+cw*.10+j*.025,.164,iz-cd*.09,.012,.006,.012,j===0?c:'#989fa8',e);
+   }
+   else if(/flash drive|thumb drive|usb stick/.test(nm)){
+    b(x-.025,.035,iz,cw*.33,.07,cd*.16,'#303b48',e);b(x+cw*.21,.036,iz,cw*.14,.05,cd*.105,'#bdc2c8',e);b(x-.025,.107,iz,cw*.20,.01,cd*.09,c,e)
+   }
+   else if(/\b(?:cable|cord|wire)\b/.test(nm)&&!/clip|organizer/.test(nm)){
+    for(var j=0;j<20;j++){var a=j*Math.PI/10;b(x+Math.cos(a)*.16,.045,iz+Math.sin(a)*.14,.058,.045,.036,'#343b44',e,-a+Math.PI/2)}b(x+.19,.04,iz+.04,.11,.07,.07,'#969da4',e);b(x-.18,.04,iz-.04,.075,.055,.05,c,e)
+   }
+   else if(/clothing|apparel|textile|uniform/.test(cat)){for(var k=0;k<3;k++)b(x,.036+k*.06,iz,cw*.49,.058,cd*.37,k===1?'#687481':c,e,k===2?.08:0);}
    else if(/document|paper|book|manual/.test(cat+' '+nm)){b(x,.035,iz,cw*.50,.047,cd*.43,c,e);b(x,.082,iz,cw*.46,.028,cd*.38,'#dfded6',e);for(var j=0;j<3;j++)b(x,.111,iz-.07+j*.055,cw*.27,.004,.012,'#8d9698',e);}
    else if(/electronic|computer|device|phone/.test(cat)){b(x,.036,iz,cw*.47,.07,cd*.38,'#323f50',e);b(x,.106,iz,cw*.40,.012,cd*.29,'#8697a9',e);b(x,.119,iz+cd*.12,cw*.07,.01,.02,c,e);}
-   else if(/cable|cord|wire/.test(nm)){for(var j=0;j<12;j++){var a=j*Math.PI/6;b(x+Math.cos(a)*.16,.045,iz+Math.sin(a)*.14,.10,.055,.04,c,e,-a+Math.PI/2)}b(x+.19,.04,iz+.04,.11,.07,.07,'#969da4',e);}
+   else if(/clip|organizer/.test(nm)){for(var j=0;j<3;j++){b(x+(j-1)*cw*.14,.035,iz,cw*.10,.075,cd*.22,'#5b6571',e);b(x+(j-1)*cw*.14,.11,iz,cw*.06,.015,cd*.15,c,e)}}
    else{b(x,.035,iz,cw*.46,.14,cd*.35,c,e);b(x,.175,iz,cw*.46,.025,cd*.35,argusShade(c,.8),e);b(x,.202,iz,cw*.20,.012,.065,'#d5d9dc',e);}
   }
   argusInspectLabels.push({entry:e,p:[x,.035,z+cd*.26],cell:cw});
@@ -1138,13 +1160,13 @@ function argusInspectBuild(){
 function argusDrawInspectionLabels(ctx,project,scale,v){
  ctx.textAlign='center';ctx.textBaseline='middle';var items=argusInspectLabels.slice().sort(function(a,b){return project(a.p)[2]-project(b.p)[2]});
  if(!items.length){ctx.font='600 14px Inter,system-ui';ctx.fillStyle='#dee0e7';ctx.fillText('No records directly in this location',v.x+v.w/2,v.y+v.h/2)}
- items.forEach(function(o){var e=o.entry,q=project(o.p),fs=Math.max(9,Math.min(13,scale*.10)),ww=Math.max(50,Math.min(o.cell*scale*.90,190)),hh=fs*3.05,x=q[0]-ww/2,y=q[1]-hh/2;
+ items.forEach(function(o){var e=o.entry,q=project(o.p),fs=Math.max(9,Math.min(13,scale*.10)),ww=Math.max(50,Math.min(o.cell*scale*.90,190)),hh=fs*3.45,x=q[0]-ww/2,y=q[1]-hh/2;
  if(x+ww<v.x||x>v.x+v.w||y+hh<v.y||y>v.y+v.h)return;
  var selected=e.kind==='item'&&String(e.item.id)===String(argusInspectSelected);ctx.fillStyle=selected?'#685395':'#191d26';ctx.strokeStyle=selected?'#d4baff':'#565e6b';ctx.lineWidth=selected?1.5:.7;ctx.beginPath();ctx.roundRect(x,y,ww,hh,4);ctx.fill();ctx.stroke();
  ctx.font='600 '+fs+'px Inter,system-ui';ctx.fillStyle='#f3f3f8';
  var words=String(e.name).split(/\s+/),lines=[''];words.forEach(function(word){var i=lines.length-1,t=(lines[i]+' '+word).trim();if(ctx.measureText(t).width<=ww-9||!lines[i])lines[i]=t;else if(i===0)lines.push(word);else lines[1]+=' '+word});
  lines=lines.slice(0,2).map(function(t){if(ctx.measureText(t).width<=ww-9)return t;while(t.length&&ctx.measureText(t+'…').width>ww-9)t=t.slice(0,-1);return t+'…'});
- lines.forEach(function(t,i){ctx.fillText(t,q[0],y+fs*(.72+i))});ctx.font='500 '+Math.max(8,fs-2)+'px Inter,system-ui';ctx.fillStyle='#bdc5d4';ctx.fillText(e.kind==='container'?e.count+' records · open':(e.item.qty!==''&&e.item.qty!=null?'Qty '+e.item.qty:'Qty not recorded'),q[0],y+hh-fs*.53);
+ lines.forEach(function(t,i){ctx.fillText(t,q[0],y+fs*(.77+i*1.02))});ctx.font='500 '+Math.max(8,fs-2)+'px Inter,system-ui';ctx.fillStyle='#bdc5d4';ctx.fillText(e.kind==='container'?e.count+' records · open':(e.item.qty!==''&&e.item.qty!=null?'Qty '+e.item.qty:'Qty not recorded'),q[0],y+hh-fs*.57);
  argusHits.push({rect:[x,y,ww,hh],entry:e});
  });ctx.textAlign='start';
 }
