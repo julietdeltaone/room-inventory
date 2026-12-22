@@ -272,6 +272,8 @@ body.argus-active>.t-hdr,body.argus-active>#statStrip,body.argus-active>#content
 .argus-toolbar{display:flex;flex:none;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;padding:8px 12px;border-bottom:1px solid var(--a-line);background:#1a1b22}
 .argus-toolbar .argus-btn{min-height:31px;padding:5px 8px}
 #argusCanvas{display:block;flex:1;width:100%;height:0;min-height:0;touch-action:none;cursor:grab}
+#argusCanvas.argus-entering{animation:argus-arrive .46s cubic-bezier(.2,.75,.2,1) both}
+@keyframes argus-arrive{from{opacity:.35;filter:blur(3px)}to{opacity:1;filter:blur(0)}}
 .argus-hint{flex:none;color:var(--a-muted);text-align:center;font-size:11px;padding:9px 12px calc(9px + env(safe-area-inset-bottom))}
 .argus-panel{display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;border-left:1px solid var(--a-line);background:#131419}
 .argus-filterbar{flex:none;display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:12px 15px;border-bottom:1px solid var(--a-line);background:#18191f}
@@ -330,7 +332,7 @@ body.argus-active .modal .mrow{position:sticky;bottom:0;padding:10px 0;backgroun
  #viewRoom.argus-inspect .argus-card,.argus-card{min-height:99px;padding:10px}.argus-card-name{font-size:12px}
  body.argus-active .overlay{align-items:flex-end}body.argus-active .modal{max-width:none;width:100%;max-height:88dvh;border-left:0;padding:18px 14px calc(12px + env(safe-area-inset-bottom))}
 }
-@media(prefers-reduced-motion:reduce){.argus-card{transition:none}}
+@media(prefers-reduced-motion:reduce){.argus-card{transition:none}#argusCanvas.argus-entering{animation:none}}
 </style>
 </head>
 <body>
@@ -439,7 +441,7 @@ body.argus-active .modal .mrow{position:sticky;bottom:0;padding:10px 0;backgroun
  <div class="argus-context">
   <nav class="argus-path" id="argusCrumbs" aria-label="Selected location"></nav>
   <div class="argus-context-main"><div class="argus-title-wrap"><h1 class="argus-title" id="argusName">All locations</h1><span class="argus-count" id="argusCount" aria-live="polite"></span></div>
-  <div class="argus-context-actions"><button class="argus-btn" id="argusUp">↑ Parent</button><div class="argus-view-switch" id="argusViewSwitch" aria-label="View"><button class="argus-btn" id="argusSceneView" aria-pressed="false">3D room</button><button class="argus-btn" id="argusInspect" aria-pressed="true">Contents</button></div><a class="argus-btn argus-primary" id="argusAdd" href="index.html?add=1">＋ Add item</a></div></div>
+  <div class="argus-context-actions"><button class="argus-btn" id="argusUp">↑ Parent</button><div class="argus-view-switch" id="argusViewSwitch" aria-label="View"><button class="argus-btn" id="argusSceneView" aria-pressed="false">3D view</button><button class="argus-btn" id="argusInspect" aria-pressed="true">Contents</button></div><a class="argus-btn argus-primary" id="argusAdd" href="index.html?add=1">＋ Add item</a></div></div>
  </div>
  <div class="argus-grid">
   <div class="argus-stage" id="argusStage">
@@ -681,7 +683,7 @@ function setActiveTab(which){
   });
 }
 function refreshCurrentView(){
-  if(!$('viewRoom').hidden){ argusPanel(); argusRender(); }
+  if(!$('viewRoom').hidden){ if(argusSceneKind==='schematic')argusUseScene(argusPath); argusPanel(); argusRender(); }
   else if(!$('viewDrill').hidden) renderDrill();
   else if(!$('viewTree').hidden) renderTreeView();
   else renderHome();
@@ -1006,7 +1008,7 @@ function argusDrawers(x,z,w,h,d,r,path,rows,split,c){
     b(a,y+.012,0,ww,.025,d-.045,'#66636a',p);b(a-ww/2+.013,y+.02,0,.025,ch*.73,d-.055,c,p);b(a+ww/2-.013,y+.02,0,.025,ch*.73,d-.055,c,p);b(a,y+.02,-d/2+.055,ww,ch*.73,.025,c,p);
     b(a,y,d/2+.004,ww,ch,.038,org?(i%2?'#aeb9bd':'#939fa5'):c,p);
     if(org){b(a,y+.025,d/2+.025,ww*.89,ch*.70,.013,'#929ea4',p);b(a,y+ch*.69,d/2+.049,ww*.37,.026,.025,'#d4d9db',p)}
-    else {b(a,y+ch*.48,d/2+.05,split?.046:.16,.028,.025,split?'#af8e72':'#c4c7c5',p)}
+    else {b(a,y+ch*.48,d/2+.05,split?.046:.16,.028,.025,split?'#af8e72':'#c4c7c5',p);b(a,y+ch*.1,d/2+.026,ww*.90,.008,.01,argusShade(c,.72),p);b(a,y+ch*.88,d/2+.026,ww*.90,.008,.01,argusShade(c,1.12),p)}
     var inner=org?({2:'Digital Storage',4:'R8 Camera Case',5:'Misc Box 1'})[i]:null;
     if(inner){var ip=p.concat([inner]);argusBin(b,a,y+.043,.035,ww*.62,ch*.46,d*.53,'#535963',ip);argusStorage(x,z,r,ip,a,y+ch*.62,d*.50,Math.max(ww,ch)*1.55)}
     else for(var j=0;j<3;j++)b(a+(j-1)*ww*.27,y+.04,-.03+(j%2)*.06,ww*.22,ch*.25,d*.35,['#55575c','#8e8d80','#343a42'][j],p);
@@ -1039,6 +1041,37 @@ function argusBuild(){
   var rp=ap('Closet','Rail Shelf');b=argusLocal(1.52,4.72,Math.PI,rp);b(0,1.98,0,1.68,.035,.47,'#d4c5d9');for(var i=0;i<3;i++){b(-.54+i*.52,2.015,0,.46,.27,.42,['#a0a6ae','#706879','#49454f'][i]);b(-.54+i*.52,2.285,0,.49,.035,.44,'#68606e')}b(0,1.86,.18,1.62,.035,.035,'#86818c');for(var j=0;j<4;j++)b(-.56+j*.17,1.06,.14,.14,.77,.20,['#665b51','#30363f','#505055','#aea697'][j]);argusAnchor('Closet rail',1.52,2.36,4.67,rp);argusTarget(rp,1.52,1.67,4.67,Math.PI,1.8);argusTarget(ap('Closet'),1.2,1.15,4.54,Math.PI,2.65);argusAnchor('Closet',1.2,2.25,4.52,ap('Closet'));
   var sp=ap('Over the Door Shoe Organizer');for(var i=0;i<5;i++)for(var j=0;j<3;j++)argusBox(3.05+j*.21,.5+i*.275,AL-.075,.17,.20,.1,(i+j)%3===0?'#363d40':'#b9b7a9',sp);argusAnchor('Shoe organizer',3.26,1.92,AL-.05,sp);argusTarget(sp,3.26,1.2,AL-.05,Math.PI,1.7);argusTarget(rack,3.88,1.3,3.02,Math.PI/2,1.3);
 }
+// The bedroom is a measured scene. Other locations are schematic, built from
+// the live tree so an unmodelled drawer or nested box is never a dead end.
+var argusRoomScene=null,argusSceneKind='room';
+function argusUseScene(path){
+ var exact=argusRoomScene&&path[0]==='Bedroom'&&(path.length===1||!!argusRoomScene.targets[argusKey(path)]);
+ if(exact){argusFaces=argusRoomScene.faces;argusLabels=argusRoomScene.labels;argusTargets=argusRoomScene.targets;argusDrawersMotion=argusRoomScene.motion;argusSceneKind='room';return}
+ argusFaces=[];argusLabels=[];argusTargets={};argusDrawersMotion={};argusGroup=null;argusSceneKind='schematic';
+ var node=tree&&findNode(path),children=node?Object.keys(node.children).sort(function(a,b){return argusSortKey(a)-argusSortKey(b)||a.localeCompare(b,undefined,{numeric:true})}):[];
+ var cx=AW/2,cz=(AL+AC)/2;
+ // Tray and subtly raised rim: this is a navigable diagram, not a claim
+ // about the physical appearance of a container.
+ argusBox(cx,.035,cz,3.45,.09,3.55,'#34313b',path);
+ argusBox(cx,.13,cz-1.74,3.42,.13,.055,'#65586c',path);
+ argusBox(cx-1.69,.13,cz,.055,.13,3.5,'#65586c',path);
+ argusBox(cx+1.69,.13,cz,.055,.13,3.5,'#65586c',path);
+ argusTarget(path,cx,.35,cz,0,4.15);
+ if(!children.length){
+   argusBox(cx,.16,cz,2.35,.10,2.25,'#6a6070',path);
+   argusBox(cx,.26,cz,2.12,.035,2.02,'#797080',path);
+   return;
+ }
+ var cols=Math.ceil(Math.sqrt(children.length)),rows=Math.ceil(children.length/cols),cellX=3.05/cols,cellZ=3.05/rows;
+ children.forEach(function(name,i){
+   var child=path.concat([name]),x=cx-1.525+cellX*(i%cols+.5),z=cz-1.525+cellZ*(Math.floor(i/cols)+.5),w=cellX*.78,d=cellZ*.76,h=Math.min(.55,Math.max(.12,Math.min(cellX,cellZ)*.4));
+   var drawer=/drawer/i.test(name),color=drawer?'#9b775d':/shelf/i.test(name)?'#887565':'#777386';
+   argusBox(x,.16,z,w,h,d,color,child);
+   argusBox(x,.16+h,z,w*.91,.025,d*.9,'#a79bad',child);
+   if(drawer)argusBox(x,.16+h*.45,z+d/2+.012,Math.min(w*.35,.16),.025,.025,'#ded2be',child);
+   argusRegister(child,x,.16+h,z,0,Math.max(w,d)*2.6);
+ });
+}
 function argusDot(a,b){return a[0]*b[0]+a[1]*b[1]+a[2]*b[2]}
 function argusShade(hex,k){return '#'+hex.slice(1).match(/../g).map(function(a){return Math.min(255,Math.round(parseInt(a,16)*k)).toString(16).padStart(2,'0')}).join('')}
 function argusSelected(p){return p&&argusPath.length>1&&(p.join('::')===argusPath.slice(0,p.length).join('::')||argusPath.join('::')===p.slice(0,argusPath.length).join('::'))}
@@ -1060,8 +1093,8 @@ function argusTriangleDepth(q,x,y){
 
 function argusViewport(){var r=argusCanvas.getBoundingClientRect();return {x:12,y:8,w:Math.max(1,r.width-24),h:Math.max(1,r.height-16)}}
 function argusScale(v){return Math.min(v.w/6.6,v.h/5.45)*argusZoom}
-function argusCanModel(p){return p[0]==='Bedroom'&&(p.length===1||Boolean(argusTargets[argusKey(p)]))}
-function argusAutoInspect(p){if(!argusCanModel(p))return true;if(p.length===1)return false;var node=tree&&findNode(p);return !node||!Object.keys(node.children).length||/drawer|^shelf |^\d+(st|nd|rd|th) shelf|top of shelf|basket|bin|tote|^box\b/i.test(p[p.length-1])}
+function argusCanModel(p){return !!(tree&&findNode(p))}
+function argusAutoInspect(p){return false}
 function argusIcon(kind,it){
  var n=String(it&&it.name||'').toLowerCase(),c=String(it&&it.category||'').toLowerCase(),k=kind==='container'?'box':'package';
  if(kind==='item'){
@@ -1156,15 +1189,18 @@ function argusFocus(path){
   if(open&&target){to[0]-=Math.sin(-target.yaw)*.16;to[2]+=Math.cos(-target.yaw)*.16;elev=.63;yaw+=.24}
   var sy=argusYaw,se=argusElev,sz=argusZoom,dy=((yaw-sy+Math.PI*3)%(Math.PI*2))-Math.PI,started=performance.now(),startMotion=Object.assign({},argusDrawersMotion);
   argusTopMode=false;$('argusIso').setAttribute('aria-pressed','true');$('argusTop').setAttribute('aria-pressed','false');
-  var duration=matchMedia('(prefers-reduced-motion: reduce)').matches?1:820;
-  function tick(t){var q=Math.min(1,(t-started)/duration),e=q*q*(3-2*q);argusCenter=from.map(function(x,i){return x+(to[i]-x)*e});argusYaw=sy+dy*e;argusElev=se+(elev-se)*e;argusZoom=sz+(zoom-sz)*e;Object.keys(argusDrawersMotion).forEach(function(k){argusDrawersMotion[k]=startMotion[k]+((k===open?1:0)-startMotion[k])*e});argusRender();if(q<1&&!$('viewRoom').hidden)argusTween=requestAnimationFrame(tick);else argusTween=0}
+  var duration=matchMedia('(prefers-reduced-motion: reduce)').matches?1:960;
+  function ease(q){return q*q*q*(q*(q*6-15)+10)}
+  function tick(t){var q=Math.min(1,(t-started)/duration),e=ease(q),dq=duration===1?1:Math.max(0,Math.min(1,(q-.12)/.80)),de=ease(dq);argusCenter=from.map(function(x,i){return x+(to[i]-x)*e});argusYaw=sy+dy*e;argusElev=se+(elev-se)*e;argusZoom=sz+(zoom-sz)*e;Object.keys(argusDrawersMotion).forEach(function(k){argusDrawersMotion[k]=startMotion[k]+((k===open?1:0)-startMotion[k])*de});argusRender();if(q<1&&!$('viewRoom').hidden)argusTween=requestAnimationFrame(tick);else argusTween=0}
   argusTween=requestAnimationFrame(tick)
 }
 
 function argusSelect(path,skipHistory,view){
  if(!Array.isArray(path))path=[];if(tree&&!findNode(path))path=[];
  if(!skipHistory&&argusKey(path)!==argusKey(argusPath))argusHistory.push(argusPath.slice());
- argusPath=path.slice();argusInspectMode=view==='contents'||(view!=='scene'&&argusAutoInspect(path))||!argusCanModel(path);
+ var oldScene=argusSceneKind;argusPath=path.slice();argusUseScene(argusPath);argusInspectMode=view==='contents'||(view!=='scene'&&argusAutoInspect(path))||!argusCanModel(path);
+ if(oldScene!==argusSceneKind||argusSceneKind==='schematic'){argusCanvas.classList.remove('argus-entering');void argusCanvas.offsetWidth;argusCanvas.classList.add('argus-entering')}
+ document.querySelector('.argus-hint').textContent=argusSceneKind==='room'?'Drag to orbit · Shift-drag to pan · Scroll or pinch to zoom':'Schematic view · Select a location · Drag to orbit';
  argusInspectSelected=null;argusIsolated=false;$('argusIsolate').setAttribute('aria-pressed','false');argusUpdateInspectUI();
  $('argusFilter').value='';$('argusCategory').value='';$('argusScope').value='direct';argusPanel();
  $('argusUp').disabled=!path.length;$('argusBack').disabled=!argusHistory.length&&!path.length;$('argusContent').scrollTop=0;argusFocus(path);
@@ -1227,9 +1263,10 @@ argusCanvas.addEventListener('pointerup',function(e){var multi=argusPointers.siz
 argusCanvas.addEventListener('pointercancel',function(e){argusPointers.delete(e.pointerId);argusDown=null;argusPinch=0;argusCentroid=null;argusCanvas.style.cursor=argusPanMode?'move':'grab'});
 argusCanvas.addEventListener('wheel',function(e){e.preventDefault();argusCancelTween();if(e.shiftKey)argusPan(e.deltaX||0,-e.deltaY);else{var r=argusCanvas.getBoundingClientRect(),v=argusViewport(),x=e.clientX-r.left-v.x-v.w/2,y=e.clientY-r.top-v.y-v.h/2,z=argusZoom;argusZoom=Math.max(.55,Math.min(9,z*Math.exp(-e.deltaY*.002)));argusPan(x*(1-argusZoom/z),y*(1-argusZoom/z))}argusRender()},{passive:false});
 argusCanvas.addEventListener('keydown',function(e){var k=e.key;if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','=','-','Home','Escape'].includes(k))return;e.preventDefault();argusCancelTween();argusStop();var dx=k==='ArrowLeft'?-25:k==='ArrowRight'?25:0,dy=k==='ArrowUp'?-25:k==='ArrowDown'?25:0;if(dx||dy){if(e.shiftKey||argusPanMode||argusTopMode)argusPan(dx,dy);else{argusYaw-=dx*.008;argusElev=Math.max(.06,Math.min(1.55,argusElev+dy*.006))}}else if(k==='Home')argusSelect(['Bedroom']);else if(k==='Escape'&&argusHistory.length)argusSelect(argusHistory.pop(),true);else if(k==='+'||k==='=')argusZoom=Math.min(9,argusZoom*1.18);else if(k==='-')argusZoom=Math.max(.55,argusZoom/1.18);argusRender()});
-if(typeof ResizeObserver!=='undefined')new ResizeObserver(argusRender).observe(argusCanvas);else window.addEventListener('resize',argusRender);argusBuild();
+if(typeof ResizeObserver!=='undefined')new ResizeObserver(argusRender).observe(argusCanvas);else window.addEventListener('resize',argusRender);argusBuild();argusRoomScene={faces:argusFaces,labels:argusLabels,targets:argusTargets,motion:argusDrawersMotion};
 
 load();
 </script>
 </body>
 </html>
+
