@@ -707,7 +707,7 @@ textarea:focus-visible, [tabindex]:focus-visible {
       <span class="sync-dot" id="syncDot"></span><span id="syncText">loading</span>
     </span>
     <span class="hdr-count" id="itemCount"></span>
-    <a class="btn-ghost" href="locate.html">Locate →</a>
+    <a class="btn-ghost" href="locate.html">Locator</a><a class="btn-ghost rose" id="argusEditorLink" href="locate.html?room=1">Bedroom 3D ↗</a>
   </div>
 </header>
 
@@ -844,7 +844,7 @@ textarea:focus-visible, [tabindex]:focus-visible {
 <div class="overlay" id="overlay">
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="edTitle">
     <h2 id="edTitle">Add Item</h2>
-    <div class="destline" id="edDestLine"><span id="edDestLabel">Destination:</span> <b id="edDestPath">—</b></div>
+    <div class="destline" id="edDestLine"><span id="edDestLabel">Destination:</span> <b id="edDestPath">—</b> <a id="edLocate" class="btn-ghost" href="locate.html?room=1" hidden>Show in 3D ↗</a></div>
     <div class="grid">
       <label class="f full suggest-wrap">Item Name <span class="req">*</span><input id="ed_name" maxlength="200" autocomplete="off"><span class="suggest" id="ed_suggest" hidden></span></label>
       <label class="f full">Location<input id="ed_location" list="locList" placeholder="Bedroom > Shelf…">
@@ -981,6 +981,7 @@ var editingId = null;      // id of item open in editor (null = new)
 var sortKey = 'name', sortDir = 1;
 var tree = null;
 var expanded = {};         // path -> true
+var argusEntryHandled=false;
 var locFilter = null;      // path string filtering the table (subtree), or null
 var viewFilter = 'all';    // all | inuse | hasdigital | nodigital
 var fillFilter = 'all';    // all | Full | Most | Half | Low | Empty | set
@@ -1081,10 +1082,12 @@ async function load(){
   buildBulkOptions();
   renderTree();
   render();
-  // ?add=1 deep link (from the Locate tab bar): open the add-item editor
-  if(new URLSearchParams(location.search).get('add') === '1'){
-    history.replaceState(null, '', location.pathname);
-    openEditor(null);
+  if(!argusEntryHandled){
+    argusEntryHandled=true;var params=new URLSearchParams(location.search),loc=params.get('loc'),id=params.get('item');
+    if(loc){locFilter=loc;$('locAllBtn').classList.toggle('active',!locFilter);paintLocChip();renderTree();render()}
+    if(id!=null){var selected=items.find(function(i){return String(i.id)===id});if(selected)openEditor(selected)}
+    else if(params.get('add')==='1')openEditor(null);
+    if(id!=null||params.get('add')==='1'){var u=new URL(location.href);u.searchParams.delete('item');u.searchParams.delete('add');history.replaceState(null,'',u.href)}
   }
 }
 
@@ -1238,6 +1241,7 @@ function paintLocChip(){
     chip.classList.remove('show');
   }
   updateDestChip();
+  var loc=locFilter&&locFilter.split(' > ')[0]==='Bedroom'?locFilter:'Bedroom';$('argusEditorLink').href='locate.html?room=1&loc='+encodeURIComponent(loc);
 }
 /* quick-add destination indicator: shows exactly where a new item will land */
 function updateDestChip(force){
@@ -1789,6 +1793,7 @@ function renderHistory(item){
 
 function openEditor(item){
   editingId = item ? item.id : null;
+  var current=item?String(item.location||''):String(locFilter||'');$('edLocate').hidden=current.split(' > ')[0]!=='Bedroom';$('edLocate').href='locate.html?room=1&loc='+encodeURIComponent(current)+(item?'&item='+encodeURIComponent(String(item.id)):'');
   $('edTitle').textContent = item ? 'Edit Item' : 'Add Item';
   $('edDelete').hidden = !item;
   $('edDupe').hidden = !item;
