@@ -519,8 +519,8 @@ body.argus-active .modal .mrow{position:sticky;bottom:0;padding:10px 0;backgroun
 .clothing-card-media>*{grid-area:picture}
 .clothing-card-media .clothing-fallback{display:flex;flex-direction:column;align-items:center;gap:8px;font:10px var(--font-ui);color:#a2a3ae;text-align:center;padding:6px}
 .clothing-card-media .clothing-fallback svg{width:34px;height:34px;stroke:#b7a6e8}
-.clothing-card-media img{width:100%;height:100%;object-fit:contain;display:none;background:#faf9f6}
-.clothing-card-media.is-loaded img{display:block}
+.clothing-card-media img{width:100%;height:100%;object-fit:contain;display:block;opacity:0;pointer-events:none;background:#faf9f6}
+.clothing-card-media.is-loaded img{opacity:1}
 .clothing-card-media.is-loaded .clothing-fallback{display:none}
 .clothing-card-media .clothing-ai{display:none;position:absolute;right:4px;bottom:4px;padding:4px 5px;font:600 9px var(--font-ui);color:#343044;background:#f4f0ffef;border-radius:3px}
 .clothing-card-media.is-loaded .clothing-ai{display:block}
