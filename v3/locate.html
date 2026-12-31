@@ -333,6 +333,127 @@ body.argus-active .modal .mrow{position:sticky;bottom:0;padding:10px 0;backgroun
  body.argus-active .overlay{align-items:flex-end}body.argus-active .modal{max-width:none;width:100%;max-height:88dvh;border-left:0;padding:18px 14px calc(12px + env(safe-area-inset-bottom))}
 }
 @media(prefers-reduced-motion:reduce){.argus-card{transition:none}#argusCanvas.argus-entering{animation:none}}
+
+/* Tree-first workspace: no blocking details overlay. The information and list
+   panes scroll independently while location controls stay reachable. */
+#viewRoom{--a-line:#30323d;--a-surface:#1b1c24;--a-muted:#a5a7b4;--a-accent:#b9a7eb;--a-active:#2b253c}
+#viewRoom .argus-context{padding:10px 18px 12px;gap:5px}
+#viewRoom .argus-title{font-size:25px;font-weight:650;letter-spacing:-.035em}
+#viewRoom .argus-context-main{align-items:center}
+#viewRoom .argus-grid,#viewRoom.argus-inspect .argus-grid,#viewRoom.argus-collapsed:not(.argus-inspect) .argus-grid{
+ display:grid;grid-template-columns:minmax(205px,18vw) minmax(300px,1fr) minmax(300px,26vw);grid-template-rows:minmax(0,1fr);min-height:0;flex:1;overflow:hidden;
+}
+#viewRoom.tree-collapsed .argus-grid,#viewRoom.tree-collapsed.argus-inspect .argus-grid,#viewRoom.tree-collapsed.argus-collapsed:not(.argus-inspect) .argus-grid{grid-template-columns:minmax(0,1fr) minmax(300px,26vw)}
+#viewRoom.tree-collapsed .workspace-tree{display:none}
+.workspace-tree,.workspace-main,.workspace-detail{min-width:0;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.workspace-tree{background:#18191f;border-right:1px solid var(--a-line)}
+.workspace-pane-header{display:flex;justify-content:space-between;align-items:center;min-height:46px;gap:8px;flex:none;padding:7px 12px;font:600 10px var(--font-mono);letter-spacing:.1em;color:#aeb0bf;background:#1b1c23;border-bottom:1px solid var(--a-line)}
+.workspace-tree-tools,.detail-pager{display:flex;align-items:center;gap:4px}
+.workspace-tree-tools .argus-btn,.detail-pager .argus-btn{padding:4px 7px;min-height:29px;min-width:27px;border-color:var(--a-line);font:600 15px var(--font-ui)}
+.workspace-tree-scroll{overflow:auto;overscroll-behavior:contain;flex:1;padding:5px 7px 18px;scrollbar-gutter:stable}
+.workspace-tree-row{display:flex;align-items:center;min-width:0;margin:1px 0;border:1px solid transparent;border-radius:4px;padding-inline-start:calc(var(--depth,0)*12px);transition:background .12s}
+.workspace-tree-row:hover{background:#242630}
+.workspace-tree-row.is-selected{background:#302941;border-color:#574a6d}
+.workspace-tree-expand{width:26px;min-height:32px;flex:0 0 26px;border:0;background:none;color:#a6a8b6;font-size:15px;cursor:pointer;border-radius:3px;display:grid;place-items:center}
+.workspace-tree-expand[aria-expanded="true"] span{transform:rotate(90deg)}
+.workspace-tree-expand span{display:inline-block;transition:transform .16s}
+.workspace-tree-spacer{width:26px;flex:0 0 26px}
+.workspace-tree-select{display:flex;align-items:center;flex:1;min-width:0;gap:7px;padding:8px 6px 8px 0;background:none;color:#d7d8e1;text-align:left;font:500 12px/1.2 var(--font-ui);border:0;cursor:pointer;overflow:hidden}
+.workspace-tree-select .tree-name{min-width:0;flex:1;overflow-wrap:anywhere}
+.workspace-tree-select .tree-dot{width:7px;height:7px;border-radius:2px;flex:none;background:var(--tree-color)}
+.workspace-tree-select .tree-count{font:10px var(--font-mono);color:#9a9bab;margin-left:auto;flex:none}
+.workspace-tree-row.is-selected .workspace-tree-select{color:#f1eaff;font-weight:650}
+.workspace-main{background:#131419}
+.workspace-main .argus-panel,#viewRoom.argus-inspect .workspace-main .argus-panel{border:0;flex:1;height:auto;min-height:0}
+.workspace-main .argus-stage{flex:1;min-height:0}
+#viewRoom:not(.argus-inspect) .workspace-main .argus-panel{flex:0 0 45%;border-top:1px solid var(--a-line)}
+#viewRoom.argus-collapsed .workspace-main .argus-panel{display:none}
+#viewRoom.argus-inspect .argus-stage{display:none}
+#viewRoom.argus-inspect .argus-filterbar,.argus-filterbar{padding:10px 12px}
+#viewRoom.argus-inspect .argus-content,.argus-content{padding:15px 12px 20px}
+#viewRoom.argus-inspect .argus-locations,#viewRoom.argus-inspect #argusList .argus-cards,.argus-locations,#argusList .argus-cards{grid-template-columns:repeat(auto-fill,minmax(min(100%,142px),1fr));gap:7px}
+#viewRoom.argus-inspect .argus-card,.argus-card{min-height:96px;padding:10px;border-left:3px solid var(--item-color,#57546e)}
+.argus-card[data-selected=true]{outline:1px solid #b19adf;outline-offset:-1px;background:#302943}
+.argus-card .argus-card-name{font-size:12px;line-height:1.3}
+.argus-card-meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.argus-card-meta .mini-doc{color:#9bd3bf;font-weight:500;white-space:nowrap}
+.workspace-detail{border-left:1px solid var(--a-line);background:#18191f}
+.detail-scroll{overflow:auto;flex:1;min-height:0;overscroll-behavior:contain;padding:12px 14px 24px;scrollbar-gutter:stable}
+.detail-pager small{color:#8e909e;font:11px var(--font-ui);letter-spacing:0;white-space:nowrap}
+.detail-location-overview{padding:9px 0;color:#d1d2dc}
+.detail-location-overview .detail-loc-icon{display:grid;place-items:center;width:42px;height:42px;border:1px solid var(--a-line);border-radius:5px;color:var(--detail-accent,#b9a7eb);margin-bottom:11px}
+.detail-loc-icon svg{width:23px;height:23px}
+.detail-location-overview h2{font:650 20px/1.25 var(--font-ui);color:#edeef6;margin-bottom:5px;overflow-wrap:anywhere}
+.detail-location-overview p,.detail-note-empty{color:#aeb0bf;font:12px/1.5 var(--font-ui)}
+.detail-summary-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:14px 0 12px;gap:7px}
+.detail-metric{padding:9px 10px;background:#21232b;border:1px solid var(--a-line);border-radius:4px;min-width:0}
+.detail-metric strong{display:block;font:650 18px/1.15 var(--font-ui);color:#e9e8f1}
+.detail-metric span{font:10px var(--font-ui);color:#a6a8b5}
+.detail-hero{border:1px solid var(--a-line);border-left:3px solid var(--detail-accent,#b9a7eb);border-radius:4px;padding:12px;background:#20212a}
+.detail-heading{display:flex;gap:10px;min-width:0;align-items:flex-start}
+.detail-heading>div{min-width:0}
+.detail-icon{display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;border-radius:4px;background:color-mix(in srgb,var(--detail-accent,#b9a7eb) 13%,#24252e);color:var(--detail-accent,#b9a7eb)}
+.detail-icon svg{width:24px;height:24px}
+.detail-category{color:var(--detail-accent,#b9a7eb);font:600 10px/1.3 var(--font-mono);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;overflow-wrap:anywhere}
+.detail-hero h2{font:650 20px/1.22 var(--font-ui);letter-spacing:-.025em;color:#f4f3f9;overflow-wrap:anywhere}
+.detail-badges{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.detail-chip{font:550 11px/1.25 var(--font-ui);padding:4px 7px;border:1px solid #484a56;border-radius:4px;background:#292b34;color:#c9cbd7}
+.detail-chip.good{border-color:#426752;background:#223b31;color:#a5dec0}
+.detail-chip.warn{border-color:#6b5735;background:#3c3224;color:#f0ca8a}
+.detail-chip.info{border-color:#474d76;background:#2d324b;color:#bfcaff}
+.detail-chip.poor{border-color:#734e54;background:#3c2932;color:#e4a4ad}
+.detail-crumbs{display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin-top:12px;font:11px/1.35 var(--font-ui);color:#a5a7b5}
+.detail-crumbs .detail-sep{color:#787b8a}
+.detail-actions{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+.detail-actions .argus-btn{flex:1;border:1px solid var(--a-line)}
+.detail-section{border:1px solid var(--a-line);border-radius:4px;padding:11px 12px;margin:9px 0;background:#1d1e26}
+.detail-section h3,.detail-section summary{font:650 11px/1.2 var(--font-ui);color:#cbc9d7;letter-spacing:.045em;text-transform:uppercase;margin:0 0 8px}
+.detail-note{color:#e1e0e9;font:13px/1.55 var(--font-ui);white-space:pre-wrap;overflow-wrap:anywhere;user-select:text}
+.detail-note a{color:#b6c5ff}
+.detail-kv{display:grid;grid-template-columns:minmax(85px,43%) minmax(0,1fr);gap:8px 10px;align-items:start;font:12px/1.35 var(--font-ui)}
+.detail-kv dt{color:#a9aab8}.detail-kv dd{color:#e9e8f1;overflow-wrap:anywhere}
+.detail-kv dd .detail-chip{display:inline-block}
+.detail-kv dd.unset{color:#7f8291}
+.detail-copy-link{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 10px;background:#282638;border:1px solid #4e4567;color:#e3d9ff;border-radius:4px;text-decoration:none;font-size:12px;font-weight:600}
+.detail-copy-link:hover{background:#382e50}
+.detail-copy-meta{font:11px/1.4 var(--font-ui);color:#aeb0bd;margin:7px 0;overflow-wrap:anywhere}
+.detail-preview{margin-top:9px}
+.detail-preview summary{cursor:pointer;color:#bfc5e8;font:600 11px var(--font-ui);text-transform:none;letter-spacing:0;padding:5px 0;margin:0}
+.detail-preview-frame{width:100%;height:300px;background:#121319;border:1px solid var(--a-line);border-radius:4px;margin-top:6px;display:block}
+.detail-advanced summary{cursor:pointer;margin-bottom:0}
+.detail-keywords{font:12px/1.5 var(--font-ui);color:#aeb0bf;overflow-wrap:anywhere;margin-top:8px;white-space:pre-wrap}
+#viewRoom .argus-content,#viewRoom .detail-scroll,#viewRoom .workspace-tree-scroll{scrollbar-width:thin}
+@media(max-width:1100px) and (min-width:761px){
+ #viewRoom .argus-grid,#viewRoom.argus-inspect .argus-grid,#viewRoom.argus-collapsed:not(.argus-inspect) .argus-grid{grid-template-columns:minmax(185px,21vw) minmax(0,1fr) minmax(268px,29vw)}
+ #viewRoom.tree-collapsed .argus-grid,#viewRoom.tree-collapsed.argus-inspect .argus-grid,#viewRoom.tree-collapsed.argus-collapsed:not(.argus-inspect) .argus-grid{grid-template-columns:minmax(0,1fr) minmax(268px,30vw)}
+ .workspace-pane-header{padding:6px 9px}.detail-scroll{padding:10px 9px 20px}
+}
+@media(max-width:760px){
+ #viewRoom .argus-context{padding:6px 10px 8px;gap:3px}
+ #viewRoom .argus-title{font-size:20px}
+ #viewRoom .argus-grid,#viewRoom.argus-inspect .argus-grid,#viewRoom.argus-collapsed:not(.argus-inspect) .argus-grid{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(76px,24%) minmax(0,1fr) minmax(125px,34%);min-height:0}
+ #viewRoom.tree-collapsed .argus-grid,#viewRoom.tree-collapsed.argus-inspect .argus-grid,#viewRoom.tree-collapsed.argus-collapsed:not(.argus-inspect) .argus-grid{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(125px,39%)}
+ .workspace-tree,.workspace-detail{border-left:0;border-right:0;border-bottom:1px solid var(--a-line)}
+ .workspace-detail{border-bottom:0;border-top:1px solid #414350}
+ .workspace-pane-header{min-height:36px;padding:3px 9px}
+ .workspace-tree-scroll{padding:2px 8px 6px}
+ .workspace-tree-row{margin:0}.workspace-tree-select{padding-top:6px;padding-bottom:6px}
+ .workspace-main .argus-stage{min-height:0}.workspace-main .argus-panel{min-height:0;flex:1}
+ #viewRoom:not(.argus-inspect) .workspace-main .argus-panel{flex:0 0 45%;border-top:1px solid var(--a-line)}
+ #viewRoom.argus-inspect .argus-filterbar,.argus-filterbar{padding:6px 8px;gap:5px}
+ .argus-search{min-width:100%;flex-basis:100%}
+ #viewRoom.argus-inspect .argus-content,.argus-content{padding:9px 8px 12px}
+ #viewRoom.argus-inspect .argus-card,.argus-card{min-height:85px;padding:8px}
+ .detail-scroll{padding:6px 9px 14px;scrollbar-gutter:auto}
+ .detail-hero{padding:8px}.detail-hero h2{font-size:17px}.detail-heading{gap:7px}
+ .detail-section{padding:8px;margin:6px 0}.detail-actions{margin:6px 0}.detail-location-overview{padding:3px 0}
+ .detail-location-overview .detail-loc-icon{display:none}.detail-location-overview h2{font-size:17px}
+ .detail-summary-metrics{margin:8px 0;gap:5px}.detail-metric{padding:6px}
+ .detail-preview-frame{height:245px}
+}
+.data-mapping-warning{flex:none;background:#392f25;color:#f2d4a7;font:11px/1.4 var(--font-ui);padding:7px 14px;border-bottom:1px solid #6b543c}.mapping-disabled{opacity:.42;cursor:not-allowed!important}
+@media(prefers-reduced-motion:reduce){.workspace-tree-row,.workspace-tree-expand span{transition:none}}
+
 </style>
 </head>
 <body>
@@ -436,14 +557,20 @@ body.argus-active .modal .mrow{position:sticky;bottom:0;padding:10px 0;backgroun
   <div class="argus-brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2 22 7.5v9L12 22 2 16.5v-9Z"/><path d="m2 7.5 10 5.8 10-5.8M12 13.3V22"/></svg>Argus</div>
   <nav class="argus-nav" aria-label="Navigation"><button class="argus-btn" id="argusBack" aria-label="Previous location">← Back</button><button class="argus-btn" id="argusExit">All locations</button><button class="argus-btn" id="argusReset">Bedroom</button></nav>
   <span class="argus-nav-spacer"></span><button class="argus-sync" id="argusSync" type="button" title="Refresh inventory">Syncing</button>
-  <div class="argus-head-actions"><button class="argus-btn" id="argusTree" title="Full location tree">Tree</button><a id="argusInventoryLink" class="argus-btn" href="index.html">Inventory editor ↗</a><button id="argusFull" class="argus-btn" aria-label="Toggle browser fullscreen">⛶</button></div>
+  <div class="argus-head-actions"><button class="argus-btn" id="argusTree" title="Toggle location tree" aria-expanded="true" aria-controls="workspaceTree">Locations</button><a id="argusInventoryLink" class="argus-btn" href="index.html">Inventory editor ↗</a><button id="argusFull" class="argus-btn" aria-label="Toggle browser fullscreen">⛶</button></div>
  </header>
+ <div id="dataMappingWarning" class="data-mapping-warning" role="status" hidden><b>Inventory sync needs a schema update.</b> Notes and locations are recovered; condition, document links and some metadata are unavailable. Editing is disabled to prevent column mistakes.</div>
  <div class="argus-context">
   <nav class="argus-path" id="argusCrumbs" aria-label="Selected location"></nav>
   <div class="argus-context-main"><div class="argus-title-wrap"><h1 class="argus-title" id="argusName">All locations</h1><span class="argus-count" id="argusCount" aria-live="polite"></span></div>
-  <div class="argus-context-actions"><button class="argus-btn" id="argusUp">↑ Parent</button><div class="argus-view-switch" id="argusViewSwitch" aria-label="View"><button class="argus-btn" id="argusSceneView" aria-pressed="false">3D view</button><button class="argus-btn" id="argusInspect" aria-pressed="true">Contents</button></div><a class="argus-btn argus-primary" id="argusAdd" href="index.html?add=1">＋ Add item</a></div></div>
+  <div class="argus-context-actions"><button class="argus-btn" id="argusUp">↑ Parent</button><div class="argus-view-switch" id="argusViewSwitch" aria-label="View"><button class="argus-btn" id="argusInspect" aria-pressed="true">Tree view</button><button class="argus-btn" id="argusSceneView" aria-pressed="false">3D view</button></div><a class="argus-btn argus-primary" id="argusAdd" href="index.html?add=1">＋ Add item</a></div></div>
  </div>
  <div class="argus-grid">
+  <aside class="workspace-tree" id="workspaceTree" aria-label="Location tree">
+   <div class="workspace-pane-header"><span>LOCATIONS</span><div class="workspace-tree-tools"><button class="argus-btn" id="workspaceExpand" aria-label="Expand all locations" title="Expand all locations">＋</button><button class="argus-btn" id="workspaceCollapse" aria-label="Collapse all locations" title="Collapse all locations">−</button></div></div>
+   <div class="workspace-tree-scroll" id="workspaceTreeScroll"></div>
+  </aside>
+  <main class="workspace-main">
   <div class="argus-stage" id="argusStage">
    <div class="argus-toolbar"><div class="argus-tools"><button class="argus-btn" id="argusIso" aria-pressed="true">3D</button><button class="argus-btn" id="argusTop" aria-pressed="false">Top</button><button class="argus-btn" id="argusPan" aria-pressed="false">Pan / Lock</button><button class="argus-btn" id="argusIsolate" aria-pressed="false">Isolate</button><button class="argus-btn" id="argusOrbit" aria-pressed="false">Orbit</button></div><div class="argus-tools"><button class="argus-btn" id="argusMinus" aria-label="Zoom out">−</button><button class="argus-btn" id="argusPlus" aria-label="Zoom in">+</button><button class="argus-btn" id="argusFit">Fit</button><button class="argus-btn" id="argusPanelToggle" aria-expanded="true">Hide contents</button></div></div>
    <canvas id="argusCanvas" tabindex="0" role="img" aria-label="Interactive bedroom. Drag to orbit, Shift-drag to pan, arrow keys to orbit. Select storage locations."></canvas>
@@ -451,23 +578,25 @@ body.argus-active .modal .mrow{position:sticky;bottom:0;padding:10px 0;backgroun
   </div>
   <div class="argus-panel">
    <div class="argus-filterbar"><div class="argus-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="argusFilter" type="search" placeholder="Search inventory…" aria-label="Search inventory"></div><select id="argusCategory" class="argus-select" aria-label="Category"><option value="">All categories</option></select><select id="argusScope" class="argus-select" aria-label="Item scope"><option value="direct">This location</option><option value="all">Include nested</option></select></div>
-   <div class="argus-content" id="argusContent"><div class="argus-section-title" id="argusLocationHeading">Storage locations</div><div class="argus-locations" id="argusLocations"></div><div class="argus-section-title" id="argusItemHeading">Equipment <small id="argusShown" aria-live="polite"></small></div><div id="argusList"></div></div>
+   <div class="argus-content" id="argusContent"><div class="argus-section-title" id="argusLocationHeading">Storage locations</div><div class="argus-locations" id="argusLocations"></div><div class="argus-section-title" id="argusItemHeading">Items <small id="argusShown" aria-live="polite"></small></div><div id="argusList"></div></div>
   </div>
+  </main>
+  <aside class="workspace-detail" id="dModal" aria-label="Information panel">
+    <div class="workspace-pane-header detail-pane-head"><span>INFORMATION</span><div class="detail-pager"><button class="argus-btn" id="dPrev" aria-label="Previous item" title="Previous item" disabled>‹</button><small id="dPosition" aria-live="polite"></small><button class="argus-btn" id="dNext" aria-label="Next item" title="Next item" disabled>›</button><button class="argus-btn" id="dClose" title="Clear item selection" aria-label="Clear item selection" hidden>×</button></div></div>
+    <div class="detail-scroll" id="dScroll">
+      <div class="detail-location-overview" id="dLocationOverview"></div>
+      <div id="dItemDetails" hidden>
+       <section class="detail-hero"><div class="detail-heading"><span class="detail-icon" id="dDot"></span><div><p class="detail-category" id="dCat"></p><h2 id="dName"></h2><div class="detail-badges" id="dBadges"></div></div></div><div class="detail-crumbs" id="dCrumbs"></div></section>
+       <div class="detail-actions"><button class="argus-btn" id="dLocate">View location</button><a class="argus-btn argus-primary" id="dEdit" href="index.html">Edit item ↗</a></div>
+       <section class="detail-section" id="dNotesSection"><h3>Notes &amp; description</h3><div class="detail-note" id="dNotes"></div></section>
+       <section class="detail-section" id="dDigitalSection"><h3>Digital copy</h3><div id="dDigital"></div></section>
+       <div id="dFields"></div>
+       <details class="detail-section detail-advanced" id="dKeywordsSection" hidden><summary>Search keywords</summary><div class="detail-keywords" id="dKeywords"></div></details>
+      </div>
+    </div>
+  </aside>
  </div>
 </section>
-
-<div class="overlay" id="overlay">
-  <div class="modal" role="dialog" aria-modal="true" id="dModal">
-    <h2><span class="mob-cdot" id="dDot"></span><span class="tx" id="dName"></span></h2>
-    <div class="catline" id="dCat"></div>
-    <div class="crumbs" id="dCrumbs"></div>
-    <div class="kv" id="dFields"></div>
-    <div class="notes" id="dNotes"></div>
-    <div class="mrow">
-      <button class="btn" id="dLocate">View location</button><a class="btn" id="dEdit" href="index.html">Edit item</a><button class="btn close" id="dClose">Close</button>
-    </div>
-  </div>
-</div>
 
 <script>
 'use strict';
@@ -477,7 +606,8 @@ body.argus-active .modal .mrow{position:sticky;bottom:0;padding:10px 0;backgroun
    ═══════════════════════════════════════════════════════════════════ */
 const API_URL = 'https://script.google.com/macros/s/AKfycbyH0hgBBMiM-D64AEC4S90T4aWDvL7BPtQGXLY50DltWIGOqHTy3Yvkgf-gegPuAWKZ/exec';
 
-const CACHE_KEY = 'inv_v3_cache';
+const CACHE_KEY = 'inv_v3_locator_cache_v2';
+var legacyMapping=false;
 
 /* ---------- color system (shared with index.html) ---------- */
 var CAT_COLORS = {
@@ -536,6 +666,27 @@ var expanded = {};        // path -> true (full tree view)
 var drillPath = [];       // array of segments for drill-down
 var detailId = null;
 var lastSyncState = 'sync';
+/* Previous deployed Apps Script serializes the original positional schema.
+   New brand/color columns and reordered sheet headers make some its values
+   mislabelled; read only the recoverable values and never infer lost flags.
+   Once API returns actual current headers this adapter is automatically bypassed. */
+function normalizeInventory(raw){
+ var list=(Array.isArray(raw)?raw:[]).filter(function(r){return r&&r.id!==null&&r.id!==undefined&&String(r.id).trim()!==''});
+ var sampled=list.slice(0,80),legacy=sampled.filter(function(r){return !Object.prototype.hasOwnProperty.call(r,'brand')&&typeof r.doc_url==='boolean'&&typeof r.condition==='boolean'&&typeof r.keep==='boolean'&&typeof r.frequency==='string'&&/^(Keep|Sell|Donate|Discard|Review|Dispose)$/i.test(r.frequency)}).length;
+ legacyMapping=sampled.some(function(r){return r._legacyMapping===true})||legacy>=Math.min(3,Math.max(1,sampled.length));
+ if(!legacyMapping)return list;
+ return list.map(function(r){
+  if(r._legacyMapping)return r;
+  return {id:r.id,name:r.name,brand:r.sn,color:r.category,location:r.location,category:r.doc_type,condition:'',last_audited:r.fill_level,qty:r.qty,keep:r.frequency,doc_type:r.criticality,digital_copy:isTrue(r.replaceability),in_use:isTrue(r.condition),misplaced:isTrue(r.keep),frequency:r.year_purchased,criticality:r.last_used,replaceability:r.est_value,year_purchased:r.notes,last_used:'',est_value:r.last_modified,notes:r.keywords,keywords:r.audit_freq,last_modified:r.change_log,created_at:r.created_at,doc_url:'',fill_level:typeof r.locked_notes==='boolean'?'':r.locked_notes,audit_freq:'',mil_sub:typeof r.par_level==='boolean'?r.par_level:'',par_level:'',supply_exclude:isTrue(r.doc_url),locked_item:typeof r.last_audited==='boolean'?r.last_audited:'',locked_notes:'',sn:'',_legacyMapping:true};
+ });
+}
+document.addEventListener('click',function(e){if(e.target.closest('.mapping-disabled')){e.preventDefault();e.stopImmediatePropagation()}},true);
+function mappingBanner(){
+ var el=$('dataMappingWarning');el.hidden=!legacyMapping;
+ $('argusInventoryLink').classList.toggle('mapping-disabled',legacyMapping);$('argusAdd').classList.toggle('mapping-disabled',legacyMapping);
+ ['argusInventoryLink','argusAdd'].forEach(function(id){var x=$(id);x.setAttribute('aria-disabled',String(legacyMapping));if(legacyMapping)x.title='Editing disabled until the inventory API schema is corrected.';else x.removeAttribute('title')})
+}
+
 
 function setSync(state){
   lastSyncState = state;
@@ -581,15 +732,15 @@ async function load(){
     }catch(e){ j = null; }
   }
   if(j){
-    items = j.items || [];
+    items = normalizeInventory(j.items || []);
     persist();
     setSync(pending.length ? 'err' : 'ok');
     if(pending.length) flushPending();
   }else{
-    try{ items = JSON.parse(localStorage.getItem(CACHE_KEY) || '[]'); }catch(_){ items = []; }
+    try{ items = normalizeInventory(JSON.parse(localStorage.getItem(CACHE_KEY) || localStorage.getItem('inv_v3_cache') || '[]')); }catch(_){ items = [];legacyMapping=false; }
     setSync('err');
   }
-  tree = buildTree(items);
+  tree = buildTree(items); mappingBanner();
   renderStats();
   if(!argusDeepDone){argusDeepDone=true;var params=new URLSearchParams(location.search);if(params.get('room')==='1'||params.has('loc')||params.has('item')){var raw=params.has('loc')?params.get('loc'):'Bedroom',p=raw?raw.split(' > '):[],item=items.find(function(i){return String(i.id)===params.get('item')});if(item)p=String(item.location||'(no location)').split(' > ');argusShow(p,params.get('view'));if(item)argusOpenInspectItem(item.id);return}}
   if(!$('viewRoom').hidden)refreshCurrentView();else showHome();
@@ -683,7 +834,7 @@ function setActiveTab(which){
   });
 }
 function refreshCurrentView(){
-  if(!$('viewRoom').hidden){ if(argusSceneKind==='schematic')argusUseScene(argusPath); argusPanel(); argusRender(); }
+  if(!$('viewRoom').hidden){ if(!argusInspectMode&&argusSceneKind==='schematic')argusUseScene(argusPath); var selected=items.find(function(it){return String(it.id)===String(detailId)}); argusPanel(); if(selected)openDetail(selected,{keepPreview:true});else showLocationDetail(); argusRender(); }
   else if(!$('viewDrill').hidden) renderDrill();
   else if(!$('viewTree').hidden) renderTreeView();
   else renderHome();
@@ -718,7 +869,7 @@ function renderHome(){
   }).join('') || '<div class="mob-empty"><div class="mob-empty-icon">◎</div><div class="mob-empty-t">No locations.</div></div>';
   bindCards(el);
 }
-function showHome(){ argusShow([]); }
+function showHome(){ argusShow([],'contents');showWorkspaceTree(true); }
 
 function renderDrill(){
   var node = findNode(drillPath);
@@ -834,8 +985,7 @@ $('treeExpandAll').addEventListener('click', function(){ setTreeExpandedAll(true
 $('treeCollapseAll').addEventListener('click', function(){ setTreeExpandedAll(false); });
 $('treeBackBtn').addEventListener('click', showHome);
 $('treeViewBtn').addEventListener('click', function(){
-  renderTreeView();
-  showView('tree');
+  argusShow([],'contents');showWorkspaceTree(true);
 });
 
 /* ---------- item rows ---------- */
@@ -881,44 +1031,174 @@ $('mobSearch').addEventListener('input', function(){
   $('content').scrollTop = 0;
 });
 
-/* ---------- detail modal ---------- */
-var DETAIL_FIELDS = [
-  ['category','Category'], ['qty','Qty'], ['condition','Condition'], ['keep','Keep'],
-  ['frequency','Frequency'], ['criticality','Criticality'],
-  ['replaceability','Replaceability'], ['fill_level','Fill Level'],
-  ['sn','Serial / Ref #'], ['doc_type','Doc Type'],
-  ['year_purchased','Year Purchased'], ['last_used','Last Used'], ['est_value','Est. Value']
-];
-function openDetail(it){
-  detailId = it.id;
-  var cc = catColor(it.category);
-  $('dModal').style.borderTopColor = cc;
-  $('dDot').style.background = cc;
-  $('dName').textContent = it.name || '(unnamed)';
-  $('dCat').innerHTML = '<span style="color:' + cc + '">●</span> ' + esc(it.category || 'Uncategorized') +
-    ' &nbsp;<span class="mob-badge ' + condBadgeClass(it.condition) + '">' + esc(it.condition || '—') + '</span>';
-  var parts = String(it.location || '').split(' > ').filter(function(p){ return p; });
-  $('dCrumbs').innerHTML = parts.length
-    ? parts.map(function(p){
-        return '<span class="crumb" style="border-color:' + locColor(it.location) + '66">' + esc(p) + '</span>';
-      }).join('<span class="crumb sep">›</span>')
-    : '<span class="crumb">(no location)</span>';
-  $('dFields').innerHTML = DETAIL_FIELDS.map(function(f){
-    var v = it[f[0]];
-    if(f[0] === 'est_value' && num(v)) v = '$' + num(v).toLocaleString('en-US');
-    return '<div class="k">' + esc(f[1]) + '</div><div class="v">' + esc(v || '—') + '</div>';
-  }).join('');
-  $('dNotes').textContent = it.notes || '';
-  $('dLocate').hidden=!$('viewRoom').hidden&&argusKey(parts)===argusKey(argusPath);$('dLocate').textContent='View location';
-  $('dLocate').onclick=function(){closeDetail();argusShow(parts.length?parts:['(no location)'],'contents');argusInspectSelected=String(it.id);argusList()};
-  $('dEdit').href='index.html?item='+encodeURIComponent(String(it.id))+'&loc='+encodeURIComponent(it.location||'');
-  $('overlay').classList.add('open');
+/* Persistent spatial/browser information pane. No inventory data is edited here. */
+var workspaceHits=[],workspaceTreeMobile=matchMedia('(max-width:760px)');
+function showWorkspaceTree(open){
+  $('viewRoom').classList.toggle('tree-collapsed',!open);
+  $('argusTree').setAttribute('aria-expanded',String(open));
+  requestAnimationFrame(argusRender);
 }
-function closeDetail(){ $('overlay').classList.remove('open'); detailId = null; }
-
-$('dClose').addEventListener('click', closeDetail);
-$('overlay').addEventListener('click', function(e){ if(e.target === $('overlay')) closeDetail(); });
-document.addEventListener('keydown', function(e){ if(e.key === 'Escape'){ closeDetail(); closeDrawer(); } });
+function expandWorkspacePath(path){
+  for(var i=1;i<=path.length;i++)expanded[argusKey(path.slice(0,i))]=true;
+}
+function workspaceTreeHtml(children,path,depth){
+ var keys=Object.keys(children).sort(function(a,b){return argusSortKey(a)-argusSortKey(b)||a.localeCompare(b,undefined,{numeric:true,sensitivity:'base'})});
+ return keys.map(function(name){
+  var n=children[name],p=path.concat([name]),key=argusKey(p),has=Object.keys(n.children).length>0,exp=!!expanded[key],selected=key===argusKey(argusPath);
+  return '<div class="workspace-tree-row'+(selected?' is-selected':'')+'" style="--depth:'+Math.min(depth,8)+';--tree-color:'+locColor(p[0])+'">'+
+    (has?'<button type="button" class="workspace-tree-expand" data-tree-expand="'+esc(key)+'" aria-expanded="'+exp+'" aria-label="'+(exp?'Collapse ':'Expand ')+esc(name)+'"><span>›</span></button>':'<span class="workspace-tree-spacer" aria-hidden="true"></span>')+
+    '<button type="button" class="workspace-tree-select" data-tree-select="'+esc(key)+'" '+(selected?'aria-current="location"':'')+' title="'+esc(p.join(' › '))+'"><span class="tree-dot"></span><span class="tree-name">'+esc(name)+'</span><span class="tree-count">'+n.total+'</span></button></div>'+
+    (has&&exp?workspaceTreeHtml(n.children,p,depth+1):'');
+ }).join('');
+}
+function renderWorkspaceTree(){
+ if(!tree)return;
+ var el=$('workspaceTreeScroll'),scroll=el.scrollTop;
+ var root='<div class="workspace-tree-row'+(!argusPath.length?' is-selected':'')+'" style="--tree-color:#b9a7eb"><span class="workspace-tree-spacer"></span><button type="button" class="workspace-tree-select" data-tree-select="" '+(!argusPath.length?'aria-current="location"':'')+'><span class="tree-dot"></span><span class="tree-name">All locations</span><span class="tree-count">'+tree.total+'</span></button></div>';
+ el.innerHTML=root+workspaceTreeHtml(tree.children,[],0);
+ el.scrollTop=scroll;
+ var active=el.querySelector('[aria-current="location"]');
+ if(active&&active.getBoundingClientRect().bottom>el.getBoundingClientRect().bottom)active.scrollIntoView({block:'nearest'});
+}
+$('workspaceTreeScroll').addEventListener('click',function(e){
+ var exp=e.target.closest('[data-tree-expand]');
+ if(exp){var k=exp.dataset.treeExpand;expanded[k]=!expanded[k];renderWorkspaceTree();var next=Array.from($('workspaceTreeScroll').querySelectorAll('[data-tree-expand]')).find(function(x){return x.dataset.treeExpand===k});if(next)next.focus({preventScroll:true});return}
+ var btn=e.target.closest('[data-tree-select]');if(!btn)return;
+ var path=btn.dataset.treeSelect?btn.dataset.treeSelect.split('::'):[];
+ argusSelect(path);
+ if(workspaceTreeMobile.matches&&path.length)showWorkspaceTree(false);
+ else{var selected=$('workspaceTreeScroll').querySelector('[aria-current="location"]');if(selected)selected.focus({preventScroll:true})}
+});
+$('workspaceExpand').onclick=function(){if(!tree)return;(function all(n,p){Object.keys(n.children).forEach(function(k){var path=p.concat([k]);expanded[argusKey(path)]=true;all(n.children[k],path)})})(tree,[]);renderWorkspaceTree()};
+$('workspaceCollapse').onclick=function(){expanded={};expandWorkspacePath(argusPath.slice(0,-1));renderWorkspaceTree()};
+function nonempty(v){return v!==null&&v!==undefined&&String(v).trim()!==''}
+function itemDate(v){
+ if(!nonempty(v))return '';
+ var n=Number(v);
+ if(!isNaN(n)&&n>20000&&n<100000){return new Date(Date.UTC(1899,11,30)+Math.floor(n)*86400000).toISOString().slice(0,10)}
+ var m=String(v).match(/^\d{4}-\d\d-\d\d/);return m?m[0]:String(v);
+}
+function chip(label,kind){return '<span class="detail-chip '+(kind||'')+'">'+esc(label)+'</span>'}
+function conditionTone(v){return v==='New'||v==='Good'?'good':v==='Fair'?'warn':v==='Poor'?'poor':''}
+function keepTone(v){return /keep/i.test(v)?'good':/sell|donate|discard/i.test(v)?'warn':''}
+function safeDocLink(raw){
+ try{var url=new URL(String(raw||'').trim());if(url.protocol!=='https:'&&url.protocol!=='http:')return null;return url}catch(_){return null}
+}
+function classifyDoc(url){
+ if(!url)return {kind:'',preview:''};
+ var path=url.pathname,host=url.hostname.toLowerCase(),m;
+ if(url.protocol==='https:'&&host==='drive.google.com'){
+  if(/\/drive\/(?:u\/\d+\/)?folders\//.test(path)||/\/folders\//.test(path))return {kind:'Drive folder',preview:''};
+  m=path.match(/\/file\/d\/([A-Za-z0-9_-]+)/);
+  if(m)return {kind:'Drive file',preview:'https://drive.google.com/file/d/'+m[1]+'/preview'};
+  if(path==='/open'&&/^[A-Za-z0-9_-]+$/.test(url.searchParams.get('id')||''))return {kind:'Drive resource',preview:''};
+ }
+ if(url.protocol==='https:'&&host==='docs.google.com'){
+  m=path.match(/\/(document|spreadsheets|presentation)\/d\/([A-Za-z0-9_-]+)/);
+  if(m){var type={document:'Google Doc',spreadsheets:'Google Sheet',presentation:'Google Slides'}[m[1]];return {kind:type,preview:'https://docs.google.com/'+m[1]+'/d/'+m[2]+'/preview'}}
+ }
+ return {kind:'Linked document',preview:''};
+}
+function renderDigital(it){
+ var url=safeDocLink(it.doc_url||it.document_url||it.digital_url),d=classifyDoc(url),digital=$('dDigital');
+ if(!url){digital.innerHTML='<p class="detail-note-empty">'+(it._legacyMapping?(isTrue(it.digital_copy)?'Digital copy recorded. The current inventory API does not expose its link correctly.':'Digital-copy links are unavailable until the inventory API is updated.'):(isTrue(it.digital_copy)?'Digital copy recorded. No link is on file.':'No digital copy on file.'))+'</p>';return}
+ digital.innerHTML='<a class="detail-copy-link" href="'+esc(url.href)+'" target="_blank" rel="noopener noreferrer"><span>'+esc(d.kind==='Drive folder'?'Open digital folder':isTrue(it.digital_copy)?'Open digital copy':'Open linked resource')+'</span><span aria-hidden="true">↗</span></a><p class="detail-copy-meta">'+esc(d.kind)+(nonempty(it.doc_type)?' · '+esc(it.doc_type):'')+'</p>';
+ if(d.preview){
+  var details=document.createElement('details');details.className='detail-preview';
+  var summary=document.createElement('summary');summary.textContent='Preview digital copy';
+  details.appendChild(summary);
+  details.addEventListener('toggle',function(){
+   if(!details.open||details.querySelector('iframe'))return;
+   var iframe=document.createElement('iframe');iframe.className='detail-preview-frame';iframe.title='Digital copy preview';iframe.loading='lazy';iframe.referrerPolicy='no-referrer';iframe.src=d.preview;details.appendChild(iframe);
+   var fallback=document.createElement('p');fallback.className='detail-copy-meta';fallback.textContent='If Google requires access or blocks an embedded preview, use Open digital copy above.';details.appendChild(fallback);
+  });
+  digital.appendChild(details);
+ }else if(d.kind==='Drive folder'){
+  var p=document.createElement('p');p.className='detail-copy-meta';p.textContent='This item links to a folder. Open it to view its individual files.';digital.appendChild(p);
+ }
+}
+function detailField(label,v,kind){
+ if(!nonempty(v))return '';
+ return '<dt>'+esc(label)+'</dt><dd>'+(kind?chip(String(v),kind):esc(v))+'</dd>';
+}
+function detailGroup(title,fields){
+ var inner=fields.join('');
+ return inner?'<section class="detail-section"><h3>'+esc(title)+'</h3><dl class="detail-kv">'+inner+'</dl></section>':'';
+}
+function itemStyle(v){return isTrue(v)?'good':''}
+function renderDetailFields(it){
+ var money=nonempty(it.est_value)?'$'+num(it.est_value).toLocaleString('en-US'):'';
+ var critical=String(it.criticality||'');
+ var field=function(k,label,kind){return detailField(label,it[k],kind)};
+ var boolField=function(k,label){return nonempty(it[k])?detailField(label,isTrue(it[k])?'Yes':'No',itemStyle(it[k])):''};
+ $('dFields').innerHTML=
+ detailGroup('Item information',[field('brand','Brand'),field('color','Color'),field('qty','Quantity'),it._legacyMapping?detailField('Condition','Unavailable · sync schema'):field('condition','Condition',conditionTone(it.condition)),field('keep','Disposition',keepTone(it.keep)),field('sn','Serial / reference'),field('year_purchased','Year acquired'),detailField('Estimated value',money)])+
+ detailGroup('Usage & priority',[field('frequency','Frequency'),field('criticality','Criticality',/essential|important/i.test(critical)?'info':''),field('replaceability','Replaceability'),field('fill_level','Fill level'),detailField('Last used',itemDate(it.last_used)),boolField('in_use','In use'),boolField('misplaced','Misplaced'),field('par_level','Target stock'),boolField('supply_exclude','Exclude from supplies')])+
+ detailGroup('Record & audit',[field('id','Record ID'),field('doc_type','Document type'),detailField('Last audited',itemDate(it.last_audited)),field('audit_freq','Audit frequency'),detailField('Last modified',itemDate(it.last_modified)),detailField('Created',itemDate(it.created_at)),boolField('digital_copy','Digital copy recorded'),boolField('mil_sub','Military subcategory'),boolField('locked_item','Locked item'),boolField('locked_notes','Locked notes')]);
+}
+function updateDetailPager(){
+ var idx=workspaceHits.findIndex(function(x){return String(x.id)===String(detailId)});
+ $('dPrev').disabled=idx<=0;
+ $('dNext').disabled=idx<0||idx>=workspaceHits.length-1;
+ $('dPosition').textContent=idx<0?'':(idx+1)+' / '+workspaceHits.length;
+}
+function showSelectionInList(){
+ $('argusList').querySelectorAll('[data-id]').forEach(function(el){el.dataset.selected=String(el.dataset.id===String(argusInspectSelected));el.setAttribute('aria-pressed',String(el.dataset.id===String(argusInspectSelected)))});
+ updateDetailPager();
+}
+function showLocationDetail(){
+ detailId=null;argusInspectSelected=null;
+ $('dItemDetails').hidden=true;$('dLocationOverview').hidden=false;$('dClose').hidden=true;$('dDigital').replaceChildren();
+ var node=tree&&findNode(argusPath),total=node?node.total:0,subs=node?Object.keys(node.children).length:0,direct=node?node.items.length:0,all=node?collectItems(node,true):[];
+ var name=argusPath.length?argusPath[argusPath.length-1]:'All locations',digital=all.filter(function(it){return isTrue(it.digital_copy)||safeDocLink(it.doc_url||it.document_url||it.digital_url)}).length;
+ $('dModal').style.setProperty('--detail-accent',argusPath.length?locColor(argusPath[0]):'#b9a7eb');
+ $('dLocationOverview').innerHTML='<div class="detail-loc-icon">'+argusIcon('container')+'</div><p class="detail-category">LOCATION OVERVIEW</p><h2>'+esc(name)+'</h2><p>'+esc(argusPath.length?argusPath.join(' › '):'All recorded inventory locations')+'</p><div class="detail-summary-metrics">'+[['Records',total],['Direct items',direct],['Sublocations',subs],['Digital records',digital]].map(function(x){return '<div class="detail-metric"><strong>'+x[1].toLocaleString()+'</strong><span>'+x[0]+'</span></div>'}).join('')+'</div><p>Select an item to see its notes, status, digital copy, and other details here. Keep browsing without closing the panel.</p>';
+ $('dScroll').scrollTop=0;showSelectionInList();
+}
+function openDetail(it,opts){
+ if(!it)return;
+ if($('viewRoom').hidden){argusShow(String(it.location||'(no location)').split(' > '),'contents')}
+ var changed=String(detailId)!==String(it.id),oldScroll=$('dScroll').scrollTop;
+ detailId=String(it.id);argusInspectSelected=detailId;
+ var cc=catColor(it.category),parts=String(it.location||'').split(' > ').filter(Boolean);
+ $('dModal').style.setProperty('--detail-accent',cc);
+ $('dLocationOverview').hidden=true;$('dItemDetails').hidden=false;$('dClose').hidden=false;
+ $('dDot').innerHTML=argusIcon('item',it);$('dName').textContent=it.name||'(unnamed)';$('dCat').textContent=it.category||'Uncategorized';
+ $('dBadges').innerHTML=(nonempty(it.qty)?chip('Qty '+it.qty,'info'):'')+(nonempty(it.condition)?chip(it.condition,conditionTone(it.condition)):'')+(nonempty(it.keep)?chip(it.keep,keepTone(it.keep)):'')+(isTrue(it.in_use)?chip('In use','info'):'')+(isTrue(it.misplaced)?chip('Misplaced','warn'):'')+(isTrue(it.digital_copy)||safeDocLink(it.doc_url)?chip('Digital copy','good'):'');
+ $('dCrumbs').innerHTML=(parts.length?parts:['No location']).map(function(v){return '<span>'+esc(v)+'</span>'}).join('<span class="detail-sep">›</span>');
+ var notes=String(it.notes||it.description||'').trim();
+ // Historical rows may have appended "keywords:" to their notes. Keep
+ // that search metadata visible but distinct from their actual description.
+ var legacy=notes.match(/(?:\|\s*keywords\s*:|\n\s*keywords\s*:)[\s\S]*$/i);
+ var tags=String(it.keywords||'').trim();
+ if(legacy){var oldTags=legacy[0].replace(/^[\s|]*keywords\s*:/i,'').trim();if(!tags)tags=oldTags;notes=notes.slice(0,legacy.index).trim()}
+ if(nonempty(it.description)&&nonempty(it.notes)&&String(it.description).trim()!==String(it.notes).trim())notes=String(it.description).trim()+'\n\n'+notes;
+ $('dNotes').textContent=notes||'No notes recorded.';$('dNotes').className=notes?'detail-note':'detail-note-empty';
+ $('dKeywords').textContent=tags;$('dKeywordsSection').hidden=!tags;
+ if(changed)$('dKeywordsSection').open=false;
+ renderDetailFields(it);
+ if(changed||!(opts&&opts.keepPreview))renderDigital(it);
+ $('dLocate').hidden=argusKey(parts.length?parts:['(no location)'])===argusKey(argusPath);
+ $('dLocate').onclick=function(){argusSelect(parts.length?parts:['(no location)'],false,'contents');openDetail(it);revealSelectedItem()};
+ $('dEdit').href='index.html?item='+encodeURIComponent(String(it.id))+'&loc='+encodeURIComponent(it.location||'');$('dEdit').classList.toggle('mapping-disabled',legacyMapping);$('dEdit').setAttribute('aria-disabled',String(legacyMapping));$('dEdit').title=legacyMapping?'Editing disabled until the inventory API schema is corrected.':'Edit in inventory';
+ var u=new URL(location.href);u.searchParams.set('item',String(it.id));history.replaceState(null,'',u.href);
+ $('dScroll').scrollTop=changed?0:oldScroll;showSelectionInList();
+}
+function revealSelectedItem(){
+ requestAnimationFrame(function(){var target=Array.from($('argusList').querySelectorAll('[data-id]')).find(function(b){return b.dataset.id===String(detailId)});if(target)target.scrollIntoView({block:'nearest'})});
+}
+function closeDetail(){
+ var u=new URL(location.href);u.searchParams.delete('item');history.replaceState(null,'',u.href);showLocationDetail();
+}
+function moveDetail(delta){
+ var idx=workspaceHits.findIndex(function(x){return String(x.id)===String(detailId)});
+ var next=workspaceHits[idx+delta];if(idx<0||!next)return;
+ openDetail(next);revealSelectedItem();
+}
+$('dPrev').onclick=function(){moveDetail(-1)};
+$('dNext').onclick=function(){moveDetail(1)};
+$('dClose').addEventListener('click',closeDetail);
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(!$('drawerOv').classList.contains('open')&&detailId&&!e.target.closest('#argusCanvas'))closeDetail();closeDrawer()}});
 
 /* ---------- drawer ---------- */
 function openDrawer(){ $('drawerOv').classList.add('open'); }
@@ -927,9 +1207,7 @@ $('burgerBtn').addEventListener('click', openDrawer);
 $('drawerX').addEventListener('click', closeDrawer);
 $('drawerBg').addEventListener('click', closeDrawer);
 $('drawerTree').addEventListener('click', function(){
-  closeDrawer();
-  renderTreeView();
-  showView('tree');
+  closeDrawer();argusShow([],'contents');showWorkspaceTree(true);
 });
 $('drawerSync').addEventListener('click', function(){
   closeDrawer();
@@ -955,7 +1233,7 @@ $('syncDot').addEventListener('click', function(){ load(); });
 /* Argus — Bedroom — rendered from independent 3D objects, using the existing live tree. */
 var argusPath=['Bedroom'],argusYaw=-.58,argusElev=.83,argusZoom=1,argusAnimating=false,argusFrame=0,argusTopMode=false;
 var argusCanvas=$('argusCanvas'),argusCtx=argusCanvas.getContext('2d'),argusFaces=[],argusLabels=[],argusHits=[];
-var AW=4.1,AL=4.25,AC=.76,AH=2.42;var argusInspectMode=false,argusInspectSelected=null;var argusHistory=[],argusPanMode=false,argusIsolated=false,argusGL=null,argusDeepDone=false;
+var AW=4.1,AL=4.25,AC=.76,AH=2.42;var argusInspectMode=true,argusInspectSelected=null;var argusHistory=[],argusPanMode=false,argusIsolated=false,argusGL=null,argusDeepDone=false;
 var argusCenter=[AW/2,.86,(AL+AC)/2],argusHomeCenter=argusCenter.slice(),argusTween=0,argusDrawersMotion={},argusOpenKey='',argusMoving=null,argusTargets={},argusGroup=null;
 function argusKey(p){return (p||[]).join('::')}
 function argusPrefix(p,q){return p&&q&&p.length<=q.length&&p.every(function(v,i){return v===q[i]})}
@@ -1123,14 +1401,8 @@ function argusUpdateInspectUI(){
  $('argusIsolate').disabled=argusPath.length<=1;wrap.classList.remove('argus-collapsed');$('argusPanelToggle').textContent='Hide contents';$('argusPanelToggle').setAttribute('aria-expanded','true');
  if(argusInspectMode){argusStop();argusCancelTween();argusIsolated=false;$('argusIsolate').setAttribute('aria-pressed','false')}
 }
-function argusOpenInspectItem(id){
- var it=items.find(function(i){return String(i.id)===String(id)});if(!it)return;
- var path=String(it.location||'(no location)').split(' > ');if(argusKey(path)!==argusKey(argusPath))argusSelect(path);
- argusInspectMode=true;argusInspectSelected=String(it.id);argusUpdateInspectUI();argusList();
- var u=new URL(location.href);u.searchParams.set('item',String(it.id));u.searchParams.set('view','contents');history.replaceState(null,'',u.href);
- requestAnimationFrame(function(){var target=Array.from($('argusList').querySelectorAll('[data-id]')).find(function(b){return b.dataset.id===String(it.id)});if(target)target.scrollIntoView({block:'nearest'});openDetail(it)});
-}
-function argusSetView(mode){if(!argusCanModel(argusPath)&&mode==='scene')return;argusInspectMode=mode!=='scene';argusUpdateInspectUI();argusList();var u=new URL(location.href);u.searchParams.set('view',argusInspectMode?'contents':'scene');history.replaceState(null,'',u.href);argusFocus(argusPath)}
+function argusOpenInspectItem(id){var it=items.find(function(i){return String(i.id)===String(id)});if(!it)return;var path=String(it.location||'(no location)').split(' > ');if(argusKey(path)!==argusKey(argusPath))argusSelect(path,false,'contents');openDetail(it);revealSelectedItem()}
+function argusSetView(mode){if(!argusCanModel(argusPath)&&mode==='scene')return;argusInspectMode=mode!=='scene';if(!argusInspectMode){argusUseScene(argusPath);document.querySelector('.argus-hint').textContent=argusSceneKind==='room'?'Drag to orbit · Shift-drag to pan · Scroll or pinch to zoom':'Schematic view · Select a location · Drag to orbit'}else showWorkspaceTree(true);argusUpdateInspectUI();argusList();var u=new URL(location.href);u.searchParams.set('view',argusInspectMode?'contents':'scene');history.replaceState(null,'',u.href);argusFocus(argusPath);requestAnimationFrame(argusRender)}
 $('argusInspect').onclick=function(){argusSetView('contents')};$('argusSceneView').onclick=function(){argusSetView('scene')};
 
 function argusRender(){
@@ -1198,11 +1470,11 @@ function argusFocus(path){
 function argusSelect(path,skipHistory,view){
  if(!Array.isArray(path))path=[];if(tree&&!findNode(path))path=[];
  if(!skipHistory&&argusKey(path)!==argusKey(argusPath))argusHistory.push(argusPath.slice());
- var oldScene=argusSceneKind;argusPath=path.slice();argusUseScene(argusPath);argusInspectMode=view==='contents'||(view!=='scene'&&argusAutoInspect(path))||!argusCanModel(path);
- if(oldScene!==argusSceneKind||argusSceneKind==='schematic'){argusCanvas.classList.remove('argus-entering');void argusCanvas.offsetWidth;argusCanvas.classList.add('argus-entering')}
+ var oldScene=argusSceneKind;argusPath=path.slice();argusInspectMode=(view?view!=='scene':argusInspectMode)||!argusCanModel(path);if(!argusInspectMode)argusUseScene(argusPath);expandWorkspacePath(argusPath);detailId=null;
+ if(!argusInspectMode&&(oldScene!==argusSceneKind||argusSceneKind==='schematic')){argusCanvas.classList.remove('argus-entering');void argusCanvas.offsetWidth;argusCanvas.classList.add('argus-entering')}
  document.querySelector('.argus-hint').textContent=argusSceneKind==='room'?'Drag to orbit · Shift-drag to pan · Scroll or pinch to zoom':'Schematic view · Select a location · Drag to orbit';
  argusInspectSelected=null;argusIsolated=false;$('argusIsolate').setAttribute('aria-pressed','false');argusUpdateInspectUI();
- $('argusFilter').value='';$('argusCategory').value='';$('argusScope').value='direct';argusPanel();
+ $('argusFilter').value='';$('argusCategory').value='';$('argusScope').value='direct';argusPanel();showLocationDetail();
  $('argusUp').disabled=!path.length;$('argusBack').disabled=!argusHistory.length&&!path.length;$('argusContent').scrollTop=0;argusFocus(path);
  var u=new URL(location.href);u.searchParams.set('room','1');u.searchParams.set('loc',path.join(' > '));u.searchParams.set('view',argusInspectMode?'contents':'scene');u.searchParams.delete('item');history.replaceState(null,'',u.href);
 }
@@ -1221,31 +1493,31 @@ function argusPanel(){
  keys.sort(function(a,b){return argusSortKey(a)-argusSortKey(b)||a.localeCompare(b,undefined,{numeric:true,sensitivity:'base'})});
  $('argusLocationHeading').hidden=!keys.length;$('argusLocationHeading').textContent=argusPath.length?'Storage locations':'Locations';$('argusLocations').hidden=!keys.length;
  $('argusLocations').innerHTML=keys.map(function(k){return '<button class="argus-card argus-node" data-child="'+esc(k)+'"><span class="argus-card-top"><span class="argus-icon">'+argusIcon('container')+'</span><span class="argus-quantity">'+node.children[k].total+'</span></span><span class="argus-card-name">'+esc(k)+'</span><span class="argus-card-meta">Open location →</span></button>'}).join('');
- $('argusLocations').querySelectorAll('[data-child]').forEach(function(b){b.onclick=function(){argusSelect(argusPath.concat([b.dataset.child]))}});argusList();
+ $('argusLocations').querySelectorAll('[data-child]').forEach(function(b){b.onclick=function(){argusSelect(argusPath.concat([b.dataset.child]))}});renderWorkspaceTree();argusList();
 }
 function argusList(){
  var node=tree&&findNode(argusPath),q=$('argusFilter').value.toLowerCase().trim(),cat=$('argusCategory').value,keys=node?Object.keys(node.children):[],include=$('argusScope').value==='all',all=node?collectItems(node,include):[];
- var hits=all.filter(function(i){return (!cat||(i.category||'Uncategorized')===cat)&&[i.name,i.category,i.location,i.keywords,i.notes,i.sn].join(' ').toLowerCase().includes(q)}).sort(function(a,b){return String(a.location||'').localeCompare(String(b.location||''),undefined,{numeric:true})||String(a.name||'').localeCompare(String(b.name||''),undefined,{numeric:true})||String(a.id).localeCompare(String(b.id))});
- var list=$('argusList'),showItems=!!all.length||!!q||!!cat||!keys.length;$('argusItemHeading').hidden=!showItems;list.hidden=!showItems;$('argusShown').textContent=(q||cat?hits.length+' of '+all.length:hits.length)+' record'+(hits.length===1?'':'s');
+ var hits=all.filter(function(i){return (!cat||(i.category||'Uncategorized')===cat)&&[i.name,i.category,i.location,i.brand,i.color,i.description,i.keywords,i.notes,i.doc_type,i.sn].join(' ').toLowerCase().includes(q)}).sort(function(a,b){return String(a.location||'').localeCompare(String(b.location||''),undefined,{numeric:true})||String(a.name||'').localeCompare(String(b.name||''),undefined,{numeric:true})||String(a.id).localeCompare(String(b.id))});
+ workspaceHits=hits;var list=$('argusList'),showItems=!!all.length||!!q||!!cat||!keys.length;$('argusItemHeading').hidden=!showItems;list.hidden=!showItems;$('argusShown').textContent=(q||cat?hits.length+' of '+all.length:hits.length)+' record'+(hits.length===1?'':'s');
  var groups='',last=null,base=argusPath.join(' > '),grouped=include&&keys.length;
  hits.forEach(function(it){var loc=String(it.location||''),sub=loc===base?'Directly here':base&&loc.startsWith(base+' > ')?loc.slice(base.length+3):loc;
   if(sub!==last&&grouped){if(last!==null)groups+='</div>';groups+='<div class="argus-group-title">'+esc(sub||'No location')+'</div><div class="argus-cards">';last=sub}
-  groups+='<button class="argus-card" data-id="'+esc(String(it.id))+'" data-selected="'+(String(it.id)===String(argusInspectSelected))+'" style="--item-color:'+catColor(it.category)+'"><span class="argus-card-top"><span class="argus-icon">'+argusIcon('item',it)+'</span><span class="argus-quantity">'+(it.qty!==''&&it.qty!=null?'×'+esc(it.qty):'Qty —')+'</span></span><span class="argus-card-name">'+esc(it.name||'(unnamed)')+'</span><span class="argus-card-meta">'+esc(it.condition||'Condition —')+'</span></button>';
+  groups+='<button class="argus-card" data-id="'+esc(String(it.id))+'" data-selected="'+(String(it.id)===String(argusInspectSelected))+'" style="--item-color:'+catColor(it.category)+'"><span class="argus-card-top"><span class="argus-icon">'+argusIcon('item',it)+'</span><span class="argus-quantity">'+(it.qty!==''&&it.qty!=null?'×'+esc(it.qty):'Qty —')+'</span></span><span class="argus-card-name">'+esc(it.name||'(unnamed)')+'</span><span class="argus-card-meta">'+esc(it.condition||'Condition —')+(isTrue(it.digital_copy)||safeDocLink(it.doc_url)?' <span class="mini-doc" title="Digital copy available">● Digital</span>':'')+'</span></button>';
  });
  list.innerHTML=hits.length?(grouped?groups+'</div>':'<div class="argus-cards">'+groups+'</div>'):'<div class="argus-empty">'+(q||cat?'No matching equipment.':keys.length?'No equipment directly here. Open a storage location above.':'No equipment recorded here yet.')+'</div>';
- list.querySelectorAll('[data-id]').forEach(function(b){b.onclick=function(){var it=items.find(function(i){return String(i.id)===b.dataset.id});if(!it)return;argusInspectSelected=String(it.id);list.querySelectorAll('[data-selected]').forEach(function(el){el.dataset.selected=String(el.dataset.id===argusInspectSelected)});var u=new URL(location.href);u.searchParams.set('item',String(it.id));history.replaceState(null,'',u.href);openDetail(it)}});
+ list.querySelectorAll('[data-id]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.selected);b.onclick=function(){var it=items.find(function(i){return String(i.id)===b.dataset.id});if(it)openDetail(it)}});updateDetailPager();
 }
 
 function argusStop(){argusAnimating=false;cancelAnimationFrame(argusFrame);$('argusOrbit').setAttribute('aria-pressed','false')}
-function argusShow(path,view){var already=!$('viewRoom').hidden;if(!already)argusHistory=[];showView('room');argusSelect(Array.isArray(path)?path:[],!already,view);requestAnimationFrame(argusRender)}
+function argusShow(path,view){var already=!$('viewRoom').hidden;if(!already){argusHistory=[];showWorkspaceTree(true)}showView('room');argusSelect(Array.isArray(path)?path:[],!already,view||'contents');requestAnimationFrame(argusRender)}
 function argusSetTop(v){if(argusInspectMode)return;argusCancelTween();argusStop();argusTopMode=v;if(v){argusElev=Math.PI/2;argusYaw=0}else{argusElev=.83;argusYaw=-.58}$('argusIso').setAttribute('aria-pressed',String(!v));$('argusTop').setAttribute('aria-pressed',String(v));argusRender()}
 
-$('argusSync').onclick=function(){load()};$('argusExit').onclick=function(){argusSelect([])};$('argusTree').onclick=function(){renderTreeView();showView('tree')};
+$('argusSync').onclick=function(){load()};$('argusExit').onclick=function(){argusSelect([]);showWorkspaceTree(true)};$('argusTree').onclick=function(){showWorkspaceTree($('viewRoom').classList.contains('tree-collapsed'))};
 $('argusBack').onclick=function(){if(argusHistory.length)argusSelect(argusHistory.pop(),true);else if(argusPath.length)argusSelect(argusPath.slice(0,-1),true)};
 $('argusPanelToggle').onclick=function(){var wrap=$('viewRoom'),v=wrap.classList.toggle('argus-collapsed');this.textContent=v?'Show contents':'Hide contents';this.setAttribute('aria-expanded',String(!v));requestAnimationFrame(argusRender)};
 $('argusFull').onclick=function(){if(document.fullscreenElement)document.exitFullscreen().catch(function(){});else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(function(){})};
 
-$('argusHomeBtn').onclick=function(){argusShow(['Bedroom'])};$('argusDrillBtn').onclick=function(){argusShow(drillPath.slice())};
+$('argusHomeBtn').onclick=function(){argusShow(['Bedroom'],'scene')};$('argusDrillBtn').onclick=function(){argusShow(drillPath.slice(),'scene')};
 $('argusIso').onclick=function(){argusSetTop(false)};$('argusTop').onclick=function(){argusSetTop(true)};
 $('argusPan').onclick=function(){argusPanMode=!argusPanMode;this.setAttribute('aria-pressed',String(argusPanMode));argusCanvas.style.cursor=argusPanMode?'move':'grab'};
 $('argusIsolate').onclick=function(){if(argusPath.length===1)return;argusIsolated=!argusIsolated;this.setAttribute('aria-pressed',String(argusIsolated));argusRender()};
