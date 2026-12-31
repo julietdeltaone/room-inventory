@@ -510,6 +510,39 @@ body.argus-active .modal .mrow{position:sticky;bottom:0;padding:10px 0;backgroun
 #dFields .detail-kv{gap:6px 8px}
 .record-location{color:#aeb0bf;font-size:11px;padding-bottom:10px;overflow-wrap:anywhere}
 .record-note{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.55;color:#e1e0e9;user-select:text}
+/* Clothing-only wardrobe: references stay distinct from document copies. */
+#viewRoom.clothing-mode .argus-grid{--wardrobe-color:#b5a1e7}
+#viewRoom.clothing-mode .argus-content{padding-block:12px 20px}
+#viewRoom.clothing-mode #argusList .clothing-cards{grid-template-columns:repeat(auto-fill,minmax(min(100%,166px),1fr));gap:10px;align-items:start}
+#viewRoom.clothing-mode .clothing-card{padding:7px;min-height:0;border-left:1px solid #393945;gap:8px;overflow:hidden}
+.clothing-card .clothing-card-media{display:grid;grid-template-areas:"picture";place-items:center;position:relative;width:100%;aspect-ratio:1/1;overflow:hidden;border:1px solid #383944;border-radius:4px;background:#191b24;color:#a9a2c4}
+.clothing-card-media>*{grid-area:picture}
+.clothing-card-media .clothing-fallback{display:flex;flex-direction:column;align-items:center;gap:8px;font:10px var(--font-ui);color:#a2a3ae;text-align:center;padding:6px}
+.clothing-card-media .clothing-fallback svg{width:34px;height:34px;stroke:#b7a6e8}
+.clothing-card-media img{width:100%;height:100%;object-fit:contain;display:none;background:#faf9f6}
+.clothing-card-media.is-loaded img{display:block}
+.clothing-card-media.is-loaded .clothing-fallback{display:none}
+.clothing-card-media .clothing-ai{display:none;position:absolute;right:4px;bottom:4px;padding:4px 5px;font:600 9px var(--font-ui);color:#343044;background:#f4f0ffef;border-radius:3px}
+.clothing-card-media.is-loaded .clothing-ai{display:block}
+.clothing-card .argus-card-name{font-size:12px;line-height:1.35;padding-inline:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.55em}
+.clothing-card-location{font:10px/1.35 var(--font-ui);color:#aeb0bf;padding-inline:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.5em;overflow-wrap:anywhere}
+.clothing-card .argus-quantity{margin-left:auto;font-size:10px}
+.clothing-card-bottom{display:flex;align-items:center;width:100%;gap:4px;padding-inline:2px;min-width:0;font:10px var(--font-ui);color:#aeb0bf}
+.clothing-card-bottom span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.clothing-overview-note{margin:0 0 12px;color:#a9a7b8;font:11px/1.5 var(--font-ui)}
+.clothing-hero-reference{flex:0 0 72px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;margin:0}
+.clothing-hero-reference img{width:72px;height:72px;object-fit:contain;border-radius:4px;background:#faf9f6;border:1px solid #494457}
+.clothing-hero-reference figcaption{font:9px/1.25 var(--font-ui);color:#bcb5cf;text-align:center}
+.record-clothing-reference{margin:0 0 12px;display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);align-items:center;gap:12px;color:#c1bdd2;font:12px/1.5 var(--font-ui)}
+.record-clothing-reference img{display:block;width:100%;max-height:210px;object-fit:contain;background:#faf9f6;border-radius:4px}
+@container inspector (max-height:440px){.clothing-hero-reference{flex-basis:52px}.clothing-hero-reference img{width:52px;height:52px}.clothing-hero-reference figcaption{font-size:8px}}
+@container inspector (max-height:290px){.clothing-hero-reference{display:none!important}}
+@media(max-width:760px){
+ #viewRoom.clothing-mode #argusList .clothing-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ #viewRoom.clothing-mode .clothing-card{padding:5px;gap:6px}
+ .clothing-card-media .clothing-ai{font-size:8px}.clothing-card .argus-card-name{font-size:11px}
+ .record-clothing-reference{grid-template-columns:1fr;max-width:260px}
+}
 </style>
 </head>
 <body>
@@ -619,7 +652,7 @@ body.argus-active .modal .mrow{position:sticky;bottom:0;padding:10px 0;backgroun
  <div class="argus-context">
   <nav class="argus-path" id="argusCrumbs" aria-label="Selected location"></nav>
   <div class="argus-context-main"><div class="argus-title-wrap"><h1 class="argus-title" id="argusName">All locations</h1><span class="argus-count" id="argusCount" aria-live="polite"></span></div>
-  <div class="argus-context-actions"><button class="argus-btn" id="argusUp">↑ Parent</button><div class="argus-view-switch" id="argusViewSwitch" aria-label="View"><button class="argus-btn" id="argusInspect" aria-pressed="true">Tree view</button><button class="argus-btn" id="argusSceneView" aria-pressed="false">3D view</button></div><a class="argus-btn argus-primary" id="argusAdd" href="index.html?add=1">＋ Add item</a></div></div>
+  <div class="argus-context-actions"><button class="argus-btn" id="argusUp">↑ Parent</button><div class="argus-view-switch" id="argusViewSwitch" aria-label="View"><button class="argus-btn" id="argusInspect" aria-pressed="true">Tree view</button><button class="argus-btn" id="argusSceneView" aria-pressed="false">3D view</button><button class="argus-btn" id="argusClothing" aria-pressed="false">Clothing</button></div><a class="argus-btn argus-primary" id="argusAdd" href="index.html?add=1">＋ Add item</a></div></div>
  </div>
  <div class="argus-grid">
   <aside class="workspace-tree" id="workspaceTree" aria-label="Location tree">
@@ -633,7 +666,7 @@ body.argus-active .modal .mrow{position:sticky;bottom:0;padding:10px 0;backgroun
    <div class="argus-hint">Drag to orbit · Shift-drag to pan · Scroll or pinch to zoom</div>
   </div>
   <div class="argus-panel">
-   <div class="argus-filterbar"><div class="argus-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="argusFilter" type="search" placeholder="Search inventory…" aria-label="Search inventory"></div><select id="argusCategory" class="argus-select" aria-label="Category"><option value="">All categories</option></select><select id="argusScope" class="argus-select" aria-label="Item scope"><option value="direct">This location</option><option value="all">Include nested</option></select></div>
+   <div class="argus-filterbar"><div class="argus-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="argusFilter" type="search" placeholder="Search inventory…" aria-label="Search inventory"></div><select id="argusCategory" class="argus-select" aria-label="Category"><option value="">All categories</option></select><select id="argusScope" class="argus-select" aria-label="Item scope"><option value="direct">This location</option><option value="all">Include nested</option></select><select id="clothingType" class="argus-select" aria-label="Garment type" hidden><option value="">All garment types</option></select><select id="clothingFilterImage" class="argus-select" aria-label="Reference images" hidden><option value="">All images</option><option value="yes">With reference</option><option value="no">Awaiting reference</option></select></div>
    <div class="argus-content" id="argusContent"><div class="argus-section-title" id="argusLocationHeading">Storage locations</div><div class="argus-locations" id="argusLocations"></div><div class="argus-section-title" id="argusItemHeading">Items <small id="argusShown" aria-live="polite"></small></div><div id="argusList"></div></div>
   </div>
   </main>
@@ -642,7 +675,7 @@ body.argus-active .modal .mrow{position:sticky;bottom:0;padding:10px 0;backgroun
     <div class="detail-scroll" id="dScroll">
       <div class="detail-location-overview" id="dLocationOverview"></div>
       <div id="dItemDetails" hidden>
-       <section class="detail-hero"><div class="detail-heading"><span class="detail-icon" id="dDot"></span><div><p class="detail-category" id="dCat"></p><h2 id="dName"></h2><div class="detail-badges" id="dBadges"></div></div></div><div class="detail-crumbs" id="dCrumbs"></div></section>
+       <section class="detail-hero"><div class="detail-heading"><span class="detail-icon" id="dDot"></span><div><p class="detail-category" id="dCat"></p><h2 id="dName"></h2><div class="detail-badges" id="dBadges"></div></div><figure id="dClothingImage" class="clothing-hero-reference" hidden></figure></div><div class="detail-crumbs" id="dCrumbs"></div></section>
        <dl class="detail-quick" id="dQuickFields" hidden></dl>
        <section class="detail-section" id="dNotesSection" hidden><h3>Notes &amp; description</h3><div class="detail-note" id="dNotes"></div></section>
        <div class="detail-footer">
@@ -656,7 +689,7 @@ body.argus-active .modal .mrow{position:sticky;bottom:0;padding:10px 0;backgroun
  <dialog id="dRecordDialog" aria-labelledby="dRecordTitle">
    <header class="record-header"><h2 id="dRecordTitle">Full record</h2><form method="dialog"><button class="argus-btn">Close ×</button></form></header>
    <div class="record-content">
-    <p class="record-location" id="dRecordLocation"></p>
+    <p class="record-location" id="dRecordLocation"></p><figure class="record-clothing-reference" id="dRecordClothingImage" hidden></figure>
     <section class="detail-section" id="dRecordNotesSection" hidden><h3>Notes &amp; description</h3><div class="record-note" id="dRecordNotes"></div></section>
     <div id="dFields"></div>
     <section class="detail-section" id="dKeywordsSection" hidden><h3>Search keywords</h3><div class="detail-keywords" id="dKeywords"></div></section>
@@ -674,6 +707,7 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbyH0hgBBMiM-D64AEC4S90T
 
 const CACHE_KEY = 'inv_v3_locator_cache_v2';
 var legacyMapping=false;
+var clothingMode=false,clothingTree=null,clothingReturnPath=[],clothingReturnId=null,clothingImages=Object.create(null),clothingManifestPending=null,clothingManifestAttempt=0;
 
 /* ---------- color system (shared with index.html) ---------- */
 var CAT_COLORS = {
@@ -743,7 +777,7 @@ function normalizeInventory(raw){
  if(!legacyMapping)return list;
  return list.map(function(r){
   if(r._legacyMapping)return r;
-  return {id:r.id,name:r.name,brand:r.sn,color:r.category,location:r.location,category:r.doc_type,condition:'',last_audited:r.fill_level,qty:r.qty,keep:r.frequency,doc_type:r.criticality,digital_copy:isTrue(r.replaceability),in_use:isTrue(r.condition),misplaced:isTrue(r.keep),frequency:r.year_purchased,criticality:r.last_used,replaceability:r.est_value,year_purchased:r.notes,last_used:'',est_value:r.last_modified,notes:r.keywords,keywords:r.audit_freq,last_modified:r.change_log,created_at:r.created_at,doc_url:'',fill_level:typeof r.locked_notes==='boolean'?'':r.locked_notes,audit_freq:'',mil_sub:typeof r.par_level==='boolean'?r.par_level:'',par_level:'',supply_exclude:isTrue(r.doc_url),locked_item:typeof r.last_audited==='boolean'?r.last_audited:'',locked_notes:'',sn:'',_legacyMapping:true};
+  return {id:r.id,name:r.name,brand:r.sn,color:r.category,location:r.location,category:r.doc_type,condition:'',last_audited:r.fill_level,qty:r.qty,keep:r.frequency,doc_type:r.criticality,digital_copy:isTrue(r.replaceability),in_use:isTrue(r.condition),misplaced:isTrue(r.keep),frequency:r.year_purchased,criticality:r.last_used,replaceability:r.est_value,year_purchased:r.notes,last_used:'',est_value:r.last_modified,notes:r.keywords,keywords:r.audit_freq,last_modified:r.change_log,created_at:r.created_at,doc_url:'',fill_level:typeof r.locked_notes==='boolean'?'':r.locked_notes,audit_freq:'',mil_sub:typeof r.par_level==='boolean'?r.par_level:'',par_level:'',supply_exclude:isTrue(r.doc_url),locked_item:typeof r.last_audited==='boolean'?r.last_audited:'',locked_notes:'',sn:'',clothing_image_url:r.clothing_image_url,image_url:r.image_url,reference_image_url:r.reference_image_url,_legacyMapping:true};
  });
 }
 document.addEventListener('click',function(e){if(e.target.closest('.mapping-disabled')){e.preventDefault();e.stopImmediatePropagation()}},true);
@@ -808,8 +842,8 @@ async function load(){
   }
   tree = buildTree(items); mappingBanner();
   renderStats();
-  if(!argusDeepDone){argusDeepDone=true;var params=new URLSearchParams(location.search);if(params.get('room')==='1'||params.has('loc')||params.has('item')){var raw=params.has('loc')?params.get('loc'):'Bedroom',p=raw?raw.split(' > '):[],item=items.find(function(i){return String(i.id)===params.get('item')});if(item)p=String(item.location||'(no location)').split(' > ');argusShow(p,params.get('view'));if(item)argusOpenInspectItem(item.id);return}}
-  if(!$('viewRoom').hidden)refreshCurrentView();else showHome();
+  if(!argusDeepDone){argusDeepDone=true;var params=new URLSearchParams(location.search),mode=params.get('view');if(params.get('room')==='1'||params.has('loc')||params.has('item')||mode==='clothing'){var raw=params.has('loc')?params.get('loc'):(mode==='clothing'?'':'Bedroom'),p=raw?raw.split(' > '):[],item=items.find(function(i){return String(i.id)===params.get('item')});if(item&&mode!=='clothing')p=String(item.location||'(no location)').split(' > ');argusShow(p,mode);if(item&&(mode!=='clothing'||isClothing(item))){if(mode==='clothing'){if(argusPath.length&&!argusPrefix(argusPath,String(item.location||'(no location)').split(' > ')))argusSelect([],true,'clothing');openDetail(item);revealSelectedItem()}else argusOpenInspectItem(item.id)}return}}
+  if(!$('viewRoom').hidden){refreshCurrentView();if(clothingMode)loadClothingManifest(true)}else showHome();
 }
 async function flushPending(){
   if(!pending.length) return;
@@ -850,8 +884,9 @@ function buildTree(list){
   })(root, '');
   return root;
 }
-function findNode(pathArr){
-  var node = tree, parts = pathArr;
+function findNode(pathArr,root){
+  var node = root||tree, parts = pathArr;
+  if(!node)return null;
   for(var i = 0; i < parts.length; i++){
     node = node.children[parts[i]];
     if(!node) return null;
@@ -900,7 +935,7 @@ function setActiveTab(which){
   });
 }
 function refreshCurrentView(){
-  if(!$('viewRoom').hidden){ if(!argusInspectMode&&argusSceneKind==='schematic')argusUseScene(argusPath); var selected=items.find(function(it){return String(it.id)===String(detailId)}); argusPanel(); if(selected)openDetail(selected,{keepPreview:true});else showLocationDetail(); argusRender(); }
+  if(!$('viewRoom').hidden){ if(!argusInspectMode&&argusSceneKind==='schematic')argusUseScene(argusPath); var selected=items.find(function(it){return String(it.id)===String(detailId)&&(!clothingMode||isClothing(it))}); argusPanel(); if(selected)openDetail(selected,{keepPreview:true});else showLocationDetail(); argusRender(); }
   else if(!$('viewDrill').hidden) renderDrill();
   else if(!$('viewTree').hidden) renderTreeView();
   else renderHome();
@@ -1118,10 +1153,11 @@ function workspaceTreeHtml(children,path,depth){
  }).join('');
 }
 function renderWorkspaceTree(){
- if(!tree)return;
+ var rootTree=clothingMode?clothingTree:tree;
+ if(!rootTree)return;
  var el=$('workspaceTreeScroll'),scroll=el.scrollTop;
- var root='<div class="workspace-tree-row'+(!argusPath.length?' is-selected':'')+'" style="--tree-color:#b9a7eb"><span class="workspace-tree-spacer"></span><button type="button" class="workspace-tree-select" data-tree-select="" '+(!argusPath.length?'aria-current="location"':'')+'><span class="tree-dot"></span><span class="tree-name">All locations</span><span class="tree-count">'+tree.total+'</span></button></div>';
- el.innerHTML=root+workspaceTreeHtml(tree.children,[],0);
+ var root='<div class="workspace-tree-row'+(!argusPath.length?' is-selected':'')+'" style="--tree-color:#b9a7eb"><span class="workspace-tree-spacer"></span><button type="button" class="workspace-tree-select" data-tree-select="" '+(!argusPath.length?'aria-current="location"':'')+'><span class="tree-dot"></span><span class="tree-name">'+(clothingMode?'All clothing':'All locations')+'</span><span class="tree-count">'+rootTree.total+'</span></button></div>';
+ el.innerHTML=root+workspaceTreeHtml(rootTree.children,[],0);
  el.scrollTop=scroll;
  var active=el.querySelector('[aria-current="location"]');
  if(active&&active.getBoundingClientRect().bottom>el.getBoundingClientRect().bottom)active.scrollIntoView({block:'nearest'});
@@ -1135,7 +1171,7 @@ $('workspaceTreeScroll').addEventListener('click',function(e){
  if(workspaceTreeMobile.matches&&path.length)showWorkspaceTree(false);
  else{var selected=$('workspaceTreeScroll').querySelector('[aria-current="location"]');if(selected)selected.focus({preventScroll:true})}
 });
-$('workspaceExpand').onclick=function(){if(!tree)return;(function all(n,p){Object.keys(n.children).forEach(function(k){var path=p.concat([k]);expanded[argusKey(path)]=true;all(n.children[k],path)})})(tree,[]);renderWorkspaceTree()};
+$('workspaceExpand').onclick=function(){var rootTree=clothingMode?clothingTree:tree;if(!rootTree)return;(function all(n,p){Object.keys(n.children).forEach(function(k){var path=p.concat([k]);expanded[argusKey(path)]=true;all(n.children[k],path)})})(rootTree,[]);renderWorkspaceTree()};
 $('workspaceCollapse').onclick=function(){expanded={};expandWorkspacePath(argusPath.slice(0,-1));renderWorkspaceTree()};
 function nonempty(v){return v!==null&&v!==undefined&&String(v).trim()!==''}
 function itemDate(v){
@@ -1224,7 +1260,8 @@ function showSelectionInList(){
 }
 function showLocationDetail(){
  detailId=null;argusInspectSelected=null;
- $('dItemDetails').hidden=true;$('dLocationOverview').hidden=false;$('dClose').hidden=true;$('dDigital').replaceChildren();$('dDigitalSection').hidden=true;
+ $('dItemDetails').hidden=true;$('dLocationOverview').hidden=false;$('dClose').hidden=true;$('dDigital').replaceChildren();$('dDigitalSection').hidden=true;renderClothingPreview(null);
+ if(clothingMode){showClothingOverview();return}
  var node=tree&&findNode(argusPath),total=node?node.total:0,subs=node?Object.keys(node.children).length:0,direct=node?node.items.length:0,all=node?collectItems(node,true):[];
  var name=argusPath.length?argusPath[argusPath.length-1]:'All locations',digital=all.filter(function(it){return isTrue(it.digital_copy)||safeDocLink(it.doc_url||it.document_url||it.digital_url)}).length;
  $('dModal').style.setProperty('--detail-accent',argusPath.length?locColor(argusPath[0]):'#b9a7eb');
@@ -1253,9 +1290,10 @@ function openDetail(it,opts){
  $('dRecordTitle').textContent=it.name||'(unnamed)';$('dRecordLocation').textContent=parts.join(' › ');
  $('dRecordNotes').textContent=notes;$('dRecordNotesSection').hidden=!notes;
  $('dKeywords').textContent=tags;$('dKeywordsSection').hidden=!tags;
- renderQuickFields(it);renderDetailFields(it);requestAnimationFrame(updateNotesFade);
+ renderQuickFields(it);renderDetailFields(it);renderClothingPreview(it);requestAnimationFrame(updateNotesFade);
  if(changed||!(opts&&opts.keepPreview))renderDigital(it);
- $('dLocate').hidden=argusKey(parts.length?parts:['(no location)'])===argusKey(argusPath);
+ if(isClothing(it)&&!clothingImageURL(it)&&!clothingMode)loadClothingManifest();
+ $('dLocate').hidden=!clothingMode&&argusKey(parts.length?parts:['(no location)'])===argusKey(argusPath);
  $('dLocate').onclick=function(){argusSelect(parts.length?parts:['(no location)'],false,'contents');openDetail(it);revealSelectedItem()};
  $('dEdit').href='index.html?item='+encodeURIComponent(String(it.id))+'&loc='+encodeURIComponent(it.location||'');$('dEdit').classList.toggle('mapping-disabled',legacyMapping);$('dEdit').setAttribute('aria-disabled',String(legacyMapping));$('dEdit').title=legacyMapping?'Editing disabled until the inventory API schema is corrected.':'Edit in inventory';
  var u=new URL(location.href);u.searchParams.set('item',String(it.id));history.replaceState(null,'',u.href);
@@ -1475,14 +1513,15 @@ function argusIcon(kind,it){
  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(paths[k]||paths.package)+'</svg>';
 }
 function argusUpdateInspectUI(){
- var wrap=$('viewRoom');wrap.classList.toggle('argus-inspect',argusInspectMode);$('argusViewSwitch').hidden=!argusCanModel(argusPath);
- $('argusInspect').setAttribute('aria-pressed',String(argusInspectMode));$('argusSceneView').setAttribute('aria-pressed',String(!argusInspectMode));
+ var wrap=$('viewRoom');wrap.classList.toggle('argus-inspect',argusInspectMode);wrap.classList.toggle('clothing-mode',clothingMode);$('argusViewSwitch').hidden=false;$('argusSceneView').hidden=!argusCanModel(argusPath);
+ $('argusInspect').setAttribute('aria-pressed',String(argusInspectMode&&!clothingMode));$('argusSceneView').setAttribute('aria-pressed',String(!argusInspectMode));$('argusClothing').setAttribute('aria-pressed',String(clothingMode));
+ $('clothingType').hidden=!clothingMode;$('clothingFilterImage').hidden=!clothingMode;$('argusCategory').hidden=clothingMode;$('argusFilter').placeholder=clothingMode?'Search clothing…':'Search inventory…';$('argusFilter').setAttribute('aria-label',clothingMode?'Search clothing':'Search inventory');
  $('argusIsolate').disabled=argusPath.length<=1;wrap.classList.remove('argus-collapsed');$('argusPanelToggle').textContent='Hide contents';$('argusPanelToggle').setAttribute('aria-expanded','true');
  if(argusInspectMode){argusStop();argusCancelTween();argusIsolated=false;$('argusIsolate').setAttribute('aria-pressed','false')}
 }
 function argusOpenInspectItem(id){var it=items.find(function(i){return String(i.id)===String(id)});if(!it)return;var path=String(it.location||'(no location)').split(' > ');if(argusKey(path)!==argusKey(argusPath))argusSelect(path,false,'contents');openDetail(it);revealSelectedItem()}
-function argusSetView(mode){if(!argusCanModel(argusPath)&&mode==='scene')return;argusInspectMode=mode!=='scene';if(!argusInspectMode){argusUseScene(argusPath);document.querySelector('.argus-hint').textContent=argusSceneKind==='room'?'Drag to orbit · Shift-drag to pan · Scroll or pinch to zoom':'Schematic view · Select a location · Drag to orbit'}else showWorkspaceTree(true);argusUpdateInspectUI();argusList();var u=new URL(location.href);u.searchParams.set('view',argusInspectMode?'contents':'scene');history.replaceState(null,'',u.href);argusFocus(argusPath);requestAnimationFrame(argusRender)}
-$('argusInspect').onclick=function(){argusSetView('contents')};$('argusSceneView').onclick=function(){argusSetView('scene')};
+function argusSetView(mode){if(mode==='clothing'){if(clothingMode)return;clothingReturnPath=argusPath.slice();clothingReturnId=detailId;argusSelect([],true,'clothing');showWorkspaceTree(true);return}if(clothingMode){var back=mode==='contents'?clothingReturnPath.slice():argusPath.slice(),selected=mode==='contents'?items.find(function(it){return String(it.id)===String(clothingReturnId)}):null;argusSelect(back,true,mode);showWorkspaceTree(true);if(selected)openDetail(selected);return}if(!argusCanModel(argusPath)&&mode==='scene')return;argusInspectMode=mode!=='scene';if(!argusInspectMode){argusUseScene(argusPath);document.querySelector('.argus-hint').textContent=argusSceneKind==='room'?'Drag to orbit · Shift-drag to pan · Scroll or pinch to zoom':'Schematic view · Select a location · Drag to orbit'}else showWorkspaceTree(true);argusUpdateInspectUI();argusList();var u=new URL(location.href);u.searchParams.set('view',argusInspectMode?'contents':'scene');history.replaceState(null,'',u.href);argusFocus(argusPath);requestAnimationFrame(argusRender)}
+$('argusInspect').onclick=function(){argusSetView('contents')};$('argusSceneView').onclick=function(){argusSetView('scene')};$('argusClothing').onclick=function(){argusSetView('clothing')};
 
 function argusRender(){
   if($('viewRoom').hidden||argusInspectMode)return;
@@ -1547,21 +1586,139 @@ function argusFocus(path){
 }
 
 function argusSelect(path,skipHistory,view){
- if(!Array.isArray(path))path=[];if(tree&&!findNode(path))path=[];
+ var wasClothing=clothingMode;if(view)clothingMode=view==='clothing';if(clothingMode)clothingTree=buildTree(items.filter(isClothing));
+ if(clothingMode!==wasClothing){argusHistory=[];skipHistory=true;}
+ if(!Array.isArray(path))path=[];if(tree&&!findNode(path,clothingMode?clothingTree:tree))path=[];
  if(!skipHistory&&argusKey(path)!==argusKey(argusPath))argusHistory.push(argusPath.slice());
- var oldScene=argusSceneKind;argusPath=path.slice();argusInspectMode=(view?view!=='scene':argusInspectMode)||!argusCanModel(path);if(!argusInspectMode)argusUseScene(argusPath);expandWorkspacePath(argusPath);detailId=null;
+ var oldScene=argusSceneKind;argusPath=path.slice();argusInspectMode=clothingMode||(view?view!=='scene':argusInspectMode)||!argusCanModel(path);if(!argusInspectMode)argusUseScene(argusPath);expandWorkspacePath(argusPath);detailId=null;
  if(!argusInspectMode&&(oldScene!==argusSceneKind||argusSceneKind==='schematic')){argusCanvas.classList.remove('argus-entering');void argusCanvas.offsetWidth;argusCanvas.classList.add('argus-entering')}
  document.querySelector('.argus-hint').textContent=argusSceneKind==='room'?'Drag to orbit · Shift-drag to pan · Scroll or pinch to zoom':'Schematic view · Select a location · Drag to orbit';
  argusInspectSelected=null;argusIsolated=false;$('argusIsolate').setAttribute('aria-pressed','false');argusUpdateInspectUI();
- $('argusFilter').value='';$('argusCategory').value='';$('argusScope').value='direct';argusPanel();showLocationDetail();
+ if(!clothingMode||!wasClothing){$('argusFilter').value='';$('clothingType').value='';$('clothingFilterImage').value=''}$('argusCategory').value='';$('argusScope').value='direct';argusPanel();showLocationDetail();if(clothingMode)loadClothingManifest();
  $('argusUp').disabled=!path.length;$('argusBack').disabled=!argusHistory.length&&!path.length;$('argusContent').scrollTop=0;argusFocus(path);
- var u=new URL(location.href);u.searchParams.set('room','1');u.searchParams.set('loc',path.join(' > '));u.searchParams.set('view',argusInspectMode?'contents':'scene');u.searchParams.delete('item');history.replaceState(null,'',u.href);
+ var u=new URL(location.href);u.searchParams.set('room','1');u.searchParams.set('loc',path.join(' > '));u.searchParams.set('view',clothingMode?'clothing':argusInspectMode?'contents':'scene');u.searchParams.delete('item');history.replaceState(null,'',u.href);
 }
 
 function argusSortKey(s){var m=s.match(/^(\d+)(?:st|nd|rd|th)? (?:Drawer|Shelf)$/i)||s.match(/^Shelf (\d+)$/i);if(m)return Number(m[1]);if(/^Top Left|^Top Drawer/i.test(s))return 1;if(/^Top Right/i.test(s))return 1.1;if(/^Middle Drawer/i.test(s))return 2;if(/^Bottom Drawer/i.test(s))return 3;if(/^Top of Shelf/i.test(s))return 0;return 100}
 
 
+
+/* Clothing catalog: the inventory remains the source of names, counts and locations.
+   Optional manifest contains only ID -> relative, same-origin reference asset. */
+function isClothing(it){return !!it&&String(it.category||'').trim().toLowerCase()==='clothing'}
+function clothingType(it){
+ var n=String(it.name||'').toLowerCase();
+ if(/\b(sock|socks|underwear|boxer|brief|thermal|base layer|long john|underpants)/.test(n))return 'Basics & layers';
+ if(/\b(gloves?|scarf|scarves|belt|hat|cap|beanie|tie|bowtie|bandana)/.test(n))return 'Clothing accessories';
+ if(/\b(shorts?|trunks|swimwear)/.test(n))return 'Shorts & swimwear';
+ if(/\b(pants|trousers|chinos?|jeans|slacks|joggers?|sweatpants|leggings)/.test(n))return 'Pants';
+ if(/\b(jackets?|coat|parka|windbreaker|blazer|vest|raincoat)/.test(n))return 'Jackets & outerwear';
+ if(/\b(sweater|hoodie|sweatshirt|cardigan|turtleneck|pullover)/.test(n))return 'Sweaters & hoodies';
+ if(/\b(shirt|tee|polo|henley|t-shirt|tank|button-down|button up)/.test(n))return 'Shirts & tops';
+ return 'Other clothing';
+}
+function safeClothingImage(v,relativeOnly){
+ if(typeof v!=='string'||!v.trim())return '';
+ try{
+  var raw=v.trim(),u=new URL(raw,location.href);
+  if(u.username||u.password||u.protocol!=='https:')return '';
+  if(relativeOnly){
+   var base=new URL('./assets/clothing/',location.href);
+   if(u.origin!==base.origin||!u.pathname.startsWith(base.pathname)||!(/\.(png|webp|jpe?g|avif)$/i.test(u.pathname)))return '';
+  }else if(!/^https:\/\//i.test(raw))return '';
+  return u.href;
+ }catch(e){return ''}
+}
+function clothingImageURL(it){
+ if(!isClothing(it))return '';
+ var fields=[it.clothing_image_url,it.image_url,it.reference_image_url];
+ for(var i=0;i<fields.length;i++){var url=safeClothingImage(fields[i],false);if(url)return url}
+ return safeClothingImage(clothingImages[String(it.id)],true);
+}
+function loadClothingManifest(force){
+ if(clothingManifestPending)return clothingManifestPending;
+ if(!force&&Date.now()-clothingManifestAttempt<60000)return Promise.resolve();
+ clothingManifestAttempt=Date.now();
+ clothingManifestPending=fetchWithTimeout(new URL('./clothing-images.json',location.href).href,{cache:'no-store',credentials:'same-origin'},8000)
+ .then(function(r){if(!r.ok)throw Error('No reference manifest');return r.json()})
+ .then(function(data){
+  if(!data||typeof data!=='object'||Array.isArray(data))return;
+  var next=Object.create(null);
+  Object.keys(data).forEach(function(k){if(safeClothingImage(data[k],true))next[k]=data[k]});
+  if(JSON.stringify(next)===JSON.stringify(clothingImages))return;
+  clothingImages=next;
+  if(clothingMode&&!$('viewRoom').hidden){clothingList();var it=items.find(function(i){return String(i.id)===String(detailId)});if(it)renderClothingPreview(it);else showClothingOverview()}
+  else{var selected=items.find(function(i){return String(i.id)===String(detailId)});if(selected&&isClothing(selected))renderClothingPreview(selected)}
+ }).catch(function(){}).finally(function(){clothingManifestPending=null});
+ return clothingManifestPending;
+}
+function attachClothingCardImage(media,it){
+ var src=clothingImageURL(it);if(!src)return;
+ var image=document.createElement('img');
+ image.alt='';image.loading='lazy';image.decoding='async';image.referrerPolicy='no-referrer';
+ image.onload=function(){if(image.naturalWidth>0)media.classList.add('is-loaded')};
+ image.onerror=function(){media.classList.remove('is-loaded');image.remove();var label=media.querySelector('.clothing-fallback-text');if(label)label.textContent='Reference unavailable'};
+ media.append(image);image.src=src;
+}
+function renderClothingPreview(it){
+ var hero=$('dClothingImage'),record=$('dRecordClothingImage');hero.replaceChildren();record.replaceChildren();hero.hidden=record.hidden=true;
+ var src=clothingImageURL(it);if(!src)return;
+ [hero,record].forEach(function(fig){
+  var image=document.createElement('img'),cap=document.createElement('figcaption');
+  image.alt='AI-generated representative illustration of '+String(it.name||'clothing');image.decoding='async';image.referrerPolicy='no-referrer';
+  cap.textContent=fig===hero?'AI reference':'AI-generated clothing reference. This is an illustration based on the inventory description, not a photograph of the actual garment.';
+  image.onload=function(){if(fig.contains(image)&&image.naturalWidth>0){fig.hidden=false;requestAnimationFrame(updateNotesFade)}};
+  image.onerror=function(){if(fig.contains(image)){fig.hidden=true;fig.replaceChildren()}};
+  fig.append(image,cap);image.src=src;
+ });
+}
+function clothingPanel(){
+ clothingTree=buildTree(items.filter(isClothing));
+ var node=findNode(argusPath,clothingTree),keys=node?Object.keys(node.children):[],total=node?node.total:0;
+ $('argusName').textContent=argusPath.length?'Clothing · '+argusPath[argusPath.length-1]:'Clothing';
+ $('argusCount').textContent=total+' clothing record'+(total===1?'':'s')+' · AI-generated reference images';
+ var loc=encodeURIComponent(argusPath.join(' > '));$('argusInventoryLink').href='index.html'+(loc?'?loc='+loc:'');$('argusAdd').href='index.html?add=1'+(loc?'&loc='+loc:'');
+ $('argusReset').setAttribute('aria-current',argusPath.length===1&&argusPath[0]==='Bedroom'?'page':'false');$('argusExit').setAttribute('aria-current',argusPath.length?'false':'page');
+ $('argusCrumbs').innerHTML=['All clothing'].concat(argusPath).map(function(p,i){return (i?' <span aria-hidden="true">›</span> ':'')+'<button data-level="'+i+'" '+(i===argusPath.length?'aria-current="location"':'')+'>'+esc(p)+'</button>'}).join('');
+ $('argusCrumbs').querySelectorAll('[data-level]').forEach(function(b){b.onclick=function(){argusSelect(argusPath.slice(0,Number(b.dataset.level)))}});
+ $('argusCategory').hidden=true;$('argusScope').hidden=true;$('argusLocationHeading').hidden=true;$('argusLocations').hidden=true;$('argusLocations').replaceChildren();
+ var types=node?Array.from(new Set(collectItems(node,true).map(clothingType))).sort():[],prev=$('clothingType').value;
+ $('clothingType').innerHTML='<option value="">All garment types</option>'+types.map(function(t){return '<option value="'+esc(t)+'">'+esc(t)+'</option>'}).join('');
+ if(types.includes(prev))$('clothingType').value=prev;
+ renderWorkspaceTree();clothingList();
+}
+function clothingList(){
+ if(!clothingMode)return;
+ var node=clothingTree&&findNode(argusPath,clothingTree),all=node?collectItems(node,true):[],q=$('argusFilter').value.toLowerCase().trim(),t=$('clothingType').value,img=$('clothingFilterImage').value;
+ var hits=all.filter(function(i){
+  var image=!!clothingImageURL(i);
+  return (!t||clothingType(i)===t)&&(!img||(img==='yes'?image:!image))&&[i.name,i.id,i.location,i.brand,i.color,i.description,i.keywords,i.notes].join(' ').toLowerCase().includes(q);
+ }).sort(function(a,b){
+  return Number(!!clothingImageURL(b))-Number(!!clothingImageURL(a))||clothingType(a).localeCompare(clothingType(b))||String(a.name||'').localeCompare(String(b.name||''),undefined,{numeric:true})||String(a.id).localeCompare(String(b.id));
+ });
+ workspaceHits=hits;var list=$('argusList');list.hidden=false;$('argusItemHeading').hidden=false;
+ // Reuse the established section label without replacing the live count node.
+ if($('argusItemHeading').firstChild.nodeType===3)$('argusItemHeading').firstChild.textContent='Garments ';
+ $('argusShown').textContent=(q||t||img?hits.length+' of '+all.length:hits.length)+' records';
+ var cards=hits.map(function(it){
+  return '<button class="argus-card clothing-card" data-id="'+esc(String(it.id))+'" data-selected="'+(String(it.id)===String(argusInspectSelected))+'" aria-pressed="'+(String(it.id)===String(argusInspectSelected))+'"><span class="clothing-card-media"><span class="clothing-fallback">'+argusIcon('item',{category:'Clothing'})+'<span class="clothing-fallback-text">'+(clothingImageURL(it)?'Loading reference…':'No reference image')+'</span></span><span class="clothing-ai">AI reference</span></span><span class="argus-card-name" title="'+esc(it.name||'(unnamed)')+'">'+esc(it.name||'(unnamed)')+'</span><span class="clothing-card-location" title="'+esc(it.location||'No location')+'">'+esc(it.location||'No location')+'</span><span class="clothing-card-bottom"><span>'+esc(clothingType(it))+'</span><span class="argus-quantity">'+(nonempty(it.qty)?'×'+esc(it.qty):'')+'</span></span></button>';
+ }).join('');
+ list.innerHTML=hits.length?'<p class="clothing-overview-note">Visual references are generated illustrations, not photographs of your actual garments.</p><div class="argus-cards clothing-cards">'+cards+'</div>':'<div class="argus-empty">'+(all.length?'No clothing matches these filters.':'No clothing recorded in this location.')+'</div>';
+ var byId=new Map(hits.map(function(i){return [String(i.id),i]}));
+ list.querySelectorAll('[data-id]').forEach(function(b){var it=byId.get(b.dataset.id);if(!it)return;b.onclick=function(){openDetail(it)};attachClothingCardImage(b.querySelector('.clothing-card-media'),it)});
+ updateDetailPager();
+}
+function showClothingOverview(){
+ var node=clothingTree&&findNode(argusPath,clothingTree),all=node?collectItems(node,true):[],refs=all.filter(function(i){return !!clothingImageURL(i)}).length;
+ $('dModal').style.setProperty('--detail-accent',catColor('Clothing'));
+ $('dLocationOverview').innerHTML='<div class="detail-loc-icon">'+argusIcon('item',{category:'Clothing'})+'</div><p class="detail-category">CLOTHING GALLERY</p><h2>'+esc(argusPath.length?argusPath[argusPath.length-1]:'All clothing')+'</h2><p>'+esc(argusPath.length?argusPath.join(' › '):'Browse every clothing record across your locations.')+'</p><div class="detail-summary-metrics">'+[['Clothing records',all.length],['Reference images',refs]].map(function(x){return '<div class="detail-metric"><strong>'+x[1].toLocaleString()+'</strong><span>'+x[0]+'</span></div>'}).join('')+'</div><p>Choose a garment to see its location and notes. Images are AI-generated reference illustrations, not photographs.</p>';
+ $('dScroll').scrollTop=0;showSelectionInList();
+}
+
 function argusPanel(){
+ if(clothingMode){clothingPanel();return}
+ $('argusCategory').hidden=false;
+ if($('argusItemHeading').firstChild.nodeType===3)$('argusItemHeading').firstChild.textContent='Items ';
  var node=tree&&findNode(argusPath),name=argusPath.length?argusPath[argusPath.length-1]:'All locations',keys=node?Object.keys(node.children):[],total=node?node.total:0,direct=node?node.items.length:0;
  $('argusName').textContent=name;$('argusCount').textContent=node?total+' record'+(total===1?'':'s')+(keys.length?' · '+keys.length+' '+(argusPath.length?'sublocations':'locations')+(direct?' · '+direct+' directly here':''):''):'Loading inventory';
  var loc=encodeURIComponent(argusPath.join(' > '));$('argusInventoryLink').href='index.html'+(loc?'?loc='+loc:'');$('argusAdd').href='index.html?add=1'+(loc?'&loc='+loc:'');
@@ -1575,6 +1732,7 @@ function argusPanel(){
  $('argusLocations').querySelectorAll('[data-child]').forEach(function(b){b.onclick=function(){argusSelect(argusPath.concat([b.dataset.child]))}});renderWorkspaceTree();argusList();
 }
 function argusList(){
+ if(clothingMode){clothingList();return}
  var node=tree&&findNode(argusPath),q=$('argusFilter').value.toLowerCase().trim(),cat=$('argusCategory').value,keys=node?Object.keys(node.children):[],include=$('argusScope').value==='all',all=node?collectItems(node,include):[];
  var hits=all.filter(function(i){return (!cat||(i.category||'Uncategorized')===cat)&&[i.name,i.category,i.location,i.brand,i.color,i.description,i.keywords,i.notes,i.doc_type,i.sn].join(' ').toLowerCase().includes(q)}).sort(function(a,b){return String(a.location||'').localeCompare(String(b.location||''),undefined,{numeric:true})||String(a.name||'').localeCompare(String(b.name||''),undefined,{numeric:true})||String(a.id).localeCompare(String(b.id))});
  workspaceHits=hits;var list=$('argusList'),showItems=!!all.length||!!q||!!cat||!keys.length;$('argusItemHeading').hidden=!showItems;list.hidden=!showItems;$('argusShown').textContent=(q||cat?hits.length+' of '+all.length:hits.length)+' record'+(hits.length===1?'':'s');
@@ -1604,7 +1762,7 @@ $('argusReset').onclick=function(){argusSelect(['Bedroom'])};$('argusUp').onclic
 $('argusFit').onclick=function(){argusFocus(argusPath)};
 $('argusPlus').onclick=function(){argusCancelTween();argusZoom=Math.min(9,argusZoom*1.18);argusRender()};$('argusMinus').onclick=function(){argusCancelTween();argusZoom=Math.max(.55,argusZoom/1.18);argusRender()};
 $('argusOrbit').onclick=function(){if(argusAnimating){argusStop();return}argusCancelTween();if(argusTopMode)argusSetTop(false);argusAnimating=true;$('argusOrbit').setAttribute('aria-pressed','true');var last=0;function tick(t){if(!argusAnimating||$('viewRoom').hidden){argusStop();return}if(last)argusYaw+=Math.min(32,t-last)*.00023;last=t;argusRender();argusFrame=requestAnimationFrame(tick)}argusFrame=requestAnimationFrame(tick)};
-$('argusFilter').addEventListener('input',function(){if(this.value.trim()&&$('argusScope').value==='direct'&&tree&&findNode(argusPath)&&Object.keys(findNode(argusPath).children).length)$('argusScope').value='all';argusList()});$('argusCategory').addEventListener('change',argusList);$('argusScope').addEventListener('change',argusList);
+$('argusFilter').addEventListener('input',function(){if(this.value.trim()&&$('argusScope').value==='direct'&&tree&&findNode(argusPath)&&Object.keys(findNode(argusPath).children).length)$('argusScope').value='all';argusList()});$('argusCategory').addEventListener('change',argusList);$('argusScope').addEventListener('change',argusList);$('clothingType').addEventListener('change',clothingList);$('clothingFilterImage').addEventListener('change',clothingList);
 var argusDown=null,argusPointers=new Map(),argusPinch=0,argusCentroid=null;
 function argusPan(dx,dy){var scale=argusScale(argusViewport());if(!scale)return;var cy=Math.cos(argusYaw),sy=Math.sin(argusYaw),ce=Math.cos(argusElev),se=Math.sin(argusElev),r=[cy,0,-sy],u=[-sy*se,ce,-cy*se];argusCenter=argusCenter.map(function(v,i){return Math.max(-12,Math.min(12,v-dx*r[i]/scale+dy*u[i]/scale))})}
 argusCanvas.addEventListener('contextmenu',function(e){e.preventDefault()});
