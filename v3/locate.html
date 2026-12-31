@@ -543,6 +543,48 @@ body.argus-active .modal .mrow{position:sticky;bottom:0;padding:10px 0;backgroun
  .clothing-card-media .clothing-ai{font-size:8px}.clothing-card .argus-card-name{font-size:11px}
  .record-clothing-reference{grid-template-columns:1fr;max-width:260px}
 }
+/* Persistent mode switch and full, high-priority location paths. */
+.argus-mode-switch{display:inline-flex;flex:none;align-items:center;gap:2px;padding:3px;border:1px solid #3d3c49;border-radius:5px;background:#14151b}
+.argus-mode-switch>.argus-btn{min-height:32px;min-width:82px;padding:5px 12px;border:1px solid transparent;font-weight:600}
+.argus-mode-switch>.argus-btn[aria-pressed=true]{background:#352b49;color:#eee7ff;border-color:#63517f;box-shadow:inset 0 -2px 0 #ab93de}
+#viewRoom .argus-context{gap:7px;padding-block:9px 11px}
+.argus-browse-location{display:flex;align-items:flex-start;gap:9px;min-width:0;background:#20212a;border:1px solid #3e3c4c;border-left:3px solid #9b85cb;border-radius:4px;padding:7px 10px}
+.argus-browse-label{flex:none;padding:5px 2px 3px 0;font:650 10px/1.2 var(--font-ui);letter-spacing:.08em;text-transform:uppercase;color:#bdb2d8}
+#viewRoom .argus-path{display:flex;flex:1;align-items:center;gap:4px 5px;flex-wrap:wrap;min-width:0;color:#9e92b6}
+#viewRoom .argus-path button{border:1px solid #393743;border-radius:3px;background:#272731;color:#ddd8ea;font:550 13px/1.28 var(--font-ui);padding:4px 7px;max-width:100%;min-width:0;white-space:normal;text-align:left;overflow:visible;overflow-wrap:anywhere;text-overflow:clip}
+#viewRoom .argus-path button:hover{background:#383143;border-color:#746391;color:#fff}
+#viewRoom .argus-path button[aria-current]{background:#352b49;border-color:#786397;color:#f5edff;font-weight:650}
+#viewRoom .argus-title{font-size:clamp(18px,1.8vw,25px)}
+#viewRoom .argus-context-main{gap:6px 12px}
+.detail-item-location{flex:none;min-width:0;background:#2a2638;border:1px solid #58476d;border-left:3px solid #af95db;border-radius:4px;padding:8px 9px}
+.detail-item-location-label{font:650 10px/1.2 var(--font-ui);text-transform:uppercase;letter-spacing:.10em;color:#c7b7ea;margin:0 0 6px}
+#dCrumbs{margin:0;display:flex;align-items:center;flex-wrap:wrap;gap:4px 5px;color:#f4eefb;font:600 13px/1.25 var(--font-ui);white-space:normal;overflow:visible;text-overflow:clip;min-width:0}
+#dCrumbs .detail-path-segment{display:inline-block;min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;border:1px solid #554966;border-radius:3px;padding:3px 5px;background:#342c45;color:#ece5f7}
+#dCrumbs .detail-path-segment.is-terminal{background:#422f55;border-color:#9578ba;color:#fff;font-weight:700}
+#dCrumbs .detail-sep{flex:none;color:#c2afdc;font-size:13px}
+.detail-hero{border-left-width:1px}
+.detail-hero h2{font-size:16px}
+#dItemDetails{gap:7px}
+#dNotesSection{flex:0 1 auto}
+@container inspector (max-height:610px){.detail-quick{grid-template-columns:repeat(2,minmax(0,1fr))}.detail-fact{padding:4px 6px}.detail-item-location{padding:7px}.detail-item-location-label{margin-bottom:4px}.detail-hero{padding:7px}}
+@container inspector (max-height:460px){.detail-quick{display:none}.detail-item-location{padding:6px}.detail-item-location-label{font-size:9px;margin-bottom:4px}#dCrumbs{font-size:12px;gap:3px 4px}.detail-hero{padding:6px}.detail-hero h2{font-size:15px}}
+@container inspector (max-height:355px){#dNotesSection{display:none}.clothing-hero-reference{display:none!important}.detail-hero h2{font-size:14px;-webkit-line-clamp:2}.detail-badges{max-height:23px}.detail-hero .detail-category{font-size:8px}.detail-hero .detail-icon{display:none}.detail-scroll{padding:5px 7px!important}#dItemDetails{gap:5px}}
+@container inspector (max-height:250px){.detail-item-location{padding:5px 6px}.detail-item-location-label{margin-bottom:3px}#dCrumbs{font-size:11px;gap:2px 3px}#dCrumbs .detail-path-segment{padding:2px 4px}.detail-hero{padding:4px 6px}.detail-hero h2{-webkit-line-clamp:1;font-size:13px}.detail-badges{display:none}.detail-footer{gap:3px}.detail-actions .argus-btn{min-height:27px;padding:3px 5px}}
+@media(max-width:760px){
+ #viewRoom .argus-head{gap:4px 6px;padding-inline:7px}
+ .argus-brand{padding-right:3px;border:0;font-size:15px;gap:5px}
+ .argus-brand svg{width:19px;height:19px}
+ .argus-mode-switch{padding:2px;gap:1px}
+ .argus-mode-switch>.argus-btn{min-width:63px;padding:4px 7px;min-height:30px;font-size:11px}
+ #viewRoom .argus-context{padding:6px 8px 7px;gap:5px}
+ #viewRoom .argus-title{font-size:18px}
+ .argus-browse-location{gap:4px;padding:4px 6px;flex-direction:column}
+ .argus-browse-label{font-size:9px;padding:1px 0}
+ #viewRoom .argus-path{gap:3px}
+ #viewRoom .argus-path button{font-size:11px;padding:3px 5px}
+ #viewRoom .argus-grid,#viewRoom.argus-inspect .argus-grid,#viewRoom.argus-collapsed:not(.argus-inspect) .argus-grid{grid-template-rows:minmax(55px,16%) minmax(0,1fr) minmax(190px,48%)}
+ #viewRoom.tree-collapsed .argus-grid,#viewRoom.tree-collapsed.argus-inspect .argus-grid,#viewRoom.tree-collapsed.argus-collapsed:not(.argus-inspect) .argus-grid{grid-template-rows:minmax(0,1fr) minmax(190px,48%)}
+}
 </style>
 </head>
 <body>
@@ -644,15 +686,16 @@ body.argus-active .modal .mrow{position:sticky;bottom:0;padding:10px 0;backgroun
 <section id="viewRoom" hidden>
  <header class="argus-head">
   <div class="argus-brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2 22 7.5v9L12 22 2 16.5v-9Z"/><path d="m2 7.5 10 5.8 10-5.8M12 13.3V22"/></svg>Argus</div>
+  <nav class="argus-mode-switch" aria-label="Inventory mode"><button type="button" class="argus-btn" id="argusLocator" aria-pressed="true">Locator</button><button type="button" class="argus-btn" id="argusClothing" aria-pressed="false">Clothing</button></nav>
   <nav class="argus-nav" aria-label="Navigation"><button class="argus-btn" id="argusBack" aria-label="Previous location">← Back</button><button class="argus-btn" id="argusExit">All locations</button><button class="argus-btn" id="argusReset">Bedroom</button></nav>
   <span class="argus-nav-spacer"></span><button class="argus-sync" id="argusSync" type="button" title="Refresh inventory">Syncing</button>
   <div class="argus-head-actions"><button class="argus-btn" id="argusTree" title="Toggle location tree" aria-expanded="true" aria-controls="workspaceTree">Locations</button><a id="argusInventoryLink" class="argus-btn" href="index.html">Inventory editor ↗</a><button id="argusFull" class="argus-btn" aria-label="Toggle browser fullscreen">⛶</button></div>
  </header>
  <div id="dataMappingWarning" class="data-mapping-warning" role="status" hidden><b>Inventory sync needs a schema update.</b> Notes and locations are recovered; condition, document links and some metadata are unavailable. Editing is disabled to prevent column mistakes.</div>
  <div class="argus-context">
-  <nav class="argus-path" id="argusCrumbs" aria-label="Selected location"></nav>
+  <div class="argus-browse-location"><span class="argus-browse-label">Browsing location</span><nav class="argus-path" id="argusCrumbs" aria-label="Browsing location breadcrumb"></nav></div>
   <div class="argus-context-main"><div class="argus-title-wrap"><h1 class="argus-title" id="argusName">All locations</h1><span class="argus-count" id="argusCount" aria-live="polite"></span></div>
-  <div class="argus-context-actions"><button class="argus-btn" id="argusUp">↑ Parent</button><div class="argus-view-switch" id="argusViewSwitch" aria-label="View"><button class="argus-btn" id="argusInspect" aria-pressed="true">Tree view</button><button class="argus-btn" id="argusSceneView" aria-pressed="false">3D view</button><button class="argus-btn" id="argusClothing" aria-pressed="false">Clothing</button></div><a class="argus-btn argus-primary" id="argusAdd" href="index.html?add=1">＋ Add item</a></div></div>
+  <div class="argus-context-actions"><button class="argus-btn" id="argusUp">↑ Parent</button><div class="argus-view-switch" id="argusViewSwitch" aria-label="View"><button class="argus-btn" id="argusInspect" aria-pressed="true">Tree view</button><button class="argus-btn" id="argusSceneView" aria-pressed="false">3D view</button></div><a class="argus-btn argus-primary" id="argusAdd" href="index.html?add=1">＋ Add item</a></div></div>
  </div>
  <div class="argus-grid">
   <aside class="workspace-tree" id="workspaceTree" aria-label="Location tree">
@@ -675,7 +718,7 @@ body.argus-active .modal .mrow{position:sticky;bottom:0;padding:10px 0;backgroun
     <div class="detail-scroll" id="dScroll">
       <div class="detail-location-overview" id="dLocationOverview"></div>
       <div id="dItemDetails" hidden>
-       <section class="detail-hero"><div class="detail-heading"><span class="detail-icon" id="dDot"></span><div><p class="detail-category" id="dCat"></p><h2 id="dName"></h2><div class="detail-badges" id="dBadges"></div></div><figure id="dClothingImage" class="clothing-hero-reference" hidden></figure></div><div class="detail-crumbs" id="dCrumbs"></div></section>
+       <section class="detail-item-location" aria-label="Selected item location"><p class="detail-item-location-label">Item location</p><div id="dCrumbs"></div></section><section class="detail-hero"><div class="detail-heading"><span class="detail-icon" id="dDot"></span><div><p class="detail-category" id="dCat"></p><h2 id="dName"></h2><div class="detail-badges" id="dBadges"></div></div><figure id="dClothingImage" class="clothing-hero-reference" hidden></figure></div></section>
        <dl class="detail-quick" id="dQuickFields" hidden></dl>
        <section class="detail-section" id="dNotesSection" hidden><h3>Notes &amp; description</h3><div class="detail-note" id="dNotes"></div></section>
        <div class="detail-footer">
@@ -1278,7 +1321,7 @@ function openDetail(it,opts){
  $('dLocationOverview').hidden=true;$('dItemDetails').hidden=false;$('dClose').hidden=false;
  $('dDot').innerHTML=argusIcon('item',it);$('dName').textContent=it.name||'(unnamed)';$('dCat').textContent=it.category||'Uncategorized';
  $('dBadges').innerHTML=(nonempty(it.qty)?chip('Qty '+it.qty,'info'):'')+(nonempty(it.condition)?chip(it.condition,conditionTone(it.condition)):'')+(nonempty(it.keep)?chip(it.keep,keepTone(it.keep)):'')+(isTrue(it.in_use)?chip('In use','info'):'')+(isTrue(it.misplaced)?chip('Misplaced','warn'):'')+(isTrue(it.digital_copy)||safeDocLink(it.doc_url)?chip('Digital copy','good'):'');
- $('dCrumbs').textContent=parts.length?parts.join(' › '):'No location';$('dCrumbs').title=$('dCrumbs').textContent;$('dName').title=it.name||'(unnamed)';
+ $('dCrumbs').innerHTML=(parts.length?parts:['No location']).map(function(p,i,a){return (i?'<span class="detail-sep" aria-hidden="true">›</span>':'')+'<span class="detail-path-segment'+(i===a.length-1?' is-terminal':'')+'">'+esc(p)+'</span>'}).join('');$('dCrumbs').setAttribute('aria-label',parts.length?parts.join(' › '):'No location');$('dCrumbs').title=parts.length?parts.join(' › '):'No location';$('dName').title=it.name||'(unnamed)';
  var notes=String(it.notes||it.description||'').trim();
  // Historical rows may have appended "keywords:" to their notes. Keep
  // that search metadata visible but distinct from their actual description.
@@ -1513,15 +1556,15 @@ function argusIcon(kind,it){
  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(paths[k]||paths.package)+'</svg>';
 }
 function argusUpdateInspectUI(){
- var wrap=$('viewRoom');wrap.classList.toggle('argus-inspect',argusInspectMode);wrap.classList.toggle('clothing-mode',clothingMode);$('argusViewSwitch').hidden=false;$('argusSceneView').hidden=!argusCanModel(argusPath);
- $('argusInspect').setAttribute('aria-pressed',String(argusInspectMode&&!clothingMode));$('argusSceneView').setAttribute('aria-pressed',String(!argusInspectMode));$('argusClothing').setAttribute('aria-pressed',String(clothingMode));
+ var wrap=$('viewRoom');wrap.classList.toggle('argus-inspect',argusInspectMode);wrap.classList.toggle('clothing-mode',clothingMode);$('argusViewSwitch').hidden=clothingMode;$('argusSceneView').hidden=!argusCanModel(argusPath);
+ $('argusInspect').setAttribute('aria-pressed',String(argusInspectMode&&!clothingMode));$('argusSceneView').setAttribute('aria-pressed',String(!argusInspectMode));$('argusClothing').setAttribute('aria-pressed',String(clothingMode));$('argusLocator').setAttribute('aria-pressed',String(!clothingMode));
  $('clothingType').hidden=!clothingMode;$('clothingFilterImage').hidden=!clothingMode;$('argusCategory').hidden=clothingMode;$('argusFilter').placeholder=clothingMode?'Search clothing…':'Search inventory…';$('argusFilter').setAttribute('aria-label',clothingMode?'Search clothing':'Search inventory');
  $('argusIsolate').disabled=argusPath.length<=1;wrap.classList.remove('argus-collapsed');$('argusPanelToggle').textContent='Hide contents';$('argusPanelToggle').setAttribute('aria-expanded','true');
  if(argusInspectMode){argusStop();argusCancelTween();argusIsolated=false;$('argusIsolate').setAttribute('aria-pressed','false')}
 }
 function argusOpenInspectItem(id){var it=items.find(function(i){return String(i.id)===String(id)});if(!it)return;var path=String(it.location||'(no location)').split(' > ');if(argusKey(path)!==argusKey(argusPath))argusSelect(path,false,'contents');openDetail(it);revealSelectedItem()}
-function argusSetView(mode){if(mode==='clothing'){if(clothingMode)return;clothingReturnPath=argusPath.slice();clothingReturnId=detailId;argusSelect([],true,'clothing');showWorkspaceTree(true);return}if(clothingMode){var back=mode==='contents'?clothingReturnPath.slice():argusPath.slice(),selected=mode==='contents'?items.find(function(it){return String(it.id)===String(clothingReturnId)}):null;argusSelect(back,true,mode);showWorkspaceTree(true);if(selected)openDetail(selected);return}if(!argusCanModel(argusPath)&&mode==='scene')return;argusInspectMode=mode!=='scene';if(!argusInspectMode){argusUseScene(argusPath);document.querySelector('.argus-hint').textContent=argusSceneKind==='room'?'Drag to orbit · Shift-drag to pan · Scroll or pinch to zoom':'Schematic view · Select a location · Drag to orbit'}else showWorkspaceTree(true);argusUpdateInspectUI();argusList();var u=new URL(location.href);u.searchParams.set('view',argusInspectMode?'contents':'scene');history.replaceState(null,'',u.href);argusFocus(argusPath);requestAnimationFrame(argusRender)}
-$('argusInspect').onclick=function(){argusSetView('contents')};$('argusSceneView').onclick=function(){argusSetView('scene')};$('argusClothing').onclick=function(){argusSetView('clothing')};
+function argusSetView(mode){if(mode==='clothing'){if(clothingMode)return;clothingReturnPath=argusPath.slice();clothingReturnId=detailId;argusSelect([],true,'clothing');showWorkspaceTree(true);return}if(clothingMode){var selected=mode==='contents'?items.find(function(it){return String(it.id)===String(detailId)}):null,back=selected?String(selected.location||'(no location)').split(' > '):argusPath.length?argusPath.slice():clothingReturnPath.slice();if(!selected&&!argusPath.length&&mode==='contents')selected=items.find(function(it){return String(it.id)===String(clothingReturnId)});argusSelect(back,true,mode);showWorkspaceTree(true);if(selected){openDetail(selected);revealSelectedItem()}return}if(!argusCanModel(argusPath)&&mode==='scene')return;argusInspectMode=mode!=='scene';if(!argusInspectMode){argusUseScene(argusPath);document.querySelector('.argus-hint').textContent=argusSceneKind==='room'?'Drag to orbit · Shift-drag to pan · Scroll or pinch to zoom':'Schematic view · Select a location · Drag to orbit'}else showWorkspaceTree(true);argusUpdateInspectUI();argusList();var u=new URL(location.href);u.searchParams.set('view',argusInspectMode?'contents':'scene');history.replaceState(null,'',u.href);argusFocus(argusPath);requestAnimationFrame(argusRender)}
+$('argusInspect').onclick=function(){argusSetView('contents')};$('argusSceneView').onclick=function(){argusSetView('scene')};$('argusClothing').onclick=function(){argusSetView('clothing')};$('argusLocator').onclick=function(){if(clothingMode)argusSetView('contents')};
 
 function argusRender(){
   if($('viewRoom').hidden||argusInspectMode)return;
