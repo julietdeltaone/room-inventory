@@ -454,6 +454,62 @@ body.argus-active .modal .mrow{position:sticky;bottom:0;padding:10px 0;backgroun
 .data-mapping-warning{flex:none;background:#392f25;color:#f2d4a7;font:11px/1.4 var(--font-ui);padding:7px 14px;border-bottom:1px solid #6b543c}.mapping-disabled{opacity:.42;cursor:not-allowed!important}
 @media(prefers-reduced-motion:reduce){.workspace-tree-row,.workspace-tree-expand span{transition:none}}
 
+/* Anchored inspector: only locations and item grid scroll. */
+.workspace-detail{container:inspector / size}
+#viewRoom .detail-scroll{overflow:hidden;flex:1;min-height:0;padding:9px 10px;display:flex;flex-direction:column;scrollbar-gutter:auto}
+#dItemDetails{min-height:0;flex:1;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+.detail-hero{padding:9px 10px;flex:none}
+.detail-heading{gap:8px;align-items:flex-start}
+.detail-heading>div{flex:1;min-width:0}
+.detail-icon{width:31px;height:31px;flex-basis:31px}
+.detail-icon svg{width:20px;height:20px}
+.detail-category{margin-bottom:3px;font-size:9px}
+.detail-hero h2{font-size:17px;line-height:1.22;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.detail-badges{margin-top:6px;gap:4px;max-height:48px;overflow:hidden}
+.detail-chip{font-size:10px;padding:3px 5px}
+.detail-crumbs{margin-top:7px;display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-size:10px}
+.detail-quick{flex:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#30323d;border:1px solid var(--a-line);border-radius:4px;overflow:hidden}
+.detail-fact{min-width:0;background:#1e2028;padding:6px 8px}
+.detail-fact dt{font-size:10px;color:#9da0af;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.detail-fact dd{font-size:12px;color:#e7e7ef;font-weight:550;line-height:1.3;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.detail-fact dd.good{color:#a5dec0}.detail-fact dd.info{color:#bfcaff}.detail-fact dd.warn{color:#f0ca8a}
+#dNotesSection{margin:0;min-height:0;flex:0 1 auto;display:flex;flex-direction:column;padding:8px 10px;overflow:hidden}
+#dNotesSection h3{margin:0 0 5px;flex:none}
+#dNotes{min-height:0;overflow:hidden;flex:0 1 auto;font-size:12px;line-height:1.44;white-space:pre-wrap;overflow-wrap:anywhere;mask-image:linear-gradient(#000 0%,#000 calc(100% - 12px),transparent 100%)}
+#dNotes.is-fitting{mask-image:none}
+.detail-footer{margin-top:auto;flex:none;display:flex;flex-direction:column;gap:6px}
+.detail-actions{margin:0;gap:5px;flex-wrap:nowrap}
+.detail-actions .argus-btn{min-width:0;min-height:31px;flex:1;padding:5px 6px;font-size:11px;text-align:center;justify-content:center;white-space:nowrap}
+#dDigitalSection{border:0;padding:0;margin:0;background:transparent}
+#dDigital .detail-copy-link{padding:6px 8px;min-height:34px;gap:8px;font-size:11px}
+.detail-copy-label{min-width:0;flex:1}
+.detail-copy-label strong,.detail-copy-label small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.detail-copy-label small{color:#b4aec8;font-size:10px;font-weight:400;margin-top:2px}
+.detail-thumb{width:68px;height:74px;object-fit:contain;flex:none;border-radius:3px;background:#15151a;border:1px solid #494457}
+.detail-location-overview{overflow:hidden;padding:5px 0}
+.detail-location-overview .detail-loc-icon{margin-bottom:5px;width:33px;height:33px}
+.detail-location-overview h2{font-size:18px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.detail-location-overview p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.detail-summary-metrics{margin:10px 0;gap:5px}
+.detail-metric{padding:6px 8px}.detail-metric strong{font-size:16px}
+@container inspector (max-height:570px){.detail-thumb{width:51px;height:54px}.detail-fact{padding:5px 7px}#dItemDetails{gap:6px}}
+@container inspector (max-height:440px){.detail-quick{display:none}.detail-thumb{width:42px;height:44px}.detail-badges{max-height:25px}.detail-hero h2{font-size:15px}.detail-scroll{padding:6px 8px}.detail-location-overview .detail-loc-icon{display:none}}
+@container inspector (max-height:290px){#dNotesSection{display:none}.detail-hero{padding:6px 8px}.detail-hero h2{-webkit-line-clamp:1}.detail-badges{margin-top:3px}.detail-crumbs{margin-top:3px}.detail-thumb{display:none}.detail-location-overview .detail-category{display:none}.detail-location-overview p:last-child{display:none}.detail-summary-metrics{grid-template-columns:repeat(4,minmax(0,1fr));margin:6px 0}.detail-metric{padding:4px}.detail-metric span{font-size:9px}#dItemDetails{gap:4px}}
+@media(max-width:760px){
+ #viewRoom .argus-grid,#viewRoom.argus-inspect .argus-grid,#viewRoom.argus-collapsed:not(.argus-inspect) .argus-grid{grid-template-rows:minmax(68px,19%) minmax(0,1fr) minmax(195px,43%)}
+ #viewRoom.tree-collapsed .argus-grid,#viewRoom.tree-collapsed.argus-inspect .argus-grid,#viewRoom.tree-collapsed.argus-collapsed:not(.argus-inspect) .argus-grid{grid-template-rows:minmax(0,1fr) minmax(195px,43%)}
+}
+#dRecordDialog{position:fixed;inset:0;margin:auto;width:min(850px,calc(100% - 28px));max-height:calc(100dvh - 36px);border:1px solid #474553;border-radius:6px;padding:0;background:#18191f;color:#eeeef5;overflow:auto;box-shadow:0 20px 80px #0009}
+#dRecordDialog::backdrop{background:#0a0a0bd9}
+.record-header{position:sticky;top:0;z-index:1;background:#20212a;border-bottom:1px solid var(--a-line);padding:13px 15px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.record-header h2{font-size:16px;overflow-wrap:anywhere}
+.record-content{padding:12px 15px 18px}
+.record-content .detail-section{margin:0 0 9px}
+#dFields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:8px}
+#dFields .detail-section{margin:0}
+#dFields .detail-kv{gap:6px 8px}
+.record-location{color:#aeb0bf;font-size:11px;padding-bottom:10px;overflow-wrap:anywhere}
+.record-note{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.55;color:#e1e0e9;user-select:text}
 </style>
 </head>
 <body>
@@ -587,15 +643,25 @@ body.argus-active .modal .mrow{position:sticky;bottom:0;padding:10px 0;backgroun
       <div class="detail-location-overview" id="dLocationOverview"></div>
       <div id="dItemDetails" hidden>
        <section class="detail-hero"><div class="detail-heading"><span class="detail-icon" id="dDot"></span><div><p class="detail-category" id="dCat"></p><h2 id="dName"></h2><div class="detail-badges" id="dBadges"></div></div></div><div class="detail-crumbs" id="dCrumbs"></div></section>
-       <div class="detail-actions"><button class="argus-btn" id="dLocate">View location</button><a class="argus-btn argus-primary" id="dEdit" href="index.html">Edit item ↗</a></div>
-       <section class="detail-section" id="dNotesSection"><h3>Notes &amp; description</h3><div class="detail-note" id="dNotes"></div></section>
-       <section class="detail-section" id="dDigitalSection"><h3>Digital copy</h3><div id="dDigital"></div></section>
-       <div id="dFields"></div>
-       <details class="detail-section detail-advanced" id="dKeywordsSection" hidden><summary>Search keywords</summary><div class="detail-keywords" id="dKeywords"></div></details>
+       <dl class="detail-quick" id="dQuickFields" hidden></dl>
+       <section class="detail-section" id="dNotesSection" hidden><h3>Notes &amp; description</h3><div class="detail-note" id="dNotes"></div></section>
+       <div class="detail-footer">
+        <section id="dDigitalSection" hidden><div id="dDigital"></div></section>
+        <div class="detail-actions"><button class="argus-btn" id="dLocate">Location</button><button class="argus-btn" id="dMore">Full record</button><a class="argus-btn" id="dEdit" href="index.html">Edit ↗</a></div>
+       </div>
       </div>
     </div>
   </aside>
  </div>
+ <dialog id="dRecordDialog" aria-labelledby="dRecordTitle">
+   <header class="record-header"><h2 id="dRecordTitle">Full record</h2><form method="dialog"><button class="argus-btn">Close ×</button></form></header>
+   <div class="record-content">
+    <p class="record-location" id="dRecordLocation"></p>
+    <section class="detail-section" id="dRecordNotesSection" hidden><h3>Notes &amp; description</h3><div class="record-note" id="dRecordNotes"></div></section>
+    <div id="dFields"></div>
+    <section class="detail-section" id="dKeywordsSection" hidden><h3>Search keywords</h3><div class="detail-keywords" id="dKeywords"></div></section>
+   </div>
+  </dialog>
 </section>
 
 <script>
@@ -1085,38 +1151,48 @@ function safeDocLink(raw){
  try{var url=new URL(String(raw||'').trim());if(url.protocol!=='https:'&&url.protocol!=='http:')return null;return url}catch(_){return null}
 }
 function classifyDoc(url){
- if(!url)return {kind:'',preview:''};
- var path=url.pathname,host=url.hostname.toLowerCase(),m;
+ if(!url)return {kind:'',thumbnail:''};
+ var path=url.pathname,host=url.hostname.toLowerCase(),m,id='',kind='Linked document';
  if(url.protocol==='https:'&&host==='drive.google.com'){
-  if(/\/drive\/(?:u\/\d+\/)?folders\//.test(path)||/\/folders\//.test(path))return {kind:'Drive folder',preview:''};
+  if(/\/drive\/(?:u\/\d+\/)?folders\//.test(path)||/\/folders\//.test(path))return {kind:'Drive folder',thumbnail:''};
   m=path.match(/\/file\/d\/([A-Za-z0-9_-]+)/);
-  if(m)return {kind:'Drive file',preview:'https://drive.google.com/file/d/'+m[1]+'/preview'};
-  if(path==='/open'&&/^[A-Za-z0-9_-]+$/.test(url.searchParams.get('id')||''))return {kind:'Drive resource',preview:''};
+  if(m){kind='Drive file';id=m[1]}
+  else if(path==='/open'&&/^[A-Za-z0-9_-]+$/.test(url.searchParams.get('id')||'')){kind='Drive resource';id=url.searchParams.get('id')}
  }
  if(url.protocol==='https:'&&host==='docs.google.com'){
   m=path.match(/\/(document|spreadsheets|presentation)\/d\/([A-Za-z0-9_-]+)/);
-  if(m){var type={document:'Google Doc',spreadsheets:'Google Sheet',presentation:'Google Slides'}[m[1]];return {kind:type,preview:'https://docs.google.com/'+m[1]+'/d/'+m[2]+'/preview'}}
+  if(m){kind={document:'Google Doc',spreadsheets:'Google Sheet',presentation:'Google Slides'}[m[1]];id=m[2]}
  }
- return {kind:'Linked document',preview:''};
+ var thumbnail='';
+ if(id){var t=new URL('https://drive.google.com/thumbnail');t.searchParams.set('id',id);t.searchParams.set('sz','w320');var rk=url.searchParams.get('resourcekey');if(rk)t.searchParams.set('resourcekey',rk);thumbnail=t.href}
+ return {kind:kind,thumbnail:thumbnail};
 }
 function renderDigital(it){
  var url=safeDocLink(it.doc_url||it.document_url||it.digital_url),d=classifyDoc(url),digital=$('dDigital');
- if(!url){digital.innerHTML='<p class="detail-note-empty">'+(it._legacyMapping?(isTrue(it.digital_copy)?'Digital copy recorded. The current inventory API does not expose its link correctly.':'Digital-copy links are unavailable until the inventory API is updated.'):(isTrue(it.digital_copy)?'Digital copy recorded. No link is on file.':'No digital copy on file.'))+'</p>';return}
- digital.innerHTML='<a class="detail-copy-link" href="'+esc(url.href)+'" target="_blank" rel="noopener noreferrer"><span>'+esc(d.kind==='Drive folder'?'Open digital folder':isTrue(it.digital_copy)?'Open digital copy':'Open linked resource')+'</span><span aria-hidden="true">↗</span></a><p class="detail-copy-meta">'+esc(d.kind)+(nonempty(it.doc_type)?' · '+esc(it.doc_type):'')+'</p>';
- if(d.preview){
-  var details=document.createElement('details');details.className='detail-preview';
-  var summary=document.createElement('summary');summary.textContent='Preview digital copy';
-  details.appendChild(summary);
-  details.addEventListener('toggle',function(){
-   if(!details.open||details.querySelector('iframe'))return;
-   var iframe=document.createElement('iframe');iframe.className='detail-preview-frame';iframe.title='Digital copy preview';iframe.loading='lazy';iframe.referrerPolicy='no-referrer';iframe.src=d.preview;details.appendChild(iframe);
-   var fallback=document.createElement('p');fallback.className='detail-copy-meta';fallback.textContent='If Google requires access or blocks an embedded preview, use Open digital copy above.';details.appendChild(fallback);
-  });
-  digital.appendChild(details);
- }else if(d.kind==='Drive folder'){
-  var p=document.createElement('p');p.className='detail-copy-meta';p.textContent='This item links to a folder. Open it to view its individual files.';digital.appendChild(p);
+ digital.replaceChildren();$('dDigitalSection').hidden=!url;
+ if(!url)return;
+ var label=d.kind==='Drive folder'?'Open digital folder':isTrue(it.digital_copy)?'Open digital copy':'Open linked resource';
+ var a=document.createElement('a');a.className='detail-copy-link';a.href=url.href;a.target='_blank';a.rel='noopener noreferrer';
+ a.innerHTML='<span class="detail-copy-label"><strong>'+esc(label)+'</strong><small>'+esc(d.kind)+(nonempty(it.doc_type)?' · '+esc(it.doc_type):'')+'</small></span><span aria-hidden="true">↗</span>';
+ digital.appendChild(a);
+ if(d.thumbnail){
+  var image=document.createElement('img');image.className='detail-thumb';image.alt='Digital document thumbnail';image.referrerPolicy='no-referrer';image.decoding='async';
+  image.onload=function(){if(a.isConnected&&image.naturalWidth>0&&image.naturalHeight>0)a.prepend(image)};
+  image.onerror=function(){image.remove()};
+  image.src=d.thumbnail;
  }
 }
+function renderQuickFields(it){
+ var values=[
+  ['Brand',it.brand],['Color',it.color],['Frequency',it.frequency],
+  ['Criticality',it.criticality,/essential|important/i.test(String(it.criticality||''))?'info':''],
+  ['Replaceability',it.replaceability],['Last audited',itemDate(it.last_audited)],
+  ['Year acquired',it.year_purchased],['Document type',it.doc_type],['Estimated value',nonempty(it.est_value)?'$'+num(it.est_value).toLocaleString('en-US'):'']
+ ].filter(function(x){return nonempty(x[1])}).slice(0,8);
+ $('dQuickFields').hidden=!values.length;
+ $('dQuickFields').innerHTML=values.map(function(x){return '<div class="detail-fact"><dt>'+esc(x[0])+'</dt><dd class="'+(x[2]||'')+'" title="'+esc(x[1])+'">'+esc(x[1])+'</dd></div>'}).join('');
+}
+function updateNotesFade(){var n=$('dNotes');n.classList.toggle('is-fitting',n.scrollHeight<=n.clientHeight+1)}
 function detailField(label,v,kind){
  if(!nonempty(v))return '';
  return '<dt>'+esc(label)+'</dt><dd>'+(kind?chip(String(v),kind):esc(v))+'</dd>';
@@ -1148,7 +1224,7 @@ function showSelectionInList(){
 }
 function showLocationDetail(){
  detailId=null;argusInspectSelected=null;
- $('dItemDetails').hidden=true;$('dLocationOverview').hidden=false;$('dClose').hidden=true;$('dDigital').replaceChildren();
+ $('dItemDetails').hidden=true;$('dLocationOverview').hidden=false;$('dClose').hidden=true;$('dDigital').replaceChildren();$('dDigitalSection').hidden=true;
  var node=tree&&findNode(argusPath),total=node?node.total:0,subs=node?Object.keys(node.children).length:0,direct=node?node.items.length:0,all=node?collectItems(node,true):[];
  var name=argusPath.length?argusPath[argusPath.length-1]:'All locations',digital=all.filter(function(it){return isTrue(it.digital_copy)||safeDocLink(it.doc_url||it.document_url||it.digital_url)}).length;
  $('dModal').style.setProperty('--detail-accent',argusPath.length?locColor(argusPath[0]):'#b9a7eb');
@@ -1158,14 +1234,14 @@ function showLocationDetail(){
 function openDetail(it,opts){
  if(!it)return;
  if($('viewRoom').hidden){argusShow(String(it.location||'(no location)').split(' > '),'contents')}
- var changed=String(detailId)!==String(it.id),oldScroll=$('dScroll').scrollTop;
+ var changed=String(detailId)!==String(it.id);
  detailId=String(it.id);argusInspectSelected=detailId;
  var cc=catColor(it.category),parts=String(it.location||'').split(' > ').filter(Boolean);
  $('dModal').style.setProperty('--detail-accent',cc);
  $('dLocationOverview').hidden=true;$('dItemDetails').hidden=false;$('dClose').hidden=false;
  $('dDot').innerHTML=argusIcon('item',it);$('dName').textContent=it.name||'(unnamed)';$('dCat').textContent=it.category||'Uncategorized';
  $('dBadges').innerHTML=(nonempty(it.qty)?chip('Qty '+it.qty,'info'):'')+(nonempty(it.condition)?chip(it.condition,conditionTone(it.condition)):'')+(nonempty(it.keep)?chip(it.keep,keepTone(it.keep)):'')+(isTrue(it.in_use)?chip('In use','info'):'')+(isTrue(it.misplaced)?chip('Misplaced','warn'):'')+(isTrue(it.digital_copy)||safeDocLink(it.doc_url)?chip('Digital copy','good'):'');
- $('dCrumbs').innerHTML=(parts.length?parts:['No location']).map(function(v){return '<span>'+esc(v)+'</span>'}).join('<span class="detail-sep">›</span>');
+ $('dCrumbs').textContent=parts.length?parts.join(' › '):'No location';$('dCrumbs').title=$('dCrumbs').textContent;$('dName').title=it.name||'(unnamed)';
  var notes=String(it.notes||it.description||'').trim();
  // Historical rows may have appended "keywords:" to their notes. Keep
  // that search metadata visible but distinct from their actual description.
@@ -1173,16 +1249,17 @@ function openDetail(it,opts){
  var tags=String(it.keywords||'').trim();
  if(legacy){var oldTags=legacy[0].replace(/^[\s|]*keywords\s*:/i,'').trim();if(!tags)tags=oldTags;notes=notes.slice(0,legacy.index).trim()}
  if(nonempty(it.description)&&nonempty(it.notes)&&String(it.description).trim()!==String(it.notes).trim())notes=String(it.description).trim()+'\n\n'+notes;
- $('dNotes').textContent=notes||'No notes recorded.';$('dNotes').className=notes?'detail-note':'detail-note-empty';
+ $('dNotes').textContent=notes;$('dNotesSection').hidden=!notes;
+ $('dRecordTitle').textContent=it.name||'(unnamed)';$('dRecordLocation').textContent=parts.join(' › ');
+ $('dRecordNotes').textContent=notes;$('dRecordNotesSection').hidden=!notes;
  $('dKeywords').textContent=tags;$('dKeywordsSection').hidden=!tags;
- if(changed)$('dKeywordsSection').open=false;
- renderDetailFields(it);
+ renderQuickFields(it);renderDetailFields(it);requestAnimationFrame(updateNotesFade);
  if(changed||!(opts&&opts.keepPreview))renderDigital(it);
  $('dLocate').hidden=argusKey(parts.length?parts:['(no location)'])===argusKey(argusPath);
  $('dLocate').onclick=function(){argusSelect(parts.length?parts:['(no location)'],false,'contents');openDetail(it);revealSelectedItem()};
  $('dEdit').href='index.html?item='+encodeURIComponent(String(it.id))+'&loc='+encodeURIComponent(it.location||'');$('dEdit').classList.toggle('mapping-disabled',legacyMapping);$('dEdit').setAttribute('aria-disabled',String(legacyMapping));$('dEdit').title=legacyMapping?'Editing disabled until the inventory API schema is corrected.':'Edit in inventory';
  var u=new URL(location.href);u.searchParams.set('item',String(it.id));history.replaceState(null,'',u.href);
- $('dScroll').scrollTop=changed?0:oldScroll;showSelectionInList();
+ showSelectionInList();
 }
 function revealSelectedItem(){
  requestAnimationFrame(function(){var target=Array.from($('argusList').querySelectorAll('[data-id]')).find(function(b){return b.dataset.id===String(detailId)});if(target)target.scrollIntoView({block:'nearest'})});
@@ -1198,7 +1275,9 @@ function moveDetail(delta){
 $('dPrev').onclick=function(){moveDetail(-1)};
 $('dNext').onclick=function(){moveDetail(1)};
 $('dClose').addEventListener('click',closeDetail);
-document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(!$('drawerOv').classList.contains('open')&&detailId&&!e.target.closest('#argusCanvas'))closeDetail();closeDrawer()}});
+$('dMore').onclick=function(){var d=$('dRecordDialog');if(!d.open)d.showModal()};
+if(typeof ResizeObserver!=='undefined')new ResizeObserver(updateNotesFade).observe($('dNotes'));
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){if($('dRecordDialog').open)return;if(!$('drawerOv').classList.contains('open')&&detailId&&!e.target.closest('#argusCanvas'))closeDetail();closeDrawer()}});
 
 /* ---------- drawer ---------- */
 function openDrawer(){ $('drawerOv').classList.add('open'); }
