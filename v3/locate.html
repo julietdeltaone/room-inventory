@@ -585,6 +585,59 @@ body.argus-active .modal .mrow{position:sticky;bottom:0;padding:10px 0;backgroun
  #viewRoom .argus-grid,#viewRoom.argus-inspect .argus-grid,#viewRoom.argus-collapsed:not(.argus-inspect) .argus-grid{grid-template-rows:minmax(55px,16%) minmax(0,1fr) minmax(190px,48%)}
  #viewRoom.tree-collapsed .argus-grid,#viewRoom.tree-collapsed.argus-inspect .argus-grid,#viewRoom.tree-collapsed.argus-collapsed:not(.argus-inspect) .argus-grid{grid-template-rows:minmax(0,1fr) minmax(190px,48%)}
 }
+/* Clothing Studio — scoped wardrobe workspace */
+#studioTools:not([hidden]){padding:8px 12px;border-bottom:1px solid #383144;background:#1a1721;}
+.studio-tools-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.studio-primary{border:1px solid #8770b2;background:#5b447e;color:#fff;padding:8px 11px;border-radius:4px;font:600 12px var(--font-ui);cursor:pointer}
+#studioFilters{flex:1;min-width:100px;color:#d4c7ec;font-size:12px}
+#studioFilters summary{cursor:pointer;padding:6px;white-space:nowrap}
+#studioFilters[open]{flex-basis:100%}
+.studio-filter-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;padding:6px 0}
+.studio-filter-grid label{font-size:10px;color:#c4b9d4;display:grid;gap:4px}
+.studio-filter-grid select{width:100%;background:#242032;color:#f1eafa;border:1px solid #4a415c;padding:7px 4px;border-radius:4px;font:11px var(--font-ui)}
+.studio-data-note{font:10px/1.4 var(--font-ui);color:#c4b3d8;margin-top:5px}
+#studioSummary:not([hidden]){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:0 0 13px}
+.studio-stat{padding:10px;background:#201b2a;border:1px solid #443750;border-radius:4px;display:flex;flex-direction:column;gap:4px;color:#d0c2e6;font-size:10px}
+.studio-stat strong{font:500 24px/1 var(--font-ui);color:#f0e8ff}
+#viewRoom.clothing-mode .argus-title{color:#e9defa}
+#viewRoom.clothing-mode #argusList .clothing-cards{grid-template-columns:repeat(auto-fill,minmax(min(100%,205px),1fr));gap:12px}
+#viewRoom.clothing-mode .clothing-card{background:#211e2a;border-color:#443b53;padding:9px;}
+#viewRoom.clothing-mode .clothing-card[data-selected="true"]{border-color:#c6a8ff;box-shadow:0 0 0 1px #c6a8ff}
+#viewRoom.clothing-mode .clothing-card .argus-card-name{display:block;overflow:visible;min-height:0;font-size:13px}
+#viewRoom.clothing-mode .clothing-card-location{display:block;overflow:visible;min-height:0;color:#d3bef2;line-height:1.45;font-weight:500}
+.studio-card-meta{display:flex;flex-wrap:wrap;gap:5px;padding:4px 2px;color:#d2c3e9;font-size:10px}
+.studio-card-meta span{background:#332a41;padding:4px 6px;border-radius:3px}
+#studioDialog{position:fixed;inset:0;margin:0;width:100vw;height:100dvh;max-height:none;max-width:none;padding:0;border:0;background:#100e17;color:#f0eaf9;z-index:10000}
+#studioDialog::backdrop{background:#08070c}
+.studio-screen{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:12px;padding:clamp(10px,2vw,24px);background:radial-gradient(ellipse at 75% 15%,#251e35,#110e18 60%)}
+.studio-screen-header,.studio-screen-footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.studio-kicker{display:block;font:600 10px var(--font-mono);letter-spacing:.12em;color:#bfa6e5;margin-bottom:6px}
+.studio-screen-header h2{font:600 clamp(18px,3vw,30px)/1.2 var(--font-ui);overflow-wrap:anywhere}
+.studio-screen-body{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(250px,1fr);gap:18px;min-height:0}
+.studio-large-photo{margin:0;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:#f7f6f4;border-radius:4px;overflow:hidden;padding:10px;color:#42374e}
+.studio-large-photo img{min-height:0;min-width:0;height:100%;max-width:100%;object-fit:contain;flex:1}
+.studio-large-photo figcaption{font:11px var(--font-ui);text-align:center}
+.studio-screen-info{display:flex;flex-direction:column;gap:12px;min-height:0;overflow:auto}
+.studio-path{padding:15px;background:#2e253e;border:1px solid #725c98;border-radius:4px}
+#studioPath{font:600 clamp(15px,2vw,23px)/1.4 var(--font-ui);color:#f0e3ff;overflow-wrap:anywhere}
+.studio-facts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.studio-fact{padding:9px;background:#24202e;border:1px solid #42374f;border-radius:4px;overflow-wrap:anywhere}
+.studio-fact span{display:block;font:10px var(--font-ui);color:#bcacd2;margin-bottom:4px}
+.studio-fact strong{font:500 13px var(--font-ui);color:#f9f5ff}
+.studio-dialog-notes{font:12px/1.5 var(--font-ui);white-space:pre-wrap;overflow-wrap:anywhere;color:#cfc1e1}
+.studio-screen-footer .argus-btn,#studioClose{padding:10px 14px;min-height:42px}
+#studioPosition{font:12px var(--font-mono);color:#c7b3e5}
+@media(max-width:760px){
+ #studioSummary:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}
+ .studio-stat{padding:6px}.studio-stat strong{font-size:16px}
+ #viewRoom.clothing-mode #argusList .clothing-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .studio-filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #studioTools{max-height:37vh;overflow:auto}.studio-tools-row{gap:4px}.studio-primary{font-size:10px;padding:7px}
+ #studioDialog .studio-screen-body{grid-template-columns:1fr;grid-template-rows:minmax(0,1.4fr) minmax(0,1fr);gap:8px}
+ .studio-screen{gap:8px}.studio-screen-info{gap:7px}.studio-path{padding:8px}.studio-facts{gap:5px}
+ .studio-fact{padding:5px}.studio-fact span{font-size:9px}.studio-fact strong{font-size:11px}
+ .studio-large-photo figcaption{font-size:9px}
+}
 </style>
 </head>
 <body>
@@ -686,7 +739,7 @@ body.argus-active .modal .mrow{position:sticky;bottom:0;padding:10px 0;backgroun
 <section id="viewRoom" hidden>
  <header class="argus-head">
   <div class="argus-brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2 22 7.5v9L12 22 2 16.5v-9Z"/><path d="m2 7.5 10 5.8 10-5.8M12 13.3V22"/></svg>Argus</div>
-  <nav class="argus-mode-switch" aria-label="Inventory mode"><button type="button" class="argus-btn" id="argusLocator" aria-pressed="true">Locator</button><button type="button" class="argus-btn" id="argusClothing" aria-pressed="false">Clothing</button></nav>
+  <nav class="argus-mode-switch" aria-label="Inventory mode"><button type="button" class="argus-btn" id="argusLocator" aria-pressed="true">Locator</button><button type="button" class="argus-btn" id="argusClothing" aria-pressed="false">Clothing Studio</button></nav>
   <nav class="argus-nav" aria-label="Navigation"><button class="argus-btn" id="argusBack" aria-label="Previous location">← Back</button><button class="argus-btn" id="argusExit">All locations</button><button class="argus-btn" id="argusReset">Bedroom</button></nav>
   <span class="argus-nav-spacer"></span><button class="argus-sync" id="argusSync" type="button" title="Refresh inventory">Syncing</button>
   <div class="argus-head-actions"><button class="argus-btn" id="argusTree" title="Toggle location tree" aria-expanded="true" aria-controls="workspaceTree">Locations</button><a id="argusInventoryLink" class="argus-btn" href="index.html">Inventory editor ↗</a><button id="argusFull" class="argus-btn" aria-label="Toggle browser fullscreen">⛶</button></div>
@@ -710,7 +763,15 @@ body.argus-active .modal .mrow{position:sticky;bottom:0;padding:10px 0;backgroun
   </div>
   <div class="argus-panel">
    <div class="argus-filterbar"><div class="argus-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input id="argusFilter" type="search" placeholder="Search inventory…" aria-label="Search inventory"></div><select id="argusCategory" class="argus-select" aria-label="Category"><option value="">All categories</option></select><select id="argusScope" class="argus-select" aria-label="Item scope"><option value="direct">This location</option><option value="all">Include nested</option></select><select id="clothingType" class="argus-select" aria-label="Garment type" hidden><option value="">All garment types</option></select><select id="clothingFilterImage" class="argus-select" aria-label="Reference images" hidden><option value="">All images</option><option value="yes">With reference</option><option value="no">Awaiting reference</option></select></div>
-   <div class="argus-content" id="argusContent"><div class="argus-section-title" id="argusLocationHeading">Storage locations</div><div class="argus-locations" id="argusLocations"></div><div class="argus-section-title" id="argusItemHeading">Items <small id="argusShown" aria-live="polite"></small></div><div id="argusList"></div></div>
+   <div id="studioTools" hidden>
+ <div class="studio-tools-row"><button id="studioBrowse" class="studio-primary" type="button">Open full-screen gallery ↗</button><button id="studioLow" class="argus-btn" type="button">Low-use review</button><button id="studioReset" class="argus-btn" type="button">Reset filters</button><details id="studioFilters"><summary>More filters</summary><div class="studio-filter-grid">
+ <label>Weather<select id="studioWeather"><option value="">All weather</option><option>All Season</option><option>Cold Weather</option><option>Hot Weather</option><option value="unknown">Unspecified</option></select></label>
+ <label>Usage<select id="studioUsage"><option value="">All scores</option><option value="low">1–2 · Low</option><option value="3">3 · Moderate</option><option value="high">4–5 · High</option><option value="unknown">Unrated</option></select></label>
+ <label>Brand<select id="studioBrand"></select></label><label>Size<select id="studioSize"></select></label><label>Color<select id="studioColor"></select></label><label>Condition<select id="studioCondition"></select></label>
+ <label>Status<select id="studioStatus"><option value="">Any status</option><option value="use">In use</option><option value="stored">Not in use</option><option value="unknown">Unknown</option></select></label>
+ <label>Sort<select id="studioSort"><option value="type">Garment type</option><option value="high">Highest usage</option><option value="low">Lowest usage</option><option value="audit">Recently audited</option><option value="name">Name A–Z</option></select></label></div></details></div>
+ <div id="studioDataNote" class="studio-data-note" role="status"></div>
+ </div><div class="argus-content" id="argusContent"><div id="studioSummary" hidden></div><div class="argus-section-title" id="argusLocationHeading">Storage locations</div><div class="argus-locations" id="argusLocations"></div><div class="argus-section-title" id="argusItemHeading">Items <small id="argusShown" aria-live="polite"></small></div><div id="argusList"></div></div>
   </div>
   </main>
   <aside class="workspace-detail" id="dModal" aria-label="Information panel">
@@ -723,12 +784,17 @@ body.argus-active .modal .mrow{position:sticky;bottom:0;padding:10px 0;backgroun
        <section class="detail-section" id="dNotesSection" hidden><h3>Notes &amp; description</h3><div class="detail-note" id="dNotes"></div></section>
        <div class="detail-footer">
         <section id="dDigitalSection" hidden><div id="dDigital"></div></section>
-        <div class="detail-actions"><button class="argus-btn" id="dLocate">Location</button><button class="argus-btn" id="dMore">Full record</button><a class="argus-btn" id="dEdit" href="index.html">Edit ↗</a></div>
+        <div class="detail-actions"><button class="argus-btn" id="dLocate">Location</button><button class="argus-btn" id="studioInspect" hidden>Full-screen ↗</button><button class="argus-btn" id="dMore">Full record</button><a class="argus-btn" id="dEdit" href="index.html">Edit ↗</a></div>
        </div>
       </div>
     </div>
   </aside>
  </div>
+ <dialog id="studioDialog" aria-labelledby="studioTitle"><div class="studio-screen">
+ <header class="studio-screen-header"><div><span class="studio-kicker">CLOTHING STUDIO / GALLERY</span><h2 id="studioTitle">Garment</h2></div><button class="argus-btn" id="studioClose" type="button" aria-label="Close full-screen gallery">Close ×</button></header>
+ <div class="studio-screen-body"><figure class="studio-large-photo"><img id="studioPhoto" alt=""><div id="studioNoPhoto" hidden>No reference available</div><figcaption>AI-generated reference · not a photo of the actual garment</figcaption></figure>
+ <div class="studio-screen-info"><div class="studio-path"><span class="studio-kicker">ITEM LOCATION</span><div id="studioPath"></div></div><div id="studioFacts" class="studio-facts"></div><div id="studioNotes" class="studio-dialog-notes"></div><button class="argus-btn" id="studioLocate">Show in Locator ↗</button></div></div>
+ <footer class="studio-screen-footer"><button id="studioPrev" type="button" class="argus-btn">← Previous</button><span id="studioPosition" aria-live="polite"></span><button id="studioNext" type="button" class="argus-btn">Next →</button></footer></div></dialog>
  <dialog id="dRecordDialog" aria-labelledby="dRecordTitle">
    <header class="record-header"><h2 id="dRecordTitle">Full record</h2><form method="dialog"><button class="argus-btn">Close ×</button></form></header>
    <div class="record-content">
@@ -1288,7 +1354,7 @@ function renderDetailFields(it){
  var boolField=function(k,label){return nonempty(it[k])?detailField(label,isTrue(it[k])?'Yes':'No',itemStyle(it[k])):''};
  $('dFields').innerHTML=
  detailGroup('Item information',[field('brand','Brand'),field('color','Color'),field('qty','Quantity'),it._legacyMapping?detailField('Condition','Unavailable · sync schema'):field('condition','Condition',conditionTone(it.condition)),field('keep','Disposition',keepTone(it.keep)),field('sn','Serial / reference'),field('year_purchased','Year acquired'),detailField('Estimated value',money)])+
- detailGroup('Usage & priority',[field('frequency','Frequency'),field('criticality','Criticality',/essential|important/i.test(critical)?'info':''),field('replaceability','Replaceability'),field('fill_level','Fill level'),detailField('Last used',itemDate(it.last_used)),boolField('in_use','In use'),boolField('misplaced','Misplaced'),field('par_level','Target stock'),boolField('supply_exclude','Exclude from supplies')])+
+ detailGroup('Usage & priority',[isClothing(it)?detailField('Weather',studioWeather(it)||'Unspecified'):'',isClothing(it)?detailField('Usage score',studioScore(it)===null?'Unrated':studioScore(it)+' / 5'):'',field('frequency','Frequency'),field('criticality','Criticality',/essential|important/i.test(critical)?'info':''),field('replaceability','Replaceability'),field('fill_level','Fill level'),detailField('Last used',itemDate(it.last_used)),boolField('in_use','In use'),boolField('misplaced','Misplaced'),field('par_level','Target stock'),boolField('supply_exclude','Exclude from supplies')])+
  detailGroup('Record & audit',[field('id','Record ID'),field('doc_type','Document type'),detailField('Last audited',itemDate(it.last_audited)),field('audit_freq','Audit frequency'),detailField('Last modified',itemDate(it.last_modified)),detailField('Created',itemDate(it.created_at)),boolField('digital_copy','Digital copy recorded'),boolField('mil_sub','Military subcategory'),boolField('locked_item','Locked item'),boolField('locked_notes','Locked notes')]);
 }
 function updateDetailPager(){
@@ -1333,7 +1399,7 @@ function openDetail(it,opts){
  $('dRecordTitle').textContent=it.name||'(unnamed)';$('dRecordLocation').textContent=parts.join(' › ');
  $('dRecordNotes').textContent=notes;$('dRecordNotesSection').hidden=!notes;
  $('dKeywords').textContent=tags;$('dKeywordsSection').hidden=!tags;
- renderQuickFields(it);renderDetailFields(it);renderClothingPreview(it);requestAnimationFrame(updateNotesFade);
+ renderQuickFields(it);renderDetailFields(it);renderClothingPreview(it);if(isClothing(it)){var f=$('dQuickFields');f.hidden=false;f.insertAdjacentHTML('afterbegin','<div class="detail-fact"><dt>Usage</dt><dd>'+esc(studioScore(it)===null?'Unrated':studioScore(it)+' / 5')+'</dd></div><div class="detail-fact"><dt>Weather</dt><dd>'+esc(studioWeather(it)||'Unspecified')+'</dd></div>');}requestAnimationFrame(updateNotesFade);
  if(changed||!(opts&&opts.keepPreview))renderDigital(it);
  if(isClothing(it)&&!clothingImageURL(it)&&!clothingMode)loadClothingManifest();
  $('dLocate').hidden=!clothingMode&&argusKey(parts.length?parts:['(no location)'])===argusKey(argusPath);
@@ -1358,7 +1424,7 @@ $('dNext').onclick=function(){moveDetail(1)};
 $('dClose').addEventListener('click',closeDetail);
 $('dMore').onclick=function(){var d=$('dRecordDialog');if(!d.open)d.showModal()};
 if(typeof ResizeObserver!=='undefined')new ResizeObserver(updateNotesFade).observe($('dNotes'));
-document.addEventListener('keydown',function(e){if(e.key==='Escape'){if($('dRecordDialog').open)return;if(!$('drawerOv').classList.contains('open')&&detailId&&!e.target.closest('#argusCanvas'))closeDetail();closeDrawer()}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){if($('dRecordDialog').open||$('studioDialog').open)return;if(!$('drawerOv').classList.contains('open')&&detailId&&!e.target.closest('#argusCanvas'))closeDetail();closeDrawer()}});
 
 /* ---------- drawer ---------- */
 function openDrawer(){ $('drawerOv').classList.add('open'); }
@@ -1558,7 +1624,7 @@ function argusIcon(kind,it){
 function argusUpdateInspectUI(){
  var wrap=$('viewRoom');wrap.classList.toggle('argus-inspect',argusInspectMode);wrap.classList.toggle('clothing-mode',clothingMode);$('argusViewSwitch').hidden=clothingMode;$('argusSceneView').hidden=!argusCanModel(argusPath);
  $('argusInspect').setAttribute('aria-pressed',String(argusInspectMode&&!clothingMode));$('argusSceneView').setAttribute('aria-pressed',String(!argusInspectMode));$('argusClothing').setAttribute('aria-pressed',String(clothingMode));$('argusLocator').setAttribute('aria-pressed',String(!clothingMode));
- $('clothingType').hidden=!clothingMode;$('clothingFilterImage').hidden=!clothingMode;$('argusCategory').hidden=clothingMode;$('argusFilter').placeholder=clothingMode?'Search clothing…':'Search inventory…';$('argusFilter').setAttribute('aria-label',clothingMode?'Search clothing':'Search inventory');
+ $('studioTools').hidden=!clothingMode;$('studioSummary').hidden=!clothingMode;$('studioInspect').hidden=!clothingMode;$('clothingType').hidden=!clothingMode;$('clothingFilterImage').hidden=!clothingMode;$('argusCategory').hidden=clothingMode;$('argusFilter').placeholder=clothingMode?'Search clothing…':'Search inventory…';$('argusFilter').setAttribute('aria-label',clothingMode?'Search clothing':'Search inventory');
  $('argusIsolate').disabled=argusPath.length<=1;wrap.classList.remove('argus-collapsed');$('argusPanelToggle').textContent='Hide contents';$('argusPanelToggle').setAttribute('aria-expanded','true');
  if(argusInspectMode){argusStop();argusCancelTween();argusIsolated=false;$('argusIsolate').setAttribute('aria-pressed','false')}
 }
@@ -1715,10 +1781,22 @@ function renderClothingPreview(it){
   fig.append(image,cap);image.src=src;
  });
 }
+function studioScore(i){var n=Number(i.usage_score);return Number.isInteger(n)&&n>=1&&n<=5?n:null}
+function studioWeather(i){return ['All Season','Cold Weather','Hot Weather'].includes(i.season)?i.season:''}
+function studioSize(i){if(i.size)return String(i.size);var n=String(i.name||'');var m=n.match(/\b(?:size|waist)\s*[: -]?\s*(\d{2}(?:\s*[x×]\s*\d{2})?|XXXL|XXL|XL|XS|S|M|L|small|medium|large)\b/i)||n.match(/\b(\d{2}\s*[x×]\s*\d{2}|\d{2}[RL]|XXXL|XXL|XL|XS)\b/i);return m?m[1].toUpperCase():''}
+function studioOptions(id,all,key,label){var el=$(id),old=el.value,values=Array.from(new Set(all.map(key).filter(Boolean))).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));el.innerHTML='<option value="">'+label+'</option>'+values.map(v=>'<option value="'+esc(v)+'">'+esc(v)+'</option>').join('')+'<option value="unknown">Unknown</option>';if(Array.from(el.options).some(o=>o.value===old))el.value=old}
+function studioMatch(v,q){return !q||(q==='unknown'?!v:v===q)}
+function studioStatus(i){return nonempty(i.in_use)||i.in_use===false?(isTrue(i.in_use)?'use':'stored'):''}
+function studioSort(a,b){var x=$('studioSort').value,as=studioScore(a),bs=studioScore(b);if(x==='high'||x==='low'){if(as===null||bs===null){if(as!==bs)return as===null?1:-1}else if(as!==bs)return x==='high'?bs-as:as-bs}if(x==='audit'){var at=Date.parse(a.last_audited)||0,bt=Date.parse(b.last_audited)||0;if(at!==bt)return bt-at}return (x==='type'?clothingType(a).localeCompare(clothingType(b)):0)||String(a.name||'').localeCompare(String(b.name||''),undefined,{numeric:true})||String(a.id).localeCompare(String(b.id))}
+function studioFilter(i){var v=$('studioUsage').value,n=studioScore(i);return studioMatch(studioWeather(i),$('studioWeather').value)&&(!v||(v==='unknown'?n===null:v==='low'?n!==null&&n<=2:v==='high'?n!==null&&n>=4:n===Number(v)))&&studioMatch(String(i.brand||''),$('studioBrand').value)&&studioMatch(studioSize(i),$('studioSize').value)&&studioMatch(String(i.color||''),$('studioColor').value)&&studioMatch(String(i.condition||''),$('studioCondition').value)&&studioMatch(studioStatus(i),$('studioStatus').value)}
+function studioOverview(all,hits){var rated=all.filter(i=>studioScore(i)!==null),low=rated.filter(i=>studioScore(i)<=2),refs=all.filter(i=>clothingImageURL(i)).length;var w=$('studioWeather').value;var scope=w&&w!=='unknown'?all.filter(i=>studioWeather(i)===w):all;var sr=scope.filter(i=>studioScore(i)!==null),sl=sr.filter(i=>studioScore(i)<=2);$('studioSummary').innerHTML=[['Garments',all.length],['Reference images',refs],['Rated'+(w&&w!=='unknown'?' · weather':''),sr.length],['Low-use (1–2)',sl.length]].map(x=>'<div class="studio-stat"><strong>'+x[1]+'</strong><span>'+esc(x[0])+'</span></div>').join('');$('studioDataNote').textContent=legacyMapping?'Usage, weather and condition await the inventory API schema update. Unrated is not low-use.':'Usage is relative to the applicable weather; low use is not low importance. Unrated garments are excluded from low-use counts.';$('studioBrowse').disabled=!hits.length;$('studioLow').disabled=!rated.length;$('studioLow').setAttribute('aria-pressed',String($('studioUsage').value==='low'))}
+function studioOpen(it){if(!it)return;openDetail(it);if(!$('studioDialog').open)$('studioDialog').showModal();studioRender(it)}
+function studioRender(it){var idx=workspaceHits.findIndex(i=>String(i.id)===String(it.id)),src=clothingImageURL(it);$('studioTitle').textContent=it.name||'Garment';$('studioPath').textContent=String(it.location||'No location').split(' > ').join(' › ');$('studioPhoto').hidden=!src;$('studioNoPhoto').hidden=!!src;if(src){$('studioPhoto').src=src;$('studioPhoto').alt='AI reference of '+(it.name||'garment');$('studioPhoto').onerror=function(){this.hidden=true;$('studioNoPhoto').hidden=false}}else $('studioPhoto').removeAttribute('src');$('studioFacts').innerHTML=[['Type',clothingType(it)],['Usage',studioScore(it)===null?'Unrated':studioScore(it)+' / 5'],['Weather',studioWeather(it)||'Unspecified'],['Brand',it.brand||'Unknown'],['Size',studioSize(it)||'Unknown'],['Color',it.color||'Unknown'],['Condition',it.condition||'Unknown'],['Status',studioStatus(it)==='use'?'In use':studioStatus(it)==='stored'?'Not in use':'Unknown']].map(x=>'<div class="studio-fact"><span>'+esc(x[0])+'</span><strong>'+esc(x[1])+'</strong></div>').join('');$('studioNotes').textContent=String(it.notes||it.description||'');$('studioPosition').textContent=(idx+1)+' / '+workspaceHits.length;$('studioPrev').disabled=idx<=0;$('studioNext').disabled=idx<0||idx>=workspaceHits.length-1;$('studioLocate').onclick=function(){$('studioDialog').close();argusSelect(String(it.location||'(no location)').split(' > '),false,'contents');openDetail(it);revealSelectedItem()}}
+function studioStep(delta){var idx=workspaceHits.findIndex(i=>String(i.id)===String(detailId));if(workspaceHits[idx+delta])studioOpen(workspaceHits[idx+delta])}
 function clothingPanel(){
  clothingTree=buildTree(items.filter(isClothing));
  var node=findNode(argusPath,clothingTree),keys=node?Object.keys(node.children):[],total=node?node.total:0;
- $('argusName').textContent=argusPath.length?'Clothing · '+argusPath[argusPath.length-1]:'Clothing';
+ $('argusName').textContent=argusPath.length?'Clothing · '+argusPath[argusPath.length-1]:'Clothing Studio';
  $('argusCount').textContent=total+' clothing record'+(total===1?'':'s')+' · AI-generated reference images';
  var loc=encodeURIComponent(argusPath.join(' > '));$('argusInventoryLink').href='index.html'+(loc?'?loc='+loc:'');$('argusAdd').href='index.html?add=1'+(loc?'&loc='+loc:'');
  $('argusReset').setAttribute('aria-current',argusPath.length===1&&argusPath[0]==='Bedroom'?'page':'false');$('argusExit').setAttribute('aria-current',argusPath.length?'false':'page');
@@ -1728,6 +1806,8 @@ function clothingPanel(){
  var types=node?Array.from(new Set(collectItems(node,true).map(clothingType))).sort():[],prev=$('clothingType').value;
  $('clothingType').innerHTML='<option value="">All garment types</option>'+types.map(function(t){return '<option value="'+esc(t)+'">'+esc(t)+'</option>'}).join('');
  if(types.includes(prev))$('clothingType').value=prev;
+ var all=node?collectItems(node,true):[];
+ studioOptions('studioBrand',all,i=>String(i.brand||''),'All brands');studioOptions('studioSize',all,studioSize,'All sizes');studioOptions('studioColor',all,i=>String(i.color||''),'All colors');studioOptions('studioCondition',all,i=>String(i.condition||''),'All conditions');
  renderWorkspaceTree();clothingList();
 }
 function clothingList(){
@@ -1735,20 +1815,20 @@ function clothingList(){
  var node=clothingTree&&findNode(argusPath,clothingTree),all=node?collectItems(node,true):[],q=$('argusFilter').value.toLowerCase().trim(),t=$('clothingType').value,img=$('clothingFilterImage').value;
  var hits=all.filter(function(i){
   var image=!!clothingImageURL(i);
-  return (!t||clothingType(i)===t)&&(!img||(img==='yes'?image:!image))&&[i.name,i.id,i.location,i.brand,i.color,i.description,i.keywords,i.notes].join(' ').toLowerCase().includes(q);
+  return studioFilter(i)&&(!t||clothingType(i)===t)&&(!img||(img==='yes'?image:!image))&&[i.name,i.id,i.location,i.brand,i.color,i.description,i.keywords,i.notes].join(' ').toLowerCase().includes(q);
  }).sort(function(a,b){
-  return Number(!!clothingImageURL(b))-Number(!!clothingImageURL(a))||clothingType(a).localeCompare(clothingType(b))||String(a.name||'').localeCompare(String(b.name||''),undefined,{numeric:true})||String(a.id).localeCompare(String(b.id));
+  return studioSort(a,b);
  });
- workspaceHits=hits;var list=$('argusList');list.hidden=false;$('argusItemHeading').hidden=false;
+ workspaceHits=hits;studioOverview(all,hits);var list=$('argusList');list.hidden=false;$('argusItemHeading').hidden=false;
  // Reuse the established section label without replacing the live count node.
  if($('argusItemHeading').firstChild.nodeType===3)$('argusItemHeading').firstChild.textContent='Garments ';
  $('argusShown').textContent=(q||t||img?hits.length+' of '+all.length:hits.length)+' records';
  var cards=hits.map(function(it){
-  return '<button class="argus-card clothing-card" data-id="'+esc(String(it.id))+'" data-selected="'+(String(it.id)===String(argusInspectSelected))+'" aria-pressed="'+(String(it.id)===String(argusInspectSelected))+'"><span class="clothing-card-media"><span class="clothing-fallback">'+argusIcon('item',{category:'Clothing'})+'<span class="clothing-fallback-text">'+(clothingImageURL(it)?'Loading reference…':'No reference image')+'</span></span><span class="clothing-ai">AI reference</span></span><span class="argus-card-name" title="'+esc(it.name||'(unnamed)')+'">'+esc(it.name||'(unnamed)')+'</span><span class="clothing-card-location" title="'+esc(it.location||'No location')+'">'+esc(it.location||'No location')+'</span><span class="clothing-card-bottom"><span>'+esc(clothingType(it))+'</span><span class="argus-quantity">'+(nonempty(it.qty)?'×'+esc(it.qty):'')+'</span></span></button>';
+  return '<button class="argus-card clothing-card" data-id="'+esc(String(it.id))+'" data-selected="'+(String(it.id)===String(argusInspectSelected))+'" aria-pressed="'+(String(it.id)===String(argusInspectSelected))+'"><span class="clothing-card-media"><span class="clothing-fallback">'+argusIcon('item',{category:'Clothing'})+'<span class="clothing-fallback-text">'+(clothingImageURL(it)?'Loading reference…':'No reference image')+'</span></span><span class="clothing-ai">AI reference</span></span><span class="argus-card-name" title="'+esc(it.name||'(unnamed)')+'">'+esc(it.name||'(unnamed)')+'</span><span class="clothing-card-location" title="'+esc(it.location||'No location')+'">'+esc(it.location||'No location')+'</span><span class="clothing-card-bottom"><span>'+esc(clothingType(it))+'</span><span class="argus-quantity">'+(nonempty(it.qty)?'×'+esc(it.qty):'')+'</span></span><span class="studio-card-meta"><span>'+esc(studioScore(it)===null?'Unrated':studioScore(it)+' / 5')+'</span><span>'+esc(studioWeather(it)||'Weather unspecified')+'</span></span></button>';
  }).join('');
  list.innerHTML=hits.length?'<p class="clothing-overview-note">Visual references are generated illustrations, not photographs of your actual garments.</p><div class="argus-cards clothing-cards">'+cards+'</div>':'<div class="argus-empty">'+(all.length?'No clothing matches these filters.':'No clothing recorded in this location.')+'</div>';
  var byId=new Map(hits.map(function(i){return [String(i.id),i]}));
- list.querySelectorAll('[data-id]').forEach(function(b){var it=byId.get(b.dataset.id);if(!it)return;b.onclick=function(){openDetail(it)};attachClothingCardImage(b.querySelector('.clothing-card-media'),it)});
+ list.querySelectorAll('[data-id]').forEach(function(b){var it=byId.get(b.dataset.id);if(!it)return;b.onclick=function(){openDetail(it)};b.ondblclick=function(){studioOpen(it)};attachClothingCardImage(b.querySelector('.clothing-card-media'),it)});
  updateDetailPager();
 }
 function showClothingOverview(){
@@ -1817,6 +1897,14 @@ argusCanvas.addEventListener('wheel',function(e){e.preventDefault();argusCancelT
 argusCanvas.addEventListener('keydown',function(e){var k=e.key;if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','=','-','Home','Escape'].includes(k))return;e.preventDefault();argusCancelTween();argusStop();var dx=k==='ArrowLeft'?-25:k==='ArrowRight'?25:0,dy=k==='ArrowUp'?-25:k==='ArrowDown'?25:0;if(dx||dy){if(e.shiftKey||argusPanMode||argusTopMode)argusPan(dx,dy);else{argusYaw-=dx*.008;argusElev=Math.max(.06,Math.min(1.55,argusElev+dy*.006))}}else if(k==='Home')argusSelect(['Bedroom']);else if(k==='Escape'&&argusHistory.length)argusSelect(argusHistory.pop(),true);else if(k==='+'||k==='=')argusZoom=Math.min(9,argusZoom*1.18);else if(k==='-')argusZoom=Math.max(.55,argusZoom/1.18);argusRender()});
 if(typeof ResizeObserver!=='undefined')new ResizeObserver(argusRender).observe(argusCanvas);else window.addEventListener('resize',argusRender);argusBuild();argusRoomScene={faces:argusFaces,labels:argusLabels,targets:argusTargets,motion:argusDrawersMotion};
 
+['studioWeather','studioUsage','studioBrand','studioSize','studioColor','studioCondition','studioStatus','studioSort'].forEach(id=>$(id).addEventListener('change',clothingList));
+$('studioReset').onclick=function(){['studioWeather','studioUsage','studioBrand','studioSize','studioColor','studioCondition','studioStatus','clothingType','clothingFilterImage','argusFilter'].forEach(id=>$(id).value='');$('studioSort').value='type';clothingList()};
+$('studioLow').onclick=function(){$('studioUsage').value=$('studioUsage').value==='low'?'':'low';clothingList()};
+$('studioBrowse').onclick=function(){studioOpen(workspaceHits.find(i=>String(i.id)===String(detailId))||workspaceHits[0])};
+$('studioInspect').onclick=$('studioBrowse').onclick;
+$('studioPrev').onclick=()=>studioStep(-1);$('studioNext').onclick=()=>studioStep(1);$('studioClose').onclick=()=>$('studioDialog').close();
+document.addEventListener('keydown',function(e){if(!$('studioDialog').open)return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();studioStep(e.key==='ArrowLeft'?-1:1)}});
+$('studioDialog').addEventListener('close',function(){revealSelectedItem()});
 load();
 </script>
 </body>
